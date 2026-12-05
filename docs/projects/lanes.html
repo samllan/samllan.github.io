@@ -1,19 +1,27 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Finding lane markings — Samuel Llanwarne</title><meta name="description" content="Reveal the lane boundaries fitted to a road image.">
-<link rel="stylesheet" href="../style.css?v=8086e0aa87"></head><body><a class="skip" href="#main">Skip to content</a>
+<title>Finding lane markings — Samuel Llanwarne</title><meta name="description" content="Mask the road region, isolate markings and fit left and right lane lines.">
+<link rel="stylesheet" href="../style.css?v=c5cb2fd8eb"></head><body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project">
 <a class="back" href="../index.html#work">← All work</a>
 <div class="project-intro">
 <h1>Finding lane markings</h1>
-<p class="intro">For a self-driving course project, I worked on finding lane markings. In this example I selected road colours inside a region of interest and fitted a line on each side.</p>
+<p class="intro">Classical computer-vision pipeline from self-driving coursework: crop to the forward road polygon, filter yellow and white markings, and fit left and right lane boundaries.</p>
 
 </div>
-<section class="experiment">
-<div class="controls"><label for="lane-reveal">Reveal fitted lines</label><input id="lane-reveal" type="range" min="0" max="100" value="50"></div>
-<figure class="lane-comparison"><img src="../assets/lane-input.jpg" alt="Road image from the Udacity coursework"><img id="lane-overlay" src="../assets/lane-overlay.jpg" alt="Fitted left and right lane boundaries" style="clip-path:inset(0 50% 0 0)"></figure>
+<section class="interactive-box experiment" aria-label="Lane boundary reveal">
+  <div class="controls">
+    <label for="lane-reveal">Reveal fitted lines <output id="lane-reveal-out">50%</output></label>
+    <input id="lane-reveal" type="range" min="0" max="100" value="50" data-reveal-slider="#lane-overlay" data-reveal-out="#lane-reveal-out">
+    <button type="button" class="pill-btn" data-reveal-preset="0">Original</button>
+    <button type="button" class="pill-btn" data-reveal-preset="50">Split</button>
+    <button type="button" class="pill-btn" data-reveal-preset="100">Fitted lines</button>
+  </div>
+  <figure class="compare-slider" style="margin:0">
+    <img src="../assets/lane-input.jpg" alt="Original road view">
+    <img id="lane-overlay" src="../assets/lane-overlay.jpg" alt="Road view with left and right lane lines fitted" style="clip-path:inset(0 50% 0 0)">
+  </figure>
 </section>
 
-
-<section class="project-resources"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/samllan/Self-Driving-Car-Lane-Lines">Coursework repository</a></li><li><a href="https://github.com/samllan/samllan.github.io/blob/main/tool/lane_demo.py">Code for this example</a></li></ul></section>
-</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../experiments.js?v=d1ed6bf433" defer></script></body></html>
+<section class="project-resources"><h2>Code &amp; further reading</h2><ul><li><a href="https://github.com/samllan/Self-Driving-Car-Lane-Lines">Coursework repository</a></li><li><a href="https://github.com/samllan/samllan.github.io/blob/main/tool/lane_demo.py">Python implementation</a></li></ul></section>
+</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../experiments.js?v=743522c5f6" defer></script></body></html>

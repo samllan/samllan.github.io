@@ -1,20 +1,34 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A map of words — Samuel Llanwarne</title><meta name="description" content="See how the synonyms change with the meaning of a word.">
-<link rel="stylesheet" href="../style.css?v=8086e0aa87"></head><body><a class="skip" href="#main">Skip to content</a>
+<title>A map of words — Samuel Llanwarne</title><meta name="description" content="Explore 484 words and step across synonym neighbourhoods by meaning.">
+<link rel="stylesheet" href="../style.css?v=c5cb2fd8eb"></head><body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project">
 <a class="back" href="../index.html#work">← All work</a>
 <div class="project-intro">
 <h1>A map of words</h1>
-<p class="intro">Nina Sushko designed the interface and I built the data model and application logic. The map connects 484 words through shared synonyms and lets you retrace your route.</p>
-
+<p class="intro">Built with Nina Sushko at St Andrews (Nina led UI design; I built the data model and D3 application logic). Distance encodes shared synonyms, size reflects frequency and precision, and every hop stays traceable.</p>
+<div class="intro-actions"><a class="button" href="https://samllan.github.io/Words/">Open the full word map ↗</a></div>
 </div>
-<section class="project-section">
-<h2>Try the word “watch”</h2>
-<p>Choose a meaning to see some of its neighbours from the original map.</p>
-<details name="watch-senses" class="project-detail" open><summary>A timepiece</summary><p>stopwatch, digital watch, wristwatch</p></details><details name="watch-senses" class="project-detail"><summary>Keeping watch</summary><p>attention, scrutiny, supervision</p></details><details name="watch-senses" class="project-detail"><summary>To look at</summary><p>inspect, look, take notice</p></details><details name="watch-senses" class="project-detail"><summary>To look after</summary><p>be on the lookout, attend, care for</p></details>
+<section id="word-explorer" class="interactive-box" aria-label="Interactive word neighbourhood for watch">
+  <div class="split-grid">
+    <div>
+      <h2 style="margin-top:0">Explore “watch” by meaning</h2>
+      <p style="font-size:var(--text-small);color:var(--muted)">Pick a sense to see its immediate synonyms, then click any neighbour to follow a second hop.</p>
+      <div class="pill-group" role="group" aria-label="Meanings of watch">
+        <button type="button" class="pill-btn" data-sense="timepiece" aria-pressed="true">A timepiece</button>
+        <button type="button" class="pill-btn" data-sense="vigil" aria-pressed="false">Keeping watch</button>
+        <button type="button" class="pill-btn" data-sense="observe" aria-pressed="false">To look at</button>
+        <button type="button" class="pill-btn" data-sense="care" aria-pressed="false">To look after</button>
+      </div>
+      <div id="word-cluster" class="word-cluster"></div>
+      <p id="word-hop" style="margin:12px 0 0;font-size:var(--text-small);color:var(--muted)"></p>
+    </div>
+    <figure class="project-picture" style="margin:0">
+      <img src="../assets/word-map-screen.png" alt="Interactive D3 synonym graph centred on visual" loading="lazy">
+      <figcaption>Full 484-word D3 graph (built with Nina Sushko at St Andrews).</figcaption>
+    </figure>
+  </div>
 </section>
-<p><a class="button" href="https://samllan.github.io/Words/">Open the full word map ↗</a></p>
 
-<section class="project-resources"><h2>Sources and further reading</h2><ul><li><a href="https://github.com/samllan/Words">Source code and thesaurus data</a></li></ul></section>
-</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer></body></html>
+<section class="project-resources"><h2>Code &amp; further reading</h2><ul><li><a href="https://github.com/samllan/Words">Source code and thesaurus data</a></li></ul></section>
+</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../experiments.js?v=743522c5f6" defer></script></body></html>

@@ -1,19 +1,27 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Music Note Rain — Samuel Llanwarne</title><meta name="description" content="Play a short piece and follow the falling piano notes.">
-<link rel="stylesheet" href="../style.css?v=8086e0aa87"></head><body><a class="skip" href="#main">Skip to content</a>
+<title>Music Note Rain — Samuel Llanwarne</title><meta name="description" content="Synchronised falling piano notes with adjustable practice tempo.">
+<link rel="stylesheet" href="../style.css?v=c5cb2fd8eb"></head><body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project">
 <a class="back" href="../index.html#work">← All work</a>
 <div class="project-intro">
 <h1>Music Note Rain</h1>
-<p class="intro">I built Music Note Rain to make the timing of a piece easier to follow. Play “First Light” and watch the notes reach the keys.</p>
+<p class="intro">Turns musical timing into a visual waterfall linked to live sound. Press Play below to follow “First Light” and adjust the tempo to practise slower or faster.</p>
 
 </div>
-<section class="experiment music-demo" aria-label="First Light playback">
-<div class="controls"><button id="play" type="button" disabled>Loading…</button><button id="reset" type="button">Restart</button><span id="music-status" role="status">24 seconds</span></div>
-<svg id="rain" viewBox="0 0 900 360" role="img" aria-label="Piano notes falling towards a keyboard"></svg>
+<section class="experiment music-demo" aria-label="First Light interactive piano player">
+  <div class="controls">
+    <button id="play" type="button" disabled>Loading…</button>
+    <button id="reset" type="button">Restart</button>
+    <div style="display:inline-flex;gap:4px" role="group" aria-label="Playback tempo">
+      <button type="button" class="pill-btn" data-tempo="0.75" aria-pressed="false">0.75×</button>
+      <button type="button" class="pill-btn" data-tempo="1" aria-pressed="true">1×</button>
+      <button type="button" class="pill-btn" data-tempo="1.25" aria-pressed="false">1.25×</button>
+    </div>
+    <span id="music-status" role="status" style="font-size:var(--text-small)">24 s · 1×</span>
+  </div>
+  <svg id="rain" viewBox="0 0 900 360" role="img" aria-label="Piano notes falling towards a keyboard"></svg>
 </section>
+<div class="summary-grid"><div><h2>Arrangements</h2><p>Supports lead, accompaniment and combined arrangements across five complexity levels while preserving the musical phrase.</p></div><div><h2>Interactive player</h2><p>Synchronised Web Audio synthesis and SVG waterfall with tempo control from 0.75× practice speed to 1.25×.</p></div></div>
 
-<p class="project-note">The desktop version has lead, accompaniment and combined arrangements. Five difficulty levels vary how much you play while keeping the phrase recognisable.</p>
-
-</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../experiments.js?v=d1ed6bf433" defer></script></body></html>
+</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../experiments.js?v=743522c5f6" defer></script></body></html>

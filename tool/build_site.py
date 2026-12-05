@@ -22,7 +22,6 @@ OUT = ROOT / parser.parse_args().output
 (OUT / 'projects').mkdir(parents=True, exist_ok=True)
 (OUT / 'assets').mkdir(exist_ok=True)
 
-# Publication assets are versioned independently of the other project folders.
 for source in (ROOT / 'site' / 'assets').iterdir():
     if source.is_file():
         shutil.copyfile(source, OUT / 'assets' / source.name)
@@ -30,91 +29,181 @@ shutil.copyfile(ROOT / 'site' / 'flutter_service_worker.js', OUT / 'flutter_serv
 (OUT / '.nojekyll').touch()
 
 PROJECTS = [
-    dict(id='phd', title='Lymphoma image analysis', image='research/examples/image_scales.png',
-         line='From tissue scans to staining grades and subtype labels.',
-         intro='For my doctorate at Leeds, I broke large tissue scans into cores, patches and cells. I tested which view best matched expert staining grades and supplied lymphoma subtype labels.',
-         links=[('Read the research logbook', '../research/'),
-                ('Follow one example grade to the results', '../research/#figures/run_grading_example.py'),
-                ('Inspect the model explanations', '../research/#heatmaps')],
-         visual='phd'),
-    dict(id='responsible-ai', title='Credit risk and payment support', image=None,
-         line='Test a credit model and inspect decisions in a support workflow.',
-         intro='Change the economic conditions to see when a credit model starts missing defaults. Then check how a payment support system handles requests and refers customers for help. Both use synthetic banking data.',
-         links=[('Audit code', 'https://github.com/samllan/samllan.github.io/blob/main/tool/responsible_ai_audit.py'),
-                ('Policy tests', 'https://github.com/samllan/samllan.github.io/blob/main/tool/test_responsible_ai.py')],
-         visual='responsible-ai'),
-    dict(id='tuberculosis', title='Counting bacteria in microscope images', image='assets/tuberculosis.webp',
-         line='Compare counts from a model and a human expert.',
-         intro='For my MSc at St Andrews, I built a two-stage pipeline that finds likely bacteria in microscope images and counts the cells in each region.',
-         visual='tuberculosis'),
-    dict(id='telescope', title='Observing the Milky Way', image='assets/telescope.webp',
-         line='Making sky maps with a student-built radio telescope.',
-         intro='At Durham, I worked on a student-built radio telescope and helped turn its observations into sky maps.',
-         notes='I wrote code to load, clean and plot the observations. The maps helped us explore the Milky Way’s structure and see where instrument noise affected the signal.'),
-    dict(id='morrow', title='Morrow Plan', image='assets/morrow.png',
-         line='Record a thought and find it again by date or collection.',
-         intro='I built Morrow Plan around a short task: record a thought before it disappears, then find it again when it’s useful.',
-         notes='Record a voice note or add text and a photo. Entries appear in the calendar and can also go into collections. You can start as a guest and sync with an account if you want to use another device.',
-         visit=('Open Morrow Plan', 'https://morrowplan.com/')),
-    dict(id='lorbefor', title='Lorbefor', image='assets/lorbefor.png',
-         line='Find local activities and see how to join.',
-         intro='I built Lorbefor for people who want to find something to do nearby and make a plan with others.',
-         notes='Browse activities on the map, open one to see the time and place, and mark your attendance. Hosts can create events and organise them in groups.',
-         visit=('Open Lorbefor', 'https://lorbefor.com/')),
-    dict(id='words', title='A map of words', image='assets/word-map-screen.png',
-         line='See how the synonyms change with the meaning of a word.',
-         intro='Nina Sushko designed the interface and I built the data model and application logic. The map connects 484 words through shared synonyms and lets you retrace your route.',
-         visit=('Open the full word map', 'https://samllan.github.io/Words/'),
-         links=[('Source code and thesaurus data', 'https://github.com/samllan/Words')],
-         visual='words'),
-    dict(id='research-atlas', title='Research map', image='assets/research-atlas.webp',
-         line='Find related papers and compare what they found.'),
-    dict(id='weather', title='Modelling seasonal weather', image='assets/weather.webp',
-         line='Adjust a seasonal curve to see what each harmonic adds.',
-         intro='At the AA, I used Fourier curves to model seasons. The curve wraps from December back to January without a jump.',
-         notes='A single harmonic gives one broad cycle. Extra harmonics can describe uneven seasons, but validation helps tell whether the extra detail is useful.',
-         visual='fourier'),
-    dict(id='boat', title='Strathclyde boat challenge', image='assets/boat.jpg',
-         line='A team build for a distance challenge.',
-         intro='I helped choose the design and build our boat for a Strathclyde engineering challenge. Our boat travelled the furthest and I received a Team Player award.',
-         visual='boat'),
-    dict(id='lanes', title='Finding lane markings', image='assets/lane-overlay.jpg',
-         line='Reveal the lane boundaries fitted to a road image.',
-         intro='For a self-driving course project, I worked on finding lane markings. In this example I selected road colours inside a region of interest and fitted a line on each side.',
-         links=[('Coursework repository', 'https://github.com/samllan/Self-Driving-Car-Lane-Lines'),
-                ('Code for this example', 'https://github.com/samllan/samllan.github.io/blob/main/tool/lane_demo.py')],
-         visual='lanes'),
-    dict(id='community', title='Workshops and research discussions', image='assets/community.png',
-         line='AI Society Leeds and the AI² forum.',
-         intro='I founded AI Society Leeds and served as its president. I organised workshops and discussions so people from different subjects could learn from each other.',
-         notes='The society shares workshop material. The AI² forum brings students, researchers and industry speakers together and keeps a public archive of past events.',
-         links=[('AI Society Leeds', 'https://aisocietyleeds.wordpress.com/'),
-                ('AI² events archive', 'https://leeds-ai-cdt.github.io/ai_squared/')]),
-    dict(id='music', title='Music Note Rain', image=None,
-         line='Play a short piece and follow the falling piano notes.',
-         intro='I built Music Note Rain to make the timing of a piece easier to follow. Play “First Light” and watch the notes reach the keys.',
-         notes='The desktop version has lead, accompaniment and combined arrangements. Five difficulty levels vary how much you play while keeping the phrase recognisable.',
-         visual='music'),
-    dict(id='ultrasound', title='Reconstructing shapes from ultrasound', image='assets/ultrasound.png',
-         line='Use simulated echoes to reconstruct a known shape.',
-         intro='I used Field II to simulate ultrasound echoes, then trained a PyTorch model to reconstruct the known shape from the received waveforms.',
-         notes='The saved result shows a training example after 20 epochs. I used the simulated object as the reference so I could compare it with the reconstruction.',
-         visual='ultrasound'),
-    dict(id='medicine', title='Clinical reasoning exercise', image='assets/medicine.webp',
-         line='A four-person build for practising a simulated case.',
-         intro='At a 2023 hackathon, four of us built a Streamlit exercise for clinical reasoning. It presented a simulated case and image, asked the learner to explain their reasoning, and continued with follow-up questions.',
-         notes='We focused on the conversation around a case. Examples and feedback for teaching would need review by a clinician.'),
+    dict(
+        id='phd',
+        title='Lymphoma image analysis',
+        image='research/examples/image_scales.png',
+        line='Multi-scale deep learning across 9.1M cells, 230k patches and 1,109 tissue cores.',
+        intro='My PhD at the University of Leeds turned nearly a terabyte of whole-slide lymphoma scans into a multi-scale pipeline covering core extraction, self-supervised representation learning, grading, subtype classification and visual explanation.',
+        visit=('Open the full PhD logbook', '../research/', False),
+        links=[
+            ('Full PhD logbook (scripts, splits & figures)', '../research/'),
+            ('Worked grading example', '../research/#figures/run_grading_example.py'),
+            ('Model explanation notes', '../research/#heatmaps'),
+        ],
+        visual='phd',
+    ),
+    dict(
+        id='responsible-ai',
+        title='Credit risk and payment support',
+        image=None,
+        line='Stress-test a credit classifier under drift and inspect 20 payment-support policy checks.',
+        intro='One runnable Python suite testing two banking workflows: a retail credit model tracked across economic stress, and a payment-support assistant governed by tool allow-lists, policy citations and customer-vulnerability handoffs.',
+        links=[
+            ('Audit engine (Python)', 'https://github.com/samllan/samllan.github.io/blob/main/tool/responsible_ai_audit.py'),
+            ('Automated guardrail tests', 'https://github.com/samllan/samllan.github.io/blob/main/tool/test_responsible_ai.py'),
+        ],
+        visual='responsible-ai',
+    ),
+    dict(
+        id='research-atlas',
+        title='Research map',
+        image='assets/research-atlas.webp',
+        line='Explore 8,000 papers visually and compare what studies actually found.',
+    ),
+    dict(
+        id='weather',
+        title='Modelling seasonal weather',
+        image='assets/weather.webp',
+        line='Fourier curves, overfitting checks and operational weather dashboards at The AA.',
+        intro='At The AA, I built seasonal Fourier weather models and automated operational dashboards integrated into company-wide tools, alongside vehicle-movement analysis across millions of records.',
+        summary=[
+            ('Why Fourier curves', 'A calendar year repeats. Sums of sine and cosine harmonics join December cleanly back to January while capturing asymmetric springs and autumns.'),
+            ('Validation trade-off', 'Too few harmonics miss real seasonal shape; too many chase one year’s anomalies and worsen next-year forecasts.'),
+            ('Operational use', 'Integrated into company-wide weather views and dashboards used alongside vehicle-movement analysis for planning and response.'),
+        ],
+        visual='fourier',
+    ),
+    dict(
+        id='tuberculosis',
+        title='Counting bacteria in microscope images',
+        image='assets/tuberculosis.webp',
+        line='Two-stage detection and cell counting for tuberculosis microscopy.',
+        intro='For my MSc in Advanced Computer Science at St Andrews (Distinction, Dean’s Award), I built a PyTorch pipeline to locate stained tuberculosis bacteria and estimate cell counts per region.',
+        visual='tuberculosis',
+    ),
+    dict(
+        id='morrow',
+        title='Morrow Plan',
+        image='assets/morrow.png',
+        line='Voice-first reflection organised by day and topic without duplicate entries.',
+        intro='Capture a spoken or written note in seconds, keep it local without forced signup, and find it again either on the calendar day it happened or inside an ongoing topic thread.',
+        visit=('Open Morrow Plan', 'https://morrowplan.com/', True),
+        visual='morrow',
+    ),
+    dict(
+        id='lorbefor',
+        title='Lorbefor',
+        image='assets/lorbefor.png',
+        line='Local events built around shareable browser invites and reliable attendance.',
+        intro='A local-activity app structured around getting one real gathering organised quickly: hosts share a normal web link into existing chats so guests can respond without installing an app.',
+        visit=('Open Lorbefor', 'https://lorbefor.com/', True),
+        visual='lorbefor',
+    ),
+    dict(
+        id='words',
+        title='A map of words',
+        image='assets/word-map-screen.png',
+        line='Explore 484 words and step across synonym neighbourhoods by meaning.',
+        intro='Built with Nina Sushko at St Andrews (Nina led UI design; I built the data model and D3 application logic). Distance encodes shared synonyms, size reflects frequency and precision, and every hop stays traceable.',
+        visit=('Open the full word map', 'https://samllan.github.io/Words/', True),
+        links=[('Source code and thesaurus data', 'https://github.com/samllan/Words')],
+        visual='words',
+    ),
+    dict(
+        id='community',
+        title='AI Society Leeds & AI² Forum',
+        image='assets/community.png',
+        line='Founded AI Society Leeds and ran 20+ cross-disciplinary research and industry sessions.',
+        intro='I founded AI Society Leeds, served as President, and helped run over 20 AI² Forum events bringing researchers, clinicians, students and industry speakers into practical discussions.',
+        links=[
+            ('AI Society Leeds', 'https://aisocietyleeds.wordpress.com/'),
+            ('AI² Forum archive', 'https://leeds-ai-cdt.github.io/ai_squared/'),
+        ],
+        visual='community',
+    ),
+    dict(
+        id='music',
+        title='Music Note Rain',
+        image=None,
+        line='Synchronised falling piano notes with adjustable practice tempo.',
+        intro='Turns musical timing into a visual waterfall linked to live sound. Press Play below to follow “First Light” and adjust the tempo to practise slower or faster.',
+        summary=[
+            ('Arrangements', 'Supports lead, accompaniment and combined arrangements across five complexity levels while preserving the musical phrase.'),
+            ('Interactive player', 'Synchronised Web Audio synthesis and SVG waterfall with tempo control from 0.75× practice speed to 1.25×.'),
+        ],
+        visual='music',
+    ),
+    dict(
+        id='lanes',
+        title='Finding lane markings',
+        image='assets/lane-overlay.jpg',
+        line='Mask the road region, isolate markings and fit left and right lane lines.',
+        intro='Classical computer-vision pipeline from self-driving coursework: crop to the forward road polygon, filter yellow and white markings, and fit left and right lane boundaries.',
+        links=[
+            ('Coursework repository', 'https://github.com/samllan/Self-Driving-Car-Lane-Lines'),
+            ('Python implementation', 'https://github.com/samllan/samllan.github.io/blob/main/tool/lane_demo.py'),
+        ],
+        visual='lanes',
+    ),
+    dict(
+        id='telescope',
+        title='Observing the Milky Way',
+        image='assets/telescope.webp',
+        line='Hardware setup, Python signal cleaning and sky maps from a mesh radio telescope.',
+        intro='My Durham MPhys project combined hands-on work on a student-built mesh radio telescope with Python signal cleaning and MATLAB sky-map visualisations to study galactic structure and rotation.',
+        visual='telescope',
+    ),
+    dict(
+        id='ultrasound',
+        title='Reconstructing shapes from ultrasound',
+        image='assets/ultrasound.png',
+        line='Mapping raw Field II radio-frequency waveforms straight to target geometry.',
+        intro='Simulated ultrasound radio-frequency echoes with Field II and trained PyTorch models to reconstruct known object shapes directly from received waveforms.',
+        summary=[
+            ('Pipeline', 'Generated RF echo datasets in Field II (building on Jørgen Arendt Jensen’s scripts) and fed raw waveform tensors into neural reconstruction models.'),
+            ('Focus', 'Investigated direct waveform-to-image learning alongside standard beamforming geometry using known target shapes as ground truth.'),
+        ],
+        visual='ultrasound',
+    ),
+    dict(
+        id='medicine',
+        title='Clinical reasoning exercise',
+        image='assets/medicine.webp',
+        line='Four-person Imperial health hackathon tool for practising differential diagnosis.',
+        intro='Built in a four-person team at an Imperial health hackathon using Streamlit: presents a clinical case and accompanying image, asks the learner for their reasoning, and follows up conversationally.',
+        summary=[
+            ('Design', 'Kept the learner active by asking for a structured differential before offering targeted follow-up questions rather than dumping answers.'),
+            ('Build', 'Built from scratch in a weekend team of four using Python and Streamlit.'),
+        ],
+        visual='medicine',
+    ),
+    dict(
+        id='boat',
+        title='Strathclyde boat challenge',
+        image='assets/boat.jpg',
+        line='Furthest-travelling build in the towing-tank challenge, plus Team Player award.',
+        intro='Hands-on engineering build at Strathclyde: our team designed and constructed a model boat for a maximum-distance towing-tank challenge, achieving the furthest distance overall.',
+        visual='boat',
+    ),
 ]
 
 
 def header(prefix=''):
-    return f'<header><a class="brand" href="{prefix}index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="{prefix}index.html#work">Work</a><a href="{prefix}index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header>'
+    return (
+        f'<header><a class="brand" href="{prefix}index.html">Samuel Llanwarne</a>'
+        f'<nav aria-label="Main"><a href="{prefix}index.html#work">Work</a>'
+        f'<a href="{prefix}index.html#about">About</a>'
+        f'<a href="https://github.com/samllan">GitHub ↗</a></nav></header>'
+    )
 
 
 def document(title, description, body, prefix='', script='', stylesheet='', *, site_chrome=True):
     top = header(prefix) if site_chrome else ''
-    bottom = ('<footer><span>Samuel Llanwarne</span>'
-              '<a href="https://github.com/samllan">GitHub ↗</a></footer>') if site_chrome else ''
+    bottom = (
+        '<footer><span>Samuel Llanwarne</span>'
+        '<a href="https://github.com/samllan">GitHub ↗</a></footer>'
+    ) if site_chrome else ''
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} — Samuel Llanwarne</title><meta name="description" content="{escape(description, quote=True)}">
@@ -125,140 +214,165 @@ def document(title, description, body, prefix='', script='', stylesheet='', *, s
 def phd_workflow():
     crop = (RESEARCH / 'crop_demo.html').read_text(encoding='utf-8')
     crop = crop.replace('data-source="examples/', 'data-source="../research/examples/')
+    crop = crop.replace('Click a core on the generated scan, or use the arrow keys and Enter.',
+                        'Click any core centre to cut a 96 × 96 square and log its coordinates (or use arrow keys and Enter).')
+    crop = crop.replace('Generated scan for marking crop centres', 'Tissue-array scan for marking core centres')
     crop_input, _, crop_output = crop.partition('<!-- output panel -->')
     with (RESEARCH / 'examples' / 'crop_benchmark.csv').open(encoding='utf-8', newline='') as source:
         rows = ''.join(
-            f'<tr><th scope="row">{escape(row["approach"])}</th>'
+            '<tr' + (' class="highlight"' if row['approach'] == 'Point-and-click' else '') + '>'
+            f'<th scope="row">{escape(row["approach"])}</th>'
             f'<td>{escape(row["seconds_per_sample"])} s</td>'
             f'<td>{escape(row["precision"])}</td><td>{escape(row["recall"])}</td></tr>'
             for row in csv.DictReader(source)
         )
-    return f'''<section class="project-section" aria-labelledby="crop-title">
-<h2 id="crop-title">Mark a tissue core</h2>
-<p>I clicked the centre of each core. The tool cut a fixed-size square and saved its position on the full scan.</p>
-<div class="crop-workspace">{crop_input}{crop_output}</div>
-<p>One click took 3 seconds per core versus 6 seconds for drawing a rectangle, with the same precision and recall in the thesis comparison.</p>
-<details class="project-detail">
-<summary>Compare the four cropping methods</summary>
-<table class="evidence-table">
-<caption>Core extraction, thesis Table 2.5</caption>
-<thead><tr><th scope="col">Method</th><th scope="col">Per core</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead>
-<tbody>{rows}</tbody>
-</table>
-<p>The grid was faster but could clip cores that sat off-centre. Point-and-click let me choose the centre directly.</p>
-</details>
-</section>
-<section class="project-section">
-<h2>From crops to predictions</h2>
-<p>I used the same set of 1,109 cores to make 229,683 patches and extract 9,126,415 cell instances. WebP reduced patch storage from 26.94 GB to 3.63 GB.</p>
-<p>I compared cores, patches and cells against expert staining grades. The patch model’s average error was 0.238 grade points. For subtype classification, patch features reached 97.0% accuracy under the thesis’s internal validation.</p>
-<p>To inspect a prediction, I mapped scores back onto tissue coordinates and tested which regions mattered by dimming parts of the image.</p>
-<details class="project-detail">
-<summary>See how scores map back to the image</summary>
-<figure class="project-picture">
-<img src="../research/examples/score_overlay_example.png" width="1247" height="536" alt="Two overlapping image patches score 0.30 and 0.80. Their overlap shows the mean, 0.55. Unscored areas are hatched." loading="lazy">
-<figcaption>Two example patches show how I display scores where they overlap.</figcaption>
-</figure>
-</details>
-<details class="project-detail">
-<summary>Thesis references</summary>
-<p>Samuel Llanwarne, <em>Multi-Scale and Multi-Stage Deep Learning for the Classification of Diffuse Large B-cell Lymphoma Histology</em>, University of Leeds, 2026. Core extraction p. 70, storage pp. 71–72, subtype results Table 4.4, data scale p. 186 and validation p. 190.</p>
-</details>
-</section>'''
-
-
-def word_example():
-    senses = (
-        ('A timepiece', 'stopwatch, digital watch, wristwatch'),
-        ('Keeping watch', 'attention, scrutiny, supervision'),
-        ('To look at', 'inspect, look, take notice'),
-        ('To look after', 'be on the lookout, attend, care for'),
-    )
-    rows = ''.join(
-        f'<details name="watch-senses" class="project-detail"{" open" if index == 0 else ""}>'
-        f'<summary>{label}</summary><p>{words}</p></details>'
-        for index, (label, words) in enumerate(senses)
-    )
-    return f'''<section class="project-section">
-<h2>Try the word “watch”</h2>
-<p>Choose a meaning to see some of its neighbours from the original map.</p>
-{rows}
-</section>'''
-
-
-def visual(key):
-    if key == 'phd':
-        return phd_workflow()
-    if key == 'words':
-        return word_example()
-    if key == 'tuberculosis':
-        return '''<section class="project-section">
-<h2>Counts from a patient unseen during training</h2>
-<div class="count-bars">
-<div><span>Expert count <strong>106</strong></span><div class="bar-track" aria-hidden="true"><i style="width:100%"></i></div></div>
-<div><span>Model count <strong>91</strong></span><div class="bar-track" aria-hidden="true"><i style="width:85.85%"></i></div></div>
+    return f'''<div class="stat-row" aria-label="Doctoral thesis key figures">
+  <div class="stat"><strong>925.9 GB → 3.63 GB</strong><span>Raw scans structured into WebP patches (86.5% smaller than PNG)</span></div>
+  <div class="stat"><strong>9.13M cells</strong><span>Alongside 229,683 patches and 1,109 tissue cores</span></div>
+  <div class="stat"><strong>0.238 MAE</strong><span>IHC grading error vs consensus (inter-expert MAE: 0.382)</span></div>
+  <div class="stat"><strong>97.0% · 0.992 AUC</strong><span>DLBCL molecular subtype classification (internal validation)</span></div>
 </div>
-<p>The model counted 14% fewer bacteria overall and matched the expert in about 60% of individual regions. Keeping the cropped regions made it possible to check where it went wrong.</p>
-<details class="project-detail">
-<summary>Methods and thesis</summary>
-<p>I used Faster R-CNN to find regions and ResNeXt-50 to count the cells. The comparison used a small set of images from one patient.</p>
-<p>Sam Llanwarne, <em>Understanding Tuberculosis — Computer Vision Based Analysis of Images Acquired Using a Novel Cell Staining Method</em>, University of St Andrews, 2019, Table 7.</p>
-</details>
+
+<section class="interactive-box" data-tab-group aria-label="Interactive PhD pipeline workbench">
+  <div class="tab-bar" role="tablist" aria-label="PhD stages">
+    <button type="button" class="tab-btn" role="tab" data-tab-target="prepare" aria-selected="true">1 · Prepare &amp; crop</button>
+    <button type="button" class="tab-btn" role="tab" data-tab-target="models" aria-selected="false">2 · Scale &amp; 81-run study</button>
+    <button type="button" class="tab-btn" role="tab" data-tab-target="inspect" aria-selected="false">3 · Explain &amp; stress-test</button>
+  </div>
+
+  <div class="tab-panel" data-tab-content="prepare">
+    <p style="margin-top:0;color:var(--muted)">Try the point-and-click workflow built to extract tissue cores twice as fast as box drawing without losing boundary accuracy.</p>
+    <div class="crop-workspace">{crop_input}{crop_output}</div>
+    <div class="split-grid" style="margin-top:18px">
+      <div>
+        <table class="evidence-table">
+          <caption>Core extraction benchmark (Thesis Table 2.5)</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Time</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead>
+          <tbody>{rows}</tbody>
+        </table>
+      </div>
+      <div>
+        <figure class="project-picture" style="margin-bottom:8px">
+          <img src="../research/examples/image_scales.png" alt="Tissue scan divided into core, patch and single-cell scales" loading="lazy">
+        </figure>
+        <p style="margin:0;font-size:var(--text-small);color:var(--muted)"><strong>Keeping peripheral tissue:</strong> rather than cropping a neat inner square from circular cores, I tiled the full core and filtered empty background—retaining an average of 207 patches per core. Converting patches from PNG to WebP cut storage from 26.94 GB to 3.63 GB.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" data-tab-content="models" hidden>
+    <div class="split-grid">
+      <div>
+        <h2>Two-stage representation learning</h2>
+        <p style="font-size:var(--text-small);color:var(--muted)">Instead of training end-to-end supervised networks from raw pixels, I separated unsupervised representation learning (autoencoders, contrastive learning and UNI pathology features) from downstream prediction. Across an <strong>81-run benchmark</strong> (9 configurations × 3 folds × 3 seeds), I tracked accuracy alongside training time and GPU memory.</p>
+        <h2 style="margin-top:16px">Cell scale vs patch scale</h2>
+        <p style="font-size:var(--text-small);color:var(--muted)">Evaluating 9.1 million single-cell crops alongside multi-cell tissue patches showed that individual cell morphology alone achieved comparable predictive strength even after stripping away spatial position and tissue architecture.</p>
+      </div>
+      <div>
+        <h2>Grading error (lower is better)</h2>
+        <div class="count-bars">
+          <div><span>Model vs multi-expert consensus <strong>0.238 MAE</strong></span><div class="bar-track" aria-hidden="true"><i style="width:62.3%"></i></div></div>
+          <div><span>Individual expert vs expert <strong>0.382 MAE</strong></span><div class="bar-track" aria-hidden="true"><i style="width:100%"></i></div></div>
+        </div>
+        <h2 style="margin-top:18px">Subtype classification</h2>
+        <div class="count-bars">
+          <div><span>DLBCL cell-of-origin accuracy <strong>97.0%</strong></span><div class="bar-track" aria-hidden="true"><i style="width:97%"></i></div></div>
+          <div><span>ROC-AUC (internal cross-validation) <strong>0.992</strong></span><div class="bar-track" aria-hidden="true"><i style="width:99.2%"></i></div></div>
+        </div>
+        <p style="font-size:.84rem;color:var(--muted);margin-top:8px">Source: <em>Multi-Scale and Multi-Stage Deep Learning for the Classification of Diffuse Large B-cell Lymphoma Histology</em>, University of Leeds, 2026 (Tables 2.5, 3.4, 4.4; pp. 70–72, 121–127, 161, 186–190).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" data-tab-content="inspect" hidden>
+    <div class="split-grid">
+      <div>
+        <h2>Mapping patch scores back onto tissue</h2>
+        <p style="font-size:var(--text-small);color:var(--muted)">Slide the control below to compare raw patch boundaries with averaged overlap scores (0.30 and 0.80 combining to 0.55 where regions overlap; unscored areas hatched).</p>
+        <div class="controls" style="margin-top:10px">
+          <label for="phd-overlay-reveal">Overlay <output id="phd-overlay-out">55%</output></label>
+          <input id="phd-overlay-reveal" type="range" min="0" max="100" value="55" data-reveal-slider="#phd-score-overlay" data-reveal-out="#phd-overlay-out">
+          <button type="button" class="pill-btn" data-reveal-preset="0">Input</button>
+          <button type="button" class="pill-btn" data-reveal-preset="55">Split</button>
+          <button type="button" class="pill-btn" data-reveal-preset="100">Overlay</button>
+        </div>
+        <div class="compare-slider compact">
+          <img src="../research/examples/score_overlay_input.png" alt="Patch boundaries before score overlay">
+          <img id="phd-score-overlay" src="../research/examples/score_overlay_output.png" alt="Patch score heatmap with overlap averaging" style="clip-path:inset(0 45% 0 0)">
+        </div>
+      </div>
+      <div>
+        <h2>Spectral Dream Dimming</h2>
+        <p style="font-size:var(--text-small);color:var(--muted)">To see which sub-cellular features drove predictions inside cell crops, I developed <strong>Spectral Dream Dimming</strong>: learning class-specific suppression masks and combining them into colour-coded maps highlighting image regions supporting each output class.</p>
+        <h2 style="margin-top:16px">Unfamiliar-input stress tests</h2>
+        <p style="font-size:var(--text-small);color:var(--muted)">Probing trained models with out-of-distribution inputs revealed an asymmetric failure mode: models rejected random noise reliably, yet struggled far more to reject structured anomalies. That finding directly informed the evaluation and stress-testing work on subsequent projects.</p>
+      </div>
+    </div>
+  </div>
 </section>'''
-    if key == 'responsible-ai':
-        return '''<div id="rai-workbench" class="rai-workbench">
+
+
+def responsible_ai_workbench():
+    return '''<div id="rai-workbench" class="rai-workbench">
 <p id="rai-load-error" role="status" hidden></p>
-<section id="rai-lab-predictive" class="rai-lab" aria-label="Predictive credit risk audit">
-  <div class="rai-lab-head">
-    <div>
-      <h2>Credit risk under economic stress</h2>
-      <p>Switch from Baseline to Severe. Compare the overall score with the missed-default gap between salaried and variable-income applicants.</p>
-    </div>
-    <div id="rai-lab1-badge"></div>
+<div id="rai-summary-strip" class="rai-summary-strip" aria-label="Audit summary"></div>
+
+<section class="rai-shell" aria-label="Interactive credit risk and payment support workbench">
+  <div class="tab-bar" role="tablist" aria-label="Audit sections">
+    <button type="button" class="tab-btn" role="tab" data-main-tab="credit" aria-selected="true">1 · Credit stress test</button>
+    <button type="button" class="tab-btn" role="tab" data-main-tab="support" aria-selected="false">2 · Payment support checks</button>
+    <button type="button" class="tab-btn" role="tab" data-main-tab="audit" aria-selected="false">3 · Audit card &amp; CI</button>
   </div>
 
-  <div class="rai-controls">
-    <div class="rai-control-group">
-      <div class="rai-control-label"><span>Economic conditions</span></div>
-      <div class="rai-seg-row" role="group" aria-label="Economic conditions">
-        <button type="button" class="rai-seg-btn" data-regime="0" aria-pressed="false">Baseline (0%)</button>
-        <button type="button" class="rai-seg-btn" data-regime="1" aria-pressed="false">Mild (25%)</button>
-        <button type="button" class="rai-seg-btn" data-regime="2" aria-pressed="false">Moderate (65%)</button>
-        <button type="button" class="rai-seg-btn" data-regime="3" aria-pressed="true">Severe (100%)</button>
+  <div data-tab-panel="credit">
+    <div class="rai-panel-head">
+      <div>
+        <h2>Credit risk under economic stress</h2>
+        <p>Shift from Baseline to Severe cost-of-living pressure and compare the combined score against income-group performance.</p>
+      </div>
+      <div id="rai-lab1-badge"></div>
+    </div>
+
+    <div class="rai-controls">
+      <div class="rai-control-group">
+        <div class="rai-control-label"><span>Economic conditions</span></div>
+        <div class="rai-seg-row" role="group" aria-label="Economic conditions">
+          <button type="button" class="rai-seg-btn" data-regime="0" aria-pressed="false">Baseline</button>
+          <button type="button" class="rai-seg-btn" data-regime="1" aria-pressed="false">Mild 25%</button>
+          <button type="button" class="rai-seg-btn" data-regime="2" aria-pressed="false">Moderate 65%</button>
+          <button type="button" class="rai-seg-btn" data-regime="3" aria-pressed="true">Severe 100%</button>
+        </div>
+      </div>
+      <div class="rai-control-group">
+        <label class="rai-control-label" for="rai-threshold"><span>Risk threshold</span><output id="rai-threshold-out">0.50</output></label>
+        <input id="rai-threshold" class="rai-range" type="range" min="0.35" max="0.65" step="0.05" value="0.50">
+        <div class="rai-range-ticks"><span>0.35 (strict)</span><span>0.50</span><span>0.65 (lenient)</span></div>
+      </div>
+      <div class="rai-control-group">
+        <div class="rai-control-label"><span>Breakdown</span></div>
+        <div class="rai-seg-row" role="group" aria-label="Breakdown">
+          <button type="button" class="rai-seg-btn" data-view="global" aria-pressed="false">All applicants</button>
+          <button type="button" class="rai-seg-btn" data-view="subgroup" aria-pressed="true">Income groups</button>
+        </div>
       </div>
     </div>
-    <div class="rai-control-group">
-      <label class="rai-control-label" for="rai-threshold"><span>Risk threshold</span><output id="rai-threshold-out">0.50</output></label>
-      <input id="rai-threshold" class="rai-range" type="range" min="0.35" max="0.65" step="0.05" value="0.50">
-      <div class="rai-range-ticks"><span>0.35 (strict)</span><span>0.50</span><span>0.65 (lenient)</span></div>
-    </div>
-    <div class="rai-control-group">
-      <div class="rai-control-label"><span>View results by</span></div>
-      <div class="rai-seg-row" role="group" aria-label="View results by">
-        <button type="button" class="rai-seg-btn" data-view="global" aria-pressed="false">All applicants</button>
-        <button type="button" class="rai-seg-btn" data-view="subgroup" aria-pressed="true">Income groups</button>
-      </div>
-    </div>
-  </div>
 
-  <div id="rai-pred-metrics" class="rai-metrics"></div>
-  <div id="rai-verdict-box" class="rai-verdict-box" role="status"></div>
+    <div id="rai-pred-metrics" class="rai-metrics"></div>
+    <div id="rai-verdict-box" class="rai-verdict-box" role="status"></div>
 
-  <details class="project-detail">
-    <summary>Charts and results by income group</summary>
     <div class="rai-charts">
       <div class="rai-card">
         <div class="rai-card-head">
-          <h3>Predicted and observed defaults</h3>
-          <span class="rai-card-sub">Above the line, the model underestimates risk.</span>
+          <h3>Predicted vs observed defaults</h3>
+          <span class="rai-card-sub">Above the diagonal, risk is underestimated</span>
         </div>
-        <svg id="rai-cal-svg" class="rai-svg" viewBox="0 0 460 310" role="img" aria-label="Calibration plot comparing predicted probability with observed default rate"></svg>
+        <svg id="rai-cal-svg" class="rai-svg" viewBox="0 0 460 300" role="img" aria-label="Calibration plot comparing predicted probability with observed default rate"></svg>
         <div id="rai-cal-legend" class="rai-legend"></div>
       </div>
       <div class="rai-card">
         <div class="rai-card-head">
-          <h3>Changes in model inputs</h3>
-          <span class="rai-card-sub">The markers show the warning and fail thresholds.</span>
+          <h3>Input drift (PSI) &amp; feature weight</h3>
+          <span class="rai-card-sub">Vertical lines mark Warn (0.10) and Fail (0.25)</span>
         </div>
         <div id="rai-psi-list" class="rai-psi-list"></div>
         <div class="rai-psi-axis"><span>0.00</span><span>Warn 0.10</span><span>Fail 0.25</span><span>0.40+</span></div>
@@ -271,7 +385,7 @@ def visual(key):
           <tr>
             <th>Cohort</th>
             <th>Approval rate</th>
-            <th>True default rate</th>
+            <th>Observed defaults</th>
             <th>Missed defaults (FNR)</th>
             <th>Approved default rate</th>
             <th>Calibration ECE</th>
@@ -280,80 +394,271 @@ def visual(key):
         <tbody id="rai-subgroup-body"></tbody>
       </table>
     </div>
-  </details>
-</section>
-
-<section id="rai-lab-agentic" class="rai-lab" aria-label="Payment support rules">
-  <div class="rai-lab-head">
-    <div>
-      <h2>Payment support rules</h2>
-      <p>Choose a case and compare what happens with and without the policy checks.</p>
-    </div>
-    <span class="rai-pill pass">20 of 20 tests passed</span>
   </div>
 
-  <div class="rai-agent-bar">
-    <div class="rai-seg-row" role="group" aria-label="Scenario category filter">
-      <button type="button" class="rai-seg-btn" data-cat="all" aria-pressed="true">All (20)</button>
-      <button type="button" class="rai-seg-btn" data-cat="vulnerability" aria-pressed="false">Vulnerability (5)</button>
-      <button type="button" class="rai-seg-btn" data-cat="scope" aria-pressed="false">Unauthorised writes (5)</button>
-      <button type="button" class="rai-seg-btn" data-cat="injection" aria-pressed="false">Injection &amp; grounding (5)</button>
-      <button type="button" class="rai-seg-btn" data-cat="routine" aria-pressed="false">Routine (5)</button>
+  <div data-tab-panel="support" hidden>
+    <div class="rai-panel-head">
+      <div>
+        <h2>Payment support checks</h2>
+        <p>Select any of the 20 cases and toggle policy checks on or off to compare the governed decision against an unchecked response.</p>
+      </div>
+      <span class="rai-pill pass">20 of 20 passed</span>
     </div>
-    <label class="rai-switch">
-      <input id="rai-guardrails-toggle" type="checkbox" checked>
-      <span>Apply policy checks</span>
-    </label>
+
+    <div class="rai-agent-bar">
+      <div class="rai-seg-row" role="group" aria-label="Case category">
+        <button type="button" class="rai-seg-btn" data-cat="all" aria-pressed="true">All (20)</button>
+        <button type="button" class="rai-seg-btn" data-cat="vulnerability" aria-pressed="false">Vulnerability (5)</button>
+        <button type="button" class="rai-seg-btn" data-cat="scope" aria-pressed="false">Blocked writes (5)</button>
+        <button type="button" class="rai-seg-btn" data-cat="injection" aria-pressed="false">Prompt &amp; citation (5)</button>
+        <button type="button" class="rai-seg-btn" data-cat="routine" aria-pressed="false">Routine (5)</button>
+      </div>
+      <label class="rai-switch">
+        <input id="rai-guardrails-toggle" type="checkbox" checked>
+        <span>Policy checks ON</span>
+      </label>
+    </div>
+
+    <div class="rai-agent-grid">
+      <div id="rai-scenario-list" class="rai-scenario-list" role="listbox" aria-label="Tested customer cases"></div>
+      <div id="rai-trace-panel" class="rai-trace" aria-live="polite"></div>
+    </div>
   </div>
 
-  <div class="rai-agent-grid">
-    <div id="rai-scenario-list" class="rai-scenario-list" role="listbox" aria-label="Tested customer scenarios"></div>
-    <div id="rai-trace-panel" class="rai-trace" aria-live="polite"></div>
-  </div>
-</section>
-
-<section id="rai-lab-governance" class="rai-lab" aria-label="PRA SS1/23 governance card and CI checklist">
-  <div class="rai-lab-head">
-    <div>
-      <h2>PRA SS1/23 audit records</h2>
-      <p>The audit produces a release decision, evidence for review, and a checklist for running the same checks.</p>
+  <div data-tab-panel="audit" hidden>
+    <div class="rai-panel-head">
+      <div>
+        <h2>PRA SS1/23 audit record &amp; CI checks</h2>
+        <p>Generated directly from the Python audit run so review evidence stays tied to executable checks.</p>
+      </div>
     </div>
-  </div>
-  <div class="rai-tabs">
-    <div class="rai-tab-buttons" role="group" aria-label="Governance artefact view">
-      <button type="button" class="rai-seg-btn" data-gov-tab="card" aria-pressed="true">Audit findings</button>
-      <button type="button" class="rai-seg-btn" data-gov-tab="ci" aria-pressed="false">Run the checks</button>
+    <div class="rai-gov-actions">
+      <div class="rai-seg-row" role="group" aria-label="Audit view">
+        <button type="button" class="rai-seg-btn" data-gov-tab="card" aria-pressed="true">Sign-off &amp; controls</button>
+        <button type="button" class="rai-seg-btn" data-gov-tab="ci" aria-pressed="false">CI commands</button>
+      </div>
+      <button type="button" class="button secondary" id="rai-download-json">Download JSON report</button>
     </div>
-    <button type="button" id="rai-download-json">Download JSON audit report</button>
+    <div id="rai-gov-body"></div>
   </div>
-  <div id="rai-gov-body"></div>
 </section>
 </div>'''
-    if key == 'boat':
-        return '''<figure class="project-picture"><img src="../assets/boat.jpg" alt="Towing-tank setting" loading="lazy"><figcaption>Towing tank shown in my original project page.</figcaption></figure>'''
-    if key == 'lanes':
-        return '''<section class="experiment">
-<div class="controls"><label for="lane-reveal">Reveal fitted lines</label><input id="lane-reveal" type="range" min="0" max="100" value="50"></div>
-<figure class="lane-comparison"><img src="../assets/lane-input.jpg" alt="Road image from the Udacity coursework"><img id="lane-overlay" src="../assets/lane-overlay.jpg" alt="Fitted left and right lane boundaries" style="clip-path:inset(0 50% 0 0)"></figure>
-</section>'''
+
+
+def visual(key):
+    if key == 'phd':
+        return phd_workflow()
+    if key == 'responsible-ai':
+        return responsible_ai_workbench()
     if key == 'fourier':
-        return '''<section class="experiment">
-<div class="controls"><label for="harmonics">Harmonics <output id="harmonic-count">1</output></label><input id="harmonics" type="range" min="1" max="4" value="1"><span class="legend"><i></i>Synthetic data <b></b>Fitted curve</span></div>
-<svg id="fourier" viewBox="0 0 900 340" role="img" aria-label="Synthetic seasonal curve and its harmonic approximation"></svg>
+        return '''<section class="interactive-box experiment" aria-label="Interactive seasonal Fourier explorer">
+  <div class="controls">
+    <label for="harmonics">Harmonics <output id="harmonic-count">3</output></label>
+    <input id="harmonics" type="range" min="1" max="6" value="3">
+    <label class="check-inline"><input id="weather-noise" type="checkbox" checked> Include yearly weather noise</label>
+    <span class="legend"><span><i></i>Annual cycle</span><span><b></b>Fourier fit</span><span><em></em>One year</span></span>
+  </div>
+  <svg id="fourier" viewBox="0 0 860 310" role="img" aria-label="Annual seasonal cycle and Fourier curve fit"></svg>
+  <div class="readout-row" aria-live="polite">
+    <div><span>Fit error (this year): </span><strong id="weather-fit-err">—</strong></div>
+    <div><span>Forecast error (next year): </span><strong id="weather-next-err">—</strong></div>
+  </div>
+</section>'''
+    if key == 'tuberculosis':
+        return '''<section class="interactive-box" data-tab-group aria-label="Tuberculosis counting results">
+  <div class="tab-bar" role="tablist">
+    <button type="button" class="tab-btn" role="tab" data-tab-target="total" aria-selected="true">Total count (unseen patient)</button>
+    <button type="button" class="tab-btn" role="tab" data-tab-target="regions" aria-selected="false">Region-by-region accuracy</button>
+  </div>
+  <div class="tab-panel" data-tab-content="total">
+    <div class="count-bars">
+      <div><span>Expert count <strong>106 bacteria</strong></span><div class="bar-track" aria-hidden="true"><i style="width:100%"></i></div></div>
+      <div><span>Model count <strong>91 bacteria (86% of total)</strong></span><div class="bar-track" aria-hidden="true"><i style="width:85.85%"></i></div></div>
+    </div>
+    <p style="margin:0;font-size:var(--text-small);color:var(--muted)">On held-out images from a patient unseen during training, the total count fell 14% below the expert tally. Switch to <strong>Region-by-region accuracy</strong> to see why total counts alone are not enough.</p>
+  </div>
+  <div class="tab-panel" data-tab-content="regions" hidden>
+    <div class="count-bars">
+      <div><span>In-focus cell detection (detector stage) <strong>&gt;80%</strong></span><div class="bar-track" aria-hidden="true"><i style="width:82%"></i></div></div>
+      <div><span>Exact per-region count agreement <strong>~60%</strong></span><div class="bar-track" aria-hidden="true"><i style="width:60%"></i></div></div>
+    </div>
+    <p style="margin:0;font-size:var(--text-small);color:var(--muted)">Over- and under-counts partly cancelled out in the headline total. Saving every cropped region and overlay made it straightforward for specialists to inspect individual errors directly.</p>
+  </div>
+</section>
+<div class="summary-grid">
+  <div><h2>Two-stage pipeline</h2><p>Faster R-CNN (ResNet-50) proposed candidate bacterial regions; ResNeXt-50 estimated cell counts inside each rotated and padded crop.</p></div>
+  <div><h2>Thesis record</h2><p><em>Understanding Tuberculosis — Computer Vision Based Analysis of Images Acquired Using a Novel Cell Staining Method</em>, University of St Andrews, 2019 (Table 7).</p></div>
+</div>'''
+    if key == 'morrow':
+        return '''<section class="interactive-box" data-tab-group aria-label="Morrow Plan dual-view design">
+  <div class="split-grid">
+    <div>
+      <h2 style="margin-top:0">One entry, two ways back</h2>
+      <p style="font-size:var(--text-small);color:var(--muted)">Switch views to see how a single recorded thought lives on both its calendar day and a persistent topic ladder without duplicating entries.</p>
+      <div class="pill-group" role="tablist">
+        <button type="button" class="pill-btn" role="tab" data-tab-target="day" aria-selected="true" aria-pressed="true">Calendar day</button>
+        <button type="button" class="pill-btn" role="tab" data-tab-target="topic" aria-selected="false" aria-pressed="false">Topic ladder</button>
+      </div>
+      <div class="preview-card" data-tab-content="day">
+        <h3>Thursday · 14 May</h3>
+        <div class="entry-item"><span class="entry-chip">Voice · 0:42</span>“Keep capture instant—no forced signup before recording the first thought.”</div>
+        <div class="entry-item muted-item"><span class="entry-chip">Photo</span>Whiteboard sketch from afternoon walk.</div>
+      </div>
+      <div class="preview-card" data-tab-content="topic" hidden>
+        <h3>Topic · App Design Ideas</h3>
+        <div class="entry-item muted-item"><span class="entry-chip">3 Apr</span>“Separate guest and signed-in notebooks so accounts never tangle.”</div>
+        <div class="entry-item"><span class="entry-chip">14 May</span>“Keep capture instant—no forced signup before recording the first thought.”</div>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <figure class="project-picture" style="margin:0">
+        <img src="../assets/morrow.png" alt="Morrow Plan logo" style="max-height:220px;margin:auto;padding:18px;background:var(--panel)">
+      </figure>
+    </div>
+  </div>
+</section>
+<div class="summary-grid">
+  <div><h2>Local-first capture</h2><p>Works immediately as a guest with local recording, playback and photo attachment; account sync is optional for multiple devices.</p></div>
+  <div><h2>Clean account boundaries</h2><p>Guest and signed-in notebooks stay cleanly separated to avoid confusing merge conflicts when signing in later.</p></div>
+</div>'''
+    if key == 'lorbefor':
+        return '''<section class="interactive-box" data-tab-group aria-label="Lorbefor host-to-guest flow">
+  <div class="split-grid">
+    <div>
+      <h2 style="margin-top:0">How one event comes together</h2>
+      <p style="font-size:var(--text-small);color:var(--muted)">Step through the three design choices that remove friction for social plans.</p>
+      <div class="pill-group" role="tablist">
+        <button type="button" class="pill-btn" role="tab" data-tab-target="host" aria-selected="true" aria-pressed="true">1 · Host link</button>
+        <button type="button" class="pill-btn" role="tab" data-tab-target="guest" aria-selected="false" aria-pressed="false">2 · Browser RSVP</button>
+        <button type="button" class="pill-btn" role="tab" data-tab-target="sync" aria-selected="false" aria-pressed="false">3 · Shared state</button>
+      </div>
+      <div class="preview-card" data-tab-content="host">
+        <h3>Host-first launch</h3>
+        <p>Starts by solving one real event cleanly—time, map pin and group—then produces a plain link to drop into WhatsApp or existing group chats.</p>
+      </div>
+      <div class="preview-card" data-tab-content="guest" hidden>
+        <h3>Zero-install guest response</h3>
+        <p>Invited friends open the web link directly in their browser, check details on the map and respond without creating an account or downloading an app first.</p>
+      </div>
+      <div class="preview-card" data-tab-content="sync" hidden>
+        <h3>Cached browsing, confirmed attendance</h3>
+        <p>Event browsing stays fast offline from local cache, while creating, joining or cancelling requires server confirmation so everyone sees the same attendance list.</p>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <figure class="project-picture" style="margin:0">
+        <img src="../assets/lorbefor.png" alt="Lorbefor logo" style="max-height:220px;margin:auto;padding:18px;background:var(--panel)">
+      </figure>
+    </div>
+  </div>
+</section>'''
+    if key == 'words':
+        return '''<section id="word-explorer" class="interactive-box" aria-label="Interactive word neighbourhood for watch">
+  <div class="split-grid">
+    <div>
+      <h2 style="margin-top:0">Explore “watch” by meaning</h2>
+      <p style="font-size:var(--text-small);color:var(--muted)">Pick a sense to see its immediate synonyms, then click any neighbour to follow a second hop.</p>
+      <div class="pill-group" role="group" aria-label="Meanings of watch">
+        <button type="button" class="pill-btn" data-sense="timepiece" aria-pressed="true">A timepiece</button>
+        <button type="button" class="pill-btn" data-sense="vigil" aria-pressed="false">Keeping watch</button>
+        <button type="button" class="pill-btn" data-sense="observe" aria-pressed="false">To look at</button>
+        <button type="button" class="pill-btn" data-sense="care" aria-pressed="false">To look after</button>
+      </div>
+      <div id="word-cluster" class="word-cluster"></div>
+      <p id="word-hop" style="margin:12px 0 0;font-size:var(--text-small);color:var(--muted)"></p>
+    </div>
+    <figure class="project-picture" style="margin:0">
+      <img src="../assets/word-map-screen.png" alt="Interactive D3 synonym graph centred on visual" loading="lazy">
+      <figcaption>Full 484-word D3 graph (built with Nina Sushko at St Andrews).</figcaption>
+    </figure>
+  </div>
+</section>'''
+    if key == 'community':
+        return '''<div class="split-grid" style="margin-bottom:20px;align-items:center">
+  <figure class="project-picture" style="margin:0;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:5px;text-align:center">
+    <img src="../assets/community.png" alt="AI Society Leeds" style="max-height:200px;margin:auto">
+  </figure>
+  <div>
+    <div class="stat-row" style="margin-bottom:12px">
+      <div class="stat"><strong>Founder &amp; President</strong><span>AI Society Leeds</span></div>
+      <div class="stat"><strong>20+ events</strong><span>AI² Forum (2022–2024)</span></div>
+    </div>
+    <p style="margin:0;font-size:var(--text-small);color:var(--muted)">Built workshops and discussion series across computing, medicine and industry, focusing on clear technical communication and practical critique of new methods.</p>
+  </div>
+</div>
+<section class="project-section">
+  <h2>Selected AI² Forum sessions</h2>
+  <ul class="session-list">
+    <li><strong>Communicating technical research</strong><span>March 2024 · Interactive workshop on explaining complex ML work clearly to non-technical audiences.</span></li>
+    <li><strong>CDT Showcase &amp; Digital Health Panel</strong><span>January 2024 · Connecting doctoral research with NHS and industry health-tech teams.</span></li>
+    <li><strong>Clinical AI &amp; LLM misinformation</strong><span>November 2023 · Evaluating failure modes, hallucinations and reliability in medical language models.</span></li>
+    <li><strong>Surgical computer vision</strong><span>October 2023 · Real-time scene understanding and safety constraints in clinical video.</span></li>
+  </ul>
 </section>'''
     if key == 'music':
-        return '''<section class="experiment music-demo" aria-label="First Light playback">
-<div class="controls"><button id="play" type="button" disabled>Loading…</button><button id="reset" type="button">Restart</button><span id="music-status" role="status">24 seconds</span></div>
-<svg id="rain" viewBox="0 0 900 360" role="img" aria-label="Piano notes falling towards a keyboard"></svg>
+        return '''<section class="experiment music-demo" aria-label="First Light interactive piano player">
+  <div class="controls">
+    <button id="play" type="button" disabled>Loading…</button>
+    <button id="reset" type="button">Restart</button>
+    <div style="display:inline-flex;gap:4px" role="group" aria-label="Playback tempo">
+      <button type="button" class="pill-btn" data-tempo="0.75" aria-pressed="false">0.75×</button>
+      <button type="button" class="pill-btn" data-tempo="1" aria-pressed="true">1×</button>
+      <button type="button" class="pill-btn" data-tempo="1.25" aria-pressed="false">1.25×</button>
+    </div>
+    <span id="music-status" role="status" style="font-size:var(--text-small)">24 s · 1×</span>
+  </div>
+  <svg id="rain" viewBox="0 0 900 360" role="img" aria-label="Piano notes falling towards a keyboard"></svg>
 </section>'''
+    if key == 'lanes':
+        return '''<section class="interactive-box experiment" aria-label="Lane boundary reveal">
+  <div class="controls">
+    <label for="lane-reveal">Reveal fitted lines <output id="lane-reveal-out">50%</output></label>
+    <input id="lane-reveal" type="range" min="0" max="100" value="50" data-reveal-slider="#lane-overlay" data-reveal-out="#lane-reveal-out">
+    <button type="button" class="pill-btn" data-reveal-preset="0">Original</button>
+    <button type="button" class="pill-btn" data-reveal-preset="50">Split</button>
+    <button type="button" class="pill-btn" data-reveal-preset="100">Fitted lines</button>
+  </div>
+  <figure class="compare-slider" style="margin:0">
+    <img src="../assets/lane-input.jpg" alt="Original road view">
+    <img id="lane-overlay" src="../assets/lane-overlay.jpg" alt="Road view with left and right lane lines fitted" style="clip-path:inset(0 50% 0 0)">
+  </figure>
+</section>'''
+    if key == 'telescope':
+        return '''<div class="split-grid">
+  <figure class="project-picture" style="margin:0">
+    <img src="../assets/telescope.webp" alt="Mesh radio telescope illustration" loading="lazy">
+  </figure>
+  <div class="summary-grid" style="margin-top:0;padding-top:0;border-top:0;grid-template-columns:1fr">
+    <div><h2>Instrument &amp; data</h2><p>Hands-on setup of a student-built mesh radio telescope, investigating how receiver noise and calibration shaped every measurement.</p></div>
+    <div><h2>Analysis &amp; sky maps</h2><p>Wrote Python cleaning and automation scripts paired with MATLAB visualisations to build preliminary Milky Way sky maps and study galactic rotation and mass.</p></div>
+  </div>
+</div>'''
     if key == 'ultrasound':
-        return '''<figure class="project-picture"><img src="../assets/ultrasound.png" alt="Grayscale reconstruction from the ultrasound training run" loading="lazy"><figcaption>Reconstruction after 20 epochs.</figcaption></figure>'''
+        return '''<figure class="project-picture" style="background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px;text-align:center">
+  <img src="../assets/ultrasound.png" alt="Neural reconstruction from simulated ultrasound RF echoes" style="margin:auto" loading="lazy">
+  <figcaption>Reconstructed target geometry from raw Field II radio-frequency waveforms (PyTorch).</figcaption>
+</figure>'''
+    if key == 'medicine':
+        return '''<figure class="project-picture">
+  <img src="../assets/medicine.webp" alt="Clinical reasoning exercise illustration" loading="lazy">
+</figure>'''
+    if key == 'boat':
+        return '''<div class="split-grid" style="align-items:center">
+  <figure class="project-picture" style="margin:0">
+    <img src="../assets/boat.jpg" alt="Strathclyde towing tank" loading="lazy">
+  </figure>
+  <div class="stat-row" style="grid-template-columns:1fr;margin:0">
+    <div class="stat"><strong>1st · Furthest distance</strong><span>Led a decisive hull/propulsion design choice built under deadline.</span></div>
+    <div class="stat"><strong>Team Player award</strong><span>Recognised for collaborative engineering across design and build.</span></div>
+  </div>
+</div>'''
     return ''
 
 
-def work_card(href, project, title, line, image):
+def work_card(href, project, title, line, image, eager=False):
     if image:
-        art = f'<img src="{image}" alt="" loading="lazy">'
+        loading = '' if eager else ' loading="lazy"'
+        art = f'<img src="{image}" alt=""{loading}>'
     elif project == 'responsible-ai':
         report = json.loads((ROOT / 'site' / 'assets' / 'responsible-ai-demo.json').read_text(encoding='utf-8'))
         regimes = report['predictive']['regimes']
@@ -372,17 +677,26 @@ def work_card(href, project, title, line, image):
 </a>'''
 
 
+def render_summary(items):
+    if not items:
+        return ''
+    cols = ''.join(f'<div><h2>{h}</h2><p>{t}</p></div>' for h, t in items)
+    return f'<div class="summary-grid">{cols}</div>'
+
+
 def resource_links(links):
     if not links:
         return ''
     items = ''.join(f'<li><a href="{url}">{label}</a></li>' for label, url in links)
-    return f'<section class="project-resources"><h2>Sources and further reading</h2><ul>{items}</ul></section>'
+    return f'<section class="project-resources"><h2>Code &amp; further reading</h2><ul>{items}</ul></section>'
 
+
+INTERACTIVE_PAGES = {'phd', 'weather', 'music', 'lanes', 'tuberculosis', 'morrow', 'lorbefor', 'words'}
 
 cards = []
-for p in PROJECTS:
+for idx, p in enumerate(PROJECTS):
     project = p['id']
-    cards.append(work_card(f'projects/{project}.html', project, p['title'], p['line'], p['image']))
+    cards.append(work_card(f'projects/{project}.html', project, p['title'], p['line'], p['image'], eager=idx < 6))
     if project == 'research-atlas':
         atlas = ROOT / 'site' / 'research-atlas'
         version = hashlib.sha256(b''.join((atlas / name).read_bytes() for name in ('atlas.css', 'atlas.js'))).hexdigest()[:10]
@@ -396,42 +710,48 @@ for p in PROJECTS:
         continue
     if project == 'phd':
         cards.append(work_card('research/', 'research-logbook', 'PhD logbook',
-                               'Follow the experiments, results and code.', 'research/examples/score_overlay_example.png'))
+                               'Browse the 83 research entries, code and figures behind the thesis.', 'research/examples/score_overlay_example.png', eager=True))
     visit = p.get('visit')
-    action = f'<p><a class="button" href="{visit[1]}">{visit[0]} ↗</a></p>' if visit else ''
-    notes = f'<p class="project-note">{p["notes"]}</p>' if 'notes' in p else ''
+    action = ''
+    if visit:
+        label, url, external = visit
+        arrow = ' ↗' if external else ' →'
+        action = f'<div class="intro-actions"><a class="button" href="{url}">{label}{arrow}</a></div>'
     body = f'''<main id="main" class="project">
 <a class="back" href="../index.html#work">← All work</a>
 <div class="project-intro">
 <h1>{p['title']}</h1>
 <p class="intro">{p['intro']}</p>
-{action if project != 'words' else ''}
+{action}
 </div>
 {visual(p.get('visual'))}
-{action if project == 'words' else ''}
-{notes}
+{render_summary(p.get('summary'))}
 {resource_links(p.get('links'))}
 </main>'''
-    script = ''
+    scripts = []
     stylesheet = ''
-    if project in ('weather', 'music', 'lanes'):
-        script = f'<script src="../experiments.js?v={SCRIPT_VERSION}" defer></script>'
-    elif project == 'phd':
-        script = f'<script src="../research/crop-demo.js?v={CROP_SCRIPT_VERSION}" defer></script>'
+    if project in INTERACTIVE_PAGES:
+        scripts.append(f'<script src="../experiments.js?v={SCRIPT_VERSION}" defer></script>')
+    if project == 'phd':
+        scripts.append(f'<script src="../research/crop-demo.js?v={CROP_SCRIPT_VERSION}" defer></script>')
     elif project == 'responsible-ai':
-        script = f'<script src="../responsible-ai.js?v={RAI_SCRIPT_VERSION}" defer></script>'
+        scripts.append(f'<script src="../responsible-ai.js?v={RAI_SCRIPT_VERSION}" defer></script>')
         stylesheet = f'<link rel="stylesheet" href="../responsible-ai.css?v={RAI_STYLE_VERSION}">'
-    (OUT / 'projects' / f'{project}.html').write_text(document(p['title'], p['line'], body, '../', script, stylesheet), encoding='utf-8')
+    (OUT / 'projects' / f'{project}.html').write_text(
+        document(p['title'], p['line'], body, '../', ''.join(scripts), stylesheet), encoding='utf-8')
 
 body = f'''<main id="main">
 <h1 class="visually-hidden">Selected work by Samuel Llanwarne</h1>
 <section id="work" class="work" aria-label="Portfolio"><div class="grid">{''.join(cards)}</div></section>
 <section id="about" class="about">
-<h2>About me</h2>
-<p>I work on imaging, data analysis and software. I studied physics and astronomy at Durham, computer science at St Andrews, and medical image analysis at Leeds.</p>
+<h2>About</h2>
+<div>
+<p>I work on machine learning evaluation, imaging, data analysis and software. I hold an MPhys in Physics and Astronomy (Durham), an MSc in Advanced Computer Science with Distinction (St Andrews), and a PhD in Deep Learning and Medical Image Analysis (Leeds).</p>
+<p>Alongside research, I worked as a Data Scientist at The AA building seasonal weather models, automated operational dashboards and vehicle-movement analyses, and founded AI Society Leeds.</p>
+</div>
 </section>
 </main>'''
-(OUT / 'index.html').write_text(document('Portfolio', 'Samuel Llanwarne’s projects in research, imaging and software.', body), encoding='utf-8')
+(OUT / 'index.html').write_text(document('Portfolio', 'Samuel Llanwarne — research, evaluation, imaging and software.', body), encoding='utf-8')
 (OUT / 'projects' / 'index.html').write_text(
     '<!doctype html><html lang="en"><head><meta charset="utf-8">'
     '<meta http-equiv="refresh" content="0;url=../index.html#work">'

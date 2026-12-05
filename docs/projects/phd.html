@@ -1,20 +1,33 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lymphoma image analysis — Samuel Llanwarne</title><meta name="description" content="From tissue scans to staining grades and subtype labels.">
-<link rel="stylesheet" href="../style.css?v=8086e0aa87"></head><body><a class="skip" href="#main">Skip to content</a>
+<title>Lymphoma image analysis — Samuel Llanwarne</title><meta name="description" content="Multi-scale deep learning across 9.1M cells, 230k patches and 1,109 tissue cores.">
+<link rel="stylesheet" href="../style.css?v=c5cb2fd8eb"></head><body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project">
 <a class="back" href="../index.html#work">← All work</a>
 <div class="project-intro">
 <h1>Lymphoma image analysis</h1>
-<p class="intro">For my doctorate at Leeds, I broke large tissue scans into cores, patches and cells. I tested which view best matched expert staining grades and supplied lymphoma subtype labels.</p>
-
+<p class="intro">My PhD at the University of Leeds turned nearly a terabyte of whole-slide lymphoma scans into a multi-scale pipeline covering core extraction, self-supervised representation learning, grading, subtype classification and visual explanation.</p>
+<div class="intro-actions"><a class="button" href="../research/">Open the full PhD logbook →</a></div>
 </div>
-<section class="project-section" aria-labelledby="crop-title">
-<h2 id="crop-title">Mark a tissue core</h2>
-<p>I clicked the centre of each core. The tool cut a fixed-size square and saved its position on the full scan.</p>
-<div class="crop-workspace"><div class="lab-demo">
-  <canvas id="crop-image" data-source="../research/examples/example_grid.png" width="640" height="240" tabindex="0" aria-label="Generated scan for marking crop centres" aria-describedby="demo-help"></canvas>
-  <p id="demo-help" class="lab-card-note">Click a core on the generated scan, or use the arrow keys and Enter.</p>
+<div class="stat-row" aria-label="Doctoral thesis key figures">
+  <div class="stat"><strong>925.9 GB → 3.63 GB</strong><span>Raw scans structured into WebP patches (86.5% smaller than PNG)</span></div>
+  <div class="stat"><strong>9.13M cells</strong><span>Alongside 229,683 patches and 1,109 tissue cores</span></div>
+  <div class="stat"><strong>0.238 MAE</strong><span>IHC grading error vs consensus (inter-expert MAE: 0.382)</span></div>
+  <div class="stat"><strong>97.0% · 0.992 AUC</strong><span>DLBCL molecular subtype classification (internal validation)</span></div>
+</div>
+
+<section class="interactive-box" data-tab-group aria-label="Interactive PhD pipeline workbench">
+  <div class="tab-bar" role="tablist" aria-label="PhD stages">
+    <button type="button" class="tab-btn" role="tab" data-tab-target="prepare" aria-selected="true">1 · Prepare &amp; crop</button>
+    <button type="button" class="tab-btn" role="tab" data-tab-target="models" aria-selected="false">2 · Scale &amp; 81-run study</button>
+    <button type="button" class="tab-btn" role="tab" data-tab-target="inspect" aria-selected="false">3 · Explain &amp; stress-test</button>
+  </div>
+
+  <div class="tab-panel" data-tab-content="prepare">
+    <p style="margin-top:0;color:var(--muted)">Try the point-and-click workflow built to extract tissue cores twice as fast as box drawing without losing boundary accuracy.</p>
+    <div class="crop-workspace"><div class="lab-demo">
+  <canvas id="crop-image" data-source="../research/examples/example_grid.png" width="640" height="240" tabindex="0" aria-label="Tissue-array scan for marking core centres" aria-describedby="demo-help"></canvas>
+  <p id="demo-help" class="lab-card-note">Click any core centre to cut a 96 × 96 square and log its coordinates (or use arrow keys and Enter).</p>
 </div>
 
 <div class="demo-preview">
@@ -23,35 +36,73 @@
 </div>
 <div class="demo-actions"><button id="crop-edge" type="button">Try edge core</button><button id="crop-undo" type="button" disabled>Undo last</button><button id="crop-download" type="button" disabled>Download marks (CSV)</button></div>
 </div>
-<p>One click took 3 seconds per core versus 6 seconds for drawing a rectangle, with the same precision and recall in the thesis comparison.</p>
-<details class="project-detail">
-<summary>Compare the four cropping methods</summary>
-<table class="evidence-table">
-<caption>Core extraction, thesis Table 2.5</caption>
-<thead><tr><th scope="col">Method</th><th scope="col">Per core</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead>
-<tbody><tr><th scope="row">Hough transform</th><td>0.06 s</td><td>0.91</td><td>0.89</td></tr><tr><th scope="row">Grid method</th><td>0.5 s</td><td>0.98</td><td>1.00</td></tr><tr><th scope="row">Manual rectangles</th><td>6 s</td><td>1.00</td><td>1.00</td></tr><tr><th scope="row">Point-and-click</th><td>3 s</td><td>1.00</td><td>1.00</td></tr></tbody>
-</table>
-<p>The grid was faster but could clip cores that sat off-centre. Point-and-click let me choose the centre directly.</p>
-</details>
-</section>
-<section class="project-section">
-<h2>From crops to predictions</h2>
-<p>I used the same set of 1,109 cores to make 229,683 patches and extract 9,126,415 cell instances. WebP reduced patch storage from 26.94 GB to 3.63 GB.</p>
-<p>I compared cores, patches and cells against expert staining grades. The patch model’s average error was 0.238 grade points. For subtype classification, patch features reached 97.0% accuracy under the thesis’s internal validation.</p>
-<p>To inspect a prediction, I mapped scores back onto tissue coordinates and tested which regions mattered by dimming parts of the image.</p>
-<details class="project-detail">
-<summary>See how scores map back to the image</summary>
-<figure class="project-picture">
-<img src="../research/examples/score_overlay_example.png" width="1247" height="536" alt="Two overlapping image patches score 0.30 and 0.80. Their overlap shows the mean, 0.55. Unscored areas are hatched." loading="lazy">
-<figcaption>Two example patches show how I display scores where they overlap.</figcaption>
-</figure>
-</details>
-<details class="project-detail">
-<summary>Thesis references</summary>
-<p>Samuel Llanwarne, <em>Multi-Scale and Multi-Stage Deep Learning for the Classification of Diffuse Large B-cell Lymphoma Histology</em>, University of Leeds, 2026. Core extraction p. 70, storage pp. 71–72, subtype results Table 4.4, data scale p. 186 and validation p. 190.</p>
-</details>
+    <div class="split-grid" style="margin-top:18px">
+      <div>
+        <table class="evidence-table">
+          <caption>Core extraction benchmark (Thesis Table 2.5)</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Time</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead>
+          <tbody><tr><th scope="row">Hough transform</th><td>0.06 s</td><td>0.91</td><td>0.89</td></tr><tr><th scope="row">Grid method</th><td>0.5 s</td><td>0.98</td><td>1.00</td></tr><tr><th scope="row">Manual rectangles</th><td>6 s</td><td>1.00</td><td>1.00</td></tr><tr class="highlight"><th scope="row">Point-and-click</th><td>3 s</td><td>1.00</td><td>1.00</td></tr></tbody>
+        </table>
+      </div>
+      <div>
+        <figure class="project-picture" style="margin-bottom:8px">
+          <img src="../research/examples/image_scales.png" alt="Tissue scan divided into core, patch and single-cell scales" loading="lazy">
+        </figure>
+        <p style="margin:0;font-size:var(--text-small);color:var(--muted)"><strong>Keeping peripheral tissue:</strong> rather than cropping a neat inner square from circular cores, I tiled the full core and filtered empty background—retaining an average of 207 patches per core. Converting patches from PNG to WebP cut storage from 26.94 GB to 3.63 GB.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" data-tab-content="models" hidden>
+    <div class="split-grid">
+      <div>
+        <h2>Two-stage representation learning</h2>
+        <p style="font-size:var(--text-small);color:var(--muted)">Instead of training end-to-end supervised networks from raw pixels, I separated unsupervised representation learning (autoencoders, contrastive learning and UNI pathology features) from downstream prediction. Across an <strong>81-run benchmark</strong> (9 configurations × 3 folds × 3 seeds), I tracked accuracy alongside training time and GPU memory.</p>
+        <h2 style="margin-top:16px">Cell scale vs patch scale</h2>
+        <p style="font-size:var(--text-small);color:var(--muted)">Evaluating 9.1 million single-cell crops alongside multi-cell tissue patches showed that individual cell morphology alone achieved comparable predictive strength even after stripping away spatial position and tissue architecture.</p>
+      </div>
+      <div>
+        <h2>Grading error (lower is better)</h2>
+        <div class="count-bars">
+          <div><span>Model vs multi-expert consensus <strong>0.238 MAE</strong></span><div class="bar-track" aria-hidden="true"><i style="width:62.3%"></i></div></div>
+          <div><span>Individual expert vs expert <strong>0.382 MAE</strong></span><div class="bar-track" aria-hidden="true"><i style="width:100%"></i></div></div>
+        </div>
+        <h2 style="margin-top:18px">Subtype classification</h2>
+        <div class="count-bars">
+          <div><span>DLBCL cell-of-origin accuracy <strong>97.0%</strong></span><div class="bar-track" aria-hidden="true"><i style="width:97%"></i></div></div>
+          <div><span>ROC-AUC (internal cross-validation) <strong>0.992</strong></span><div class="bar-track" aria-hidden="true"><i style="width:99.2%"></i></div></div>
+        </div>
+        <p style="font-size:.84rem;color:var(--muted);margin-top:8px">Source: <em>Multi-Scale and Multi-Stage Deep Learning for the Classification of Diffuse Large B-cell Lymphoma Histology</em>, University of Leeds, 2026 (Tables 2.5, 3.4, 4.4; pp. 70–72, 121–127, 161, 186–190).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" data-tab-content="inspect" hidden>
+    <div class="split-grid">
+      <div>
+        <h2>Mapping patch scores back onto tissue</h2>
+        <p style="font-size:var(--text-small);color:var(--muted)">Slide the control below to compare raw patch boundaries with averaged overlap scores (0.30 and 0.80 combining to 0.55 where regions overlap; unscored areas hatched).</p>
+        <div class="controls" style="margin-top:10px">
+          <label for="phd-overlay-reveal">Overlay <output id="phd-overlay-out">55%</output></label>
+          <input id="phd-overlay-reveal" type="range" min="0" max="100" value="55" data-reveal-slider="#phd-score-overlay" data-reveal-out="#phd-overlay-out">
+          <button type="button" class="pill-btn" data-reveal-preset="0">Input</button>
+          <button type="button" class="pill-btn" data-reveal-preset="55">Split</button>
+          <button type="button" class="pill-btn" data-reveal-preset="100">Overlay</button>
+        </div>
+        <div class="compare-slider compact">
+          <img src="../research/examples/score_overlay_input.png" alt="Patch boundaries before score overlay">
+          <img id="phd-score-overlay" src="../research/examples/score_overlay_output.png" alt="Patch score heatmap with overlap averaging" style="clip-path:inset(0 45% 0 0)">
+        </div>
+      </div>
+      <div>
+        <h2>Spectral Dream Dimming</h2>
+        <p style="font-size:var(--text-small);color:var(--muted)">To see which sub-cellular features drove predictions inside cell crops, I developed <strong>Spectral Dream Dimming</strong>: learning class-specific suppression masks and combining them into colour-coded maps highlighting image regions supporting each output class.</p>
+        <h2 style="margin-top:16px">Unfamiliar-input stress tests</h2>
+        <p style="font-size:var(--text-small);color:var(--muted)">Probing trained models with out-of-distribution inputs revealed an asymmetric failure mode: models rejected random noise reliably, yet struggled far more to reject structured anomalies. That finding directly informed the evaluation and stress-testing work on subsequent projects.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-
-<section class="project-resources"><h2>Sources and further reading</h2><ul><li><a href="../research/">Read the research logbook</a></li><li><a href="../research/#figures/run_grading_example.py">Follow one example grade to the results</a></li><li><a href="../research/#heatmaps">Inspect the model explanations</a></li></ul></section>
-</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../research/crop-demo.js?v=cc0233e9e7" defer></script></body></html>
+<section class="project-resources"><h2>Code &amp; further reading</h2><ul><li><a href="../research/">Full PhD logbook (scripts, splits & figures)</a></li><li><a href="../research/#figures/run_grading_example.py">Worked grading example</a></li><li><a href="../research/#heatmaps">Model explanation notes</a></li></ul></section>
+</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../experiments.js?v=743522c5f6" defer></script><script src="../research/crop-demo.js?v=cc0233e9e7" defer></script></body></html>

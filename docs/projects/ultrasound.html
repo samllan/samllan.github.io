@@ -1,16 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reconstructing shapes from ultrasound — Samuel Llanwarne</title><meta name="description" content="Use simulated echoes to reconstruct a known shape.">
-<link rel="stylesheet" href="../style.css?v=8086e0aa87"></head><body><a class="skip" href="#main">Skip to content</a>
+<title>Reconstructing shapes from ultrasound — Samuel Llanwarne</title><meta name="description" content="Mapping raw Field II radio-frequency waveforms straight to target geometry.">
+<link rel="stylesheet" href="../style.css?v=c5cb2fd8eb"></head><body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project">
 <a class="back" href="../index.html#work">← All work</a>
 <div class="project-intro">
 <h1>Reconstructing shapes from ultrasound</h1>
-<p class="intro">I used Field II to simulate ultrasound echoes, then trained a PyTorch model to reconstruct the known shape from the received waveforms.</p>
+<p class="intro">Simulated ultrasound radio-frequency echoes with Field II and trained PyTorch models to reconstruct known object shapes directly from received waveforms.</p>
 
 </div>
-<figure class="project-picture"><img src="../assets/ultrasound.png" alt="Grayscale reconstruction from the ultrasound training run" loading="lazy"><figcaption>Reconstruction after 20 epochs.</figcaption></figure>
-
-<p class="project-note">The saved result shows a training example after 20 epochs. I used the simulated object as the reference so I could compare it with the reconstruction.</p>
+<figure class="project-picture" style="background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px;text-align:center">
+  <img src="../assets/ultrasound.png" alt="Neural reconstruction from simulated ultrasound RF echoes" style="margin:auto" loading="lazy">
+  <figcaption>Reconstructed target geometry from raw Field II radio-frequency waveforms (PyTorch).</figcaption>
+</figure>
+<div class="summary-grid"><div><h2>Pipeline</h2><p>Generated RF echo datasets in Field II (building on Jørgen Arendt Jensen’s scripts) and fed raw waveform tensors into neural reconstruction models.</p></div><div><h2>Focus</h2><p>Investigated direct waveform-to-image learning alongside standard beamforming geometry using known target shapes as ground truth.</p></div></div>
 
 </main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer></body></html>

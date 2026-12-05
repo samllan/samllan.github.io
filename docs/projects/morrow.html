@@ -1,16 +1,45 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morrow Plan — Samuel Llanwarne</title><meta name="description" content="Record a thought and find it again by date or collection.">
-<link rel="stylesheet" href="../style.css?v=8086e0aa87"></head><body><a class="skip" href="#main">Skip to content</a>
+<title>Morrow Plan — Samuel Llanwarne</title><meta name="description" content="Voice-first reflection organised by day and topic without duplicate entries.">
+<link rel="stylesheet" href="../style.css?v=c5cb2fd8eb"></head><body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project">
 <a class="back" href="../index.html#work">← All work</a>
 <div class="project-intro">
 <h1>Morrow Plan</h1>
-<p class="intro">I built Morrow Plan around a short task: record a thought before it disappears, then find it again when it’s useful.</p>
-<p><a class="button" href="https://morrowplan.com/">Open Morrow Plan ↗</a></p>
+<p class="intro">Capture a spoken or written note in seconds, keep it local without forced signup, and find it again either on the calendar day it happened or inside an ongoing topic thread.</p>
+<div class="intro-actions"><a class="button" href="https://morrowplan.com/">Open Morrow Plan ↗</a></div>
+</div>
+<section class="interactive-box" data-tab-group aria-label="Morrow Plan dual-view design">
+  <div class="split-grid">
+    <div>
+      <h2 style="margin-top:0">One entry, two ways back</h2>
+      <p style="font-size:var(--text-small);color:var(--muted)">Switch views to see how a single recorded thought lives on both its calendar day and a persistent topic ladder without duplicating entries.</p>
+      <div class="pill-group" role="tablist">
+        <button type="button" class="pill-btn" role="tab" data-tab-target="day" aria-selected="true" aria-pressed="true">Calendar day</button>
+        <button type="button" class="pill-btn" role="tab" data-tab-target="topic" aria-selected="false" aria-pressed="false">Topic ladder</button>
+      </div>
+      <div class="preview-card" data-tab-content="day">
+        <h3>Thursday · 14 May</h3>
+        <div class="entry-item"><span class="entry-chip">Voice · 0:42</span>“Keep capture instant—no forced signup before recording the first thought.”</div>
+        <div class="entry-item muted-item"><span class="entry-chip">Photo</span>Whiteboard sketch from afternoon walk.</div>
+      </div>
+      <div class="preview-card" data-tab-content="topic" hidden>
+        <h3>Topic · App Design Ideas</h3>
+        <div class="entry-item muted-item"><span class="entry-chip">3 Apr</span>“Separate guest and signed-in notebooks so accounts never tangle.”</div>
+        <div class="entry-item"><span class="entry-chip">14 May</span>“Keep capture instant—no forced signup before recording the first thought.”</div>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <figure class="project-picture" style="margin:0">
+        <img src="../assets/morrow.png" alt="Morrow Plan logo" style="max-height:220px;margin:auto;padding:18px;background:var(--panel)">
+      </figure>
+    </div>
+  </div>
+</section>
+<div class="summary-grid">
+  <div><h2>Local-first capture</h2><p>Works immediately as a guest with local recording, playback and photo attachment; account sync is optional for multiple devices.</p></div>
+  <div><h2>Clean account boundaries</h2><p>Guest and signed-in notebooks stay cleanly separated to avoid confusing merge conflicts when signing in later.</p></div>
 </div>
 
 
-<p class="project-note">Record a voice note or add text and a photo. Entries appear in the calendar and can also go into collections. You can start as a guest and sync with an account if you want to use another device.</p>
-
-</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer></body></html>
+</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../experiments.js?v=743522c5f6" defer></script></body></html>

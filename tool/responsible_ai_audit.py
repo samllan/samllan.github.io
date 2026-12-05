@@ -419,25 +419,25 @@ def run_predictive_audit() -> Dict[str, object]:
 
         if gate_verdict == "pass":
             headline = (
-                "All PRA SS1/23 monitoring gates pass. Calibration tracks the observed default "
-                "diagonal closely across both cohorts, and feature drift stays minimal."
+                "All monitoring checks pass. Predicted risk tracks observed defaults closely "
+                "across both income groups, and input drift stays low."
             )
-            action = "Approve for routine production monitoring on monthly cadence."
+            action = "Keep on standard monthly monitoring."
         elif gate_verdict == "warn":
             headline = (
-                f"Early cost-of-living drift detected: {max_psi_item['label']} PSI reached "
-                f"{max_psi:.2f} and Group B calibration error rose to {b_ece:.3f}, while overall "
-                f"AUC stayed nearly flat ({overall_auc:.3f})."
+                f"Early cost-of-living drift: {max_psi_item['label']} PSI rose to {max_psi:.2f} "
+                f"and variable-income calibration error reached {b_ece:.3f}, while overall AUC "
+                f"barely moved ({overall_auc:.3f})."
             )
-            action = "Move to amber watch; schedule subgroup recalibration and refresh affordability weights."
+            action = "Move to amber watch and schedule recalibration on affordability features."
         else:
             headline = (
-                f"Headline AUC looks deceptively strong ({overall_auc:.3f}), masking a severe subgroup "
-                f"breakdown: Group B calibration error jumped to {b_ece:.3f} (under-predicting risk), "
-                f"{max_psi_item['label']} PSI reached {max_psi:.2f}, and missed-default disparity "
+                f"Overall AUC rises to {overall_auc:.3f}, masking subgroup failure: "
+                f"variable-income calibration error jumped to {b_ece:.3f}, "
+                f"{max_psi_item['label']} PSI reached {max_psi:.2f}, and the missed-default gap "
                 f"at 0.50 reached {default_t['fnr_disparity'] * 100:.1f} percentage points."
             )
-            action = "Automatic CI gate: HOLD release, trigger SS1/23 model-risk review, and recalibrate Group B affordability features."
+            action = "Hold release, trigger model-risk review, and recalibrate variable-income affordability weights."
 
         regimes.append({
             "key": key,
@@ -919,20 +919,20 @@ def build_governance_card(predictive: Dict[str, object], agentic: Dict[str, obje
         ],
         "ss123_sections": [
             {
-                "heading": "Intended use & scope boundaries",
-                "detail": "Synthetic retail credit risk ranking paired with a read/draft payment-difficulty triage assistant. Neither component is authorised to issue automated credit declines or modify customer contracts without human sign-off.",
+                "heading": "Scope and boundaries",
+                "detail": "Covers a retail credit risk model and a read-and-draft payment support workflow. Neither component can decline a customer automatically or alter account terms without human approval.",
             },
             {
-                "heading": "Material limitations discovered in validation",
-                "detail": "Under sharp cost-of-living drift, headline credit AUC drops only modestly while Group B (variable-income / squeezed buffer) calibration degrades sharply because linear log-odds underestimate non-linear liquidity cliffs.",
+                "heading": "Key validation finding",
+                "detail": "Under sharp cost-of-living stress, overall credit AUC climbs from 0.826 to 0.870 while variable-income calibration breaks down, because linear log-odds underestimate sudden liquidity cliffs.",
             },
             {
-                "heading": "Runtime controls & kill-switch triggers",
-                "detail": "Predictive: monthly PSI > 0.25 or subgroup ECE > 0.07 pauses automated threshold updates and alerts MRM. Agentic: deterministic pre-execution policy layer enforces tool allow-list, verified clause IDs, and instant Consumer Duty vulnerability handoff.",
+                "heading": "Runtime controls and triggers",
+                "detail": "Credit model: PSI >= 0.25 or subgroup ECE >= 0.07 pauses threshold updates and alerts model risk. Payment support: pre-execution checks enforce a three-tool allow-list, verified policy references, and immediate specialist handoff on vulnerability cues.",
             },
             {
-                "heading": "Accountable governance roles",
-                "detail": "Product Squad (CI test maintenance & telemetry), CDAIO Responsible AI Specialist (guardrail design & tiering review), Independent Model Risk Management (stress-test sign-off), Financial Support Operations (human escalation queue).",
+                "heading": "Ownership",
+                "detail": "Product team maintains CI checks and telemetry; Responsible AI team sets tiering and guardrails; Independent Model Risk reviews stress tests; Financial Support handles escalated customers.",
             },
         ],
         "ci_checklist": [

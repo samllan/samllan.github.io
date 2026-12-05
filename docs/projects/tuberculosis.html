@@ -1,28 +1,38 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Counting bacteria in microscope images — Samuel Llanwarne</title><meta name="description" content="Compare counts from a model and a human expert.">
-<link rel="stylesheet" href="../style.css?v=8086e0aa87"></head><body><a class="skip" href="#main">Skip to content</a>
+<title>Counting bacteria in microscope images — Samuel Llanwarne</title><meta name="description" content="Two-stage detection and cell counting for tuberculosis microscopy.">
+<link rel="stylesheet" href="../style.css?v=c5cb2fd8eb"></head><body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project">
 <a class="back" href="../index.html#work">← All work</a>
 <div class="project-intro">
 <h1>Counting bacteria in microscope images</h1>
-<p class="intro">For my MSc at St Andrews, I built a two-stage pipeline that finds likely bacteria in microscope images and counts the cells in each region.</p>
+<p class="intro">For my MSc in Advanced Computer Science at St Andrews (Distinction, Dean’s Award), I built a PyTorch pipeline to locate stained tuberculosis bacteria and estimate cell counts per region.</p>
 
 </div>
-<section class="project-section">
-<h2>Counts from a patient unseen during training</h2>
-<div class="count-bars">
-<div><span>Expert count <strong>106</strong></span><div class="bar-track" aria-hidden="true"><i style="width:100%"></i></div></div>
-<div><span>Model count <strong>91</strong></span><div class="bar-track" aria-hidden="true"><i style="width:85.85%"></i></div></div>
-</div>
-<p>The model counted 14% fewer bacteria overall and matched the expert in about 60% of individual regions. Keeping the cropped regions made it possible to check where it went wrong.</p>
-<details class="project-detail">
-<summary>Methods and thesis</summary>
-<p>I used Faster R-CNN to find regions and ResNeXt-50 to count the cells. The comparison used a small set of images from one patient.</p>
-<p>Sam Llanwarne, <em>Understanding Tuberculosis — Computer Vision Based Analysis of Images Acquired Using a Novel Cell Staining Method</em>, University of St Andrews, 2019, Table 7.</p>
-</details>
+<section class="interactive-box" data-tab-group aria-label="Tuberculosis counting results">
+  <div class="tab-bar" role="tablist">
+    <button type="button" class="tab-btn" role="tab" data-tab-target="total" aria-selected="true">Total count (unseen patient)</button>
+    <button type="button" class="tab-btn" role="tab" data-tab-target="regions" aria-selected="false">Region-by-region accuracy</button>
+  </div>
+  <div class="tab-panel" data-tab-content="total">
+    <div class="count-bars">
+      <div><span>Expert count <strong>106 bacteria</strong></span><div class="bar-track" aria-hidden="true"><i style="width:100%"></i></div></div>
+      <div><span>Model count <strong>91 bacteria (86% of total)</strong></span><div class="bar-track" aria-hidden="true"><i style="width:85.85%"></i></div></div>
+    </div>
+    <p style="margin:0;font-size:var(--text-small);color:var(--muted)">On held-out images from a patient unseen during training, the total count fell 14% below the expert tally. Switch to <strong>Region-by-region accuracy</strong> to see why total counts alone are not enough.</p>
+  </div>
+  <div class="tab-panel" data-tab-content="regions" hidden>
+    <div class="count-bars">
+      <div><span>In-focus cell detection (detector stage) <strong>&gt;80%</strong></span><div class="bar-track" aria-hidden="true"><i style="width:82%"></i></div></div>
+      <div><span>Exact per-region count agreement <strong>~60%</strong></span><div class="bar-track" aria-hidden="true"><i style="width:60%"></i></div></div>
+    </div>
+    <p style="margin:0;font-size:var(--text-small);color:var(--muted)">Over- and under-counts partly cancelled out in the headline total. Saving every cropped region and overlay made it straightforward for specialists to inspect individual errors directly.</p>
+  </div>
 </section>
+<div class="summary-grid">
+  <div><h2>Two-stage pipeline</h2><p>Faster R-CNN (ResNet-50) proposed candidate bacterial regions; ResNeXt-50 estimated cell counts inside each rotated and padded crop.</p></div>
+  <div><h2>Thesis record</h2><p><em>Understanding Tuberculosis — Computer Vision Based Analysis of Images Acquired Using a Novel Cell Staining Method</em>, University of St Andrews, 2019 (Table 7).</p></div>
+</div>
 
 
-
-</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer></body></html>
+</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../experiments.js?v=743522c5f6" defer></script></body></html>
