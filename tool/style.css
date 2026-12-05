@@ -148,7 +148,7 @@ header nav { display: flex; gap: clamp(12px, 2.5vw, 26px); }
 .back:hover { color: var(--ink); text-decoration: underline; }
 .project-intro { margin: 18px 0 24px; }
 .project h1 { margin: 0 0 8px; font-size: var(--text-title); font-weight: 650; line-height: 1.16; letter-spacing: -.02em; }
-.intro { margin: 0; max-width: 68ch; color: var(--muted); font-size: 1.02rem; line-height: 1.6; }
+.intro { margin: 0; max-width: 68ch; color: #363e35; font-size: 1.02rem; line-height: 1.66; }
 .intro-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .project p { max-width: 72ch; }
 .project-note { margin: 16px 0 0; color: var(--muted); }

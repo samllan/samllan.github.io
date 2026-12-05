@@ -34,7 +34,7 @@ PROJECTS = [
         title='Lymphoma image analysis',
         image='research/examples/image_scales.png',
         line='Multi-scale deep learning across 9.1M cells, 230k patches and 1,109 tissue cores.',
-        intro='My PhD at the University of Leeds turned nearly a terabyte of whole-slide lymphoma scans into a multi-scale pipeline covering core extraction, self-supervised representation learning, grading, subtype classification and visual explanation.',
+        intro='Whole-slide clinical pathology scans are enormous, noisy and expensive to label, making reliable medical machine learning as much a data-engineering and evaluation problem as a modelling one. My doctorate at the University of Leeds turned nearly a terabyte of diffuse large B-cell lymphoma scans into an end-to-end multi-scale pipeline—spanning point-and-click core extraction, 9.1 million single-cell crops and 230,000 patches, two-stage representation learning across an 81-run benchmark, visual explanations via Spectral Dream Dimming, and stress tests on unfamiliar inputs. Together, the workflow shows how high-volume imaging can be made fast to inspect, rigorously evaluated against human agreement, and clear about where models still break.',
         visit=('Open the full PhD logbook', '../research/', False),
         links=[
             ('Full PhD logbook (scripts, splits & figures)', '../research/'),
@@ -48,7 +48,7 @@ PROJECTS = [
         title='Credit risk and payment support',
         image=None,
         line='Stress-test a credit classifier under drift and inspect 20 payment-support policy checks.',
-        intro='One runnable Python suite testing two banking workflows: a retail credit model tracked across economic stress, and a payment-support assistant governed by tool allow-lists, policy citations and customer-vulnerability handoffs.',
+        intro='Reliable AI in regulated services depends on catching hidden failure modes early and enforcing clear boundaries before an automated action reaches a person. This runnable Python suite tests both sides of that problem on retail banking workflows: a credit risk model tracked across rising economic stress to expose subgroup calibration and missed-default gaps masked by headline AUC, alongside a 20-case payment-support workflow enforcing tool allow-lists, verified policy citations and immediate human handoff on customer vulnerability cues. Every check runs reproducibly and writes straight into an auditable PRA SS1/23 release record, turning governance into something engineering teams can test continuously rather than bolt on at the end.',
         links=[
             ('Audit engine (Python)', 'https://github.com/samllan/samllan.github.io/blob/main/tool/responsible_ai_audit.py'),
             ('Automated guardrail tests', 'https://github.com/samllan/samllan.github.io/blob/main/tool/test_responsible_ai.py'),
@@ -66,7 +66,7 @@ PROJECTS = [
         title='Modelling seasonal weather',
         image='assets/weather.webp',
         line='Fourier curves, overfitting checks and operational weather dashboards at The AA.',
-        intro='At The AA, I built seasonal Fourier weather models and automated operational dashboards integrated into company-wide tools, alongside vehicle-movement analysis across millions of records.',
+        intro='Operational forecasts often live on annual cycles, where a model needs to join December back to January smoothly without overfitting to one unusual year’s weather. At The AA, I built seasonal Fourier models and automated operational dashboards integrated into company-wide tools, alongside vehicle-movement analyses across millions of records to support routing and planning. Use the interactive curve below to adjust the number of harmonics, toggle yearly noise on or off, and watch how extra complexity shrinks in-sample error while worsening next-year forecasts—the core validation trade-off behind dependable real-world modelling.',
         summary=[
             ('Why Fourier curves', 'A calendar year repeats. Sums of sine and cosine harmonics join December cleanly back to January while capturing asymmetric springs and autumns.'),
             ('Validation trade-off', 'Too few harmonics miss real seasonal shape; too many chase one year’s anomalies and worsen next-year forecasts.'),
@@ -79,7 +79,7 @@ PROJECTS = [
         title='Counting bacteria in microscope images',
         image='assets/tuberculosis.webp',
         line='Two-stage detection and cell counting for tuberculosis microscopy.',
-        intro='For my MSc in Advanced Computer Science at St Andrews (Distinction, Dean’s Award), I built a PyTorch pipeline to locate stained tuberculosis bacteria and estimate cell counts per region.',
+        intro='Counting faint, overlapping tuberculosis bacteria in microscopy slides is slow manual work, yet an automated counter can look accurate on headline totals while quietly miscounting individual regions. For my MSc in Advanced Computer Science at St Andrews (Distinction, Dean’s Award), I built a two-stage PyTorch pipeline using Faster R-CNN to locate candidate regions and ResNeXt-50 to count cells within each crop, saving every region overlay for direct review. Inspect the held-out unseen-patient comparison below to see both the aggregate count and per-region agreement, illustrating why granular error inspection matters whenever machine learning supports specialist judgement.',
         visual='tuberculosis',
     ),
     dict(
@@ -87,7 +87,7 @@ PROJECTS = [
         title='Morrow Plan',
         image='assets/morrow.png',
         line='Voice-first reflection organised by day and topic without duplicate entries.',
-        intro='Capture a spoken or written note in seconds, keep it local without forced signup, and find it again either on the calendar day it happened or inside an ongoing topic thread.',
+        intro='Capturing a fleeting thought has to feel effortless, yet notes recorded day by day quickly become buried when you want to revisit an idea months later. Morrow Plan is a voice-first reflection and note app designed around local-first capture with zero forced signup, linking every voice note, text entry or photo simultaneously to its calendar day and to a persistent topic ladder without creating duplicate copies. Switch between the two views below to see how one simple information architecture bridges quick daily capture and long-term recall.',
         visit=('Open Morrow Plan', 'https://morrowplan.com/', True),
         visual='morrow',
     ),
@@ -96,7 +96,7 @@ PROJECTS = [
         title='Lorbefor',
         image='assets/lorbefor.png',
         line='Local events built around shareable browser invites and reliable attendance.',
-        intro='A local-activity app structured around getting one real gathering organised quickly: hosts share a normal web link into existing chats so guests can respond without installing an app.',
+        intro='Most local social apps stall because an empty map is useless until friends are already on board and willing to install another account-gated product. Lorbefor flips that order by starting with a host arranging one real gathering: creating a map-pinned event produces a plain web link to drop into existing group chats so guests can check details and respond straight in the browser, backed by server-confirmed attendance alongside fast offline browsing. Step through the three stages below to see how pragmatic product design solves adoption and shared-state reliability together.',
         visit=('Open Lorbefor', 'https://lorbefor.com/', True),
         visual='lorbefor',
     ),
@@ -105,7 +105,7 @@ PROJECTS = [
         title='A map of words',
         image='assets/word-map-screen.png',
         line='Explore 484 words and step across synonym neighbourhoods by meaning.',
-        intro='Built with Nina Sushko at St Andrews (Nina led UI design; I built the data model and D3 application logic). Distance encodes shared synonyms, size reflects frequency and precision, and every hop stays traceable.',
+        intro='Standard dictionaries flatten language into alphabetical lists, hiding how a single word shifts meaning depending on the company it keeps. Built with Nina Sushko at St Andrews—Nina led the interface design while I built the data model and D3 application logic—this interactive graph connects 484 words through shared synonym neighbourhoods, encoding relationship strength in distance, frequency in node size, and keeping every exploration step traceable. Try the meanings of “watch” below or open the full map to see how network visualisation turns lookup into discovery.',
         visit=('Open the full word map', 'https://samllan.github.io/Words/', True),
         links=[('Source code and thesaurus data', 'https://github.com/samllan/Words')],
         visual='words',
@@ -115,7 +115,7 @@ PROJECTS = [
         title='AI Society Leeds & AI² Forum',
         image='assets/community.png',
         line='Founded AI Society Leeds and ran 20+ cross-disciplinary research and industry sessions.',
-        intro='I founded AI Society Leeds, served as President, and helped run over 20 AI² Forum events bringing researchers, clinicians, students and industry speakers into practical discussions.',
+        intro='Technical progress moves fastest when researchers, clinicians, engineers and newcomers can question methods openly across disciplinary boundaries. I founded AI Society Leeds, served as its President, and helped organise over 20 AI² Forum sessions between 2022 and 2024—spanning practical workshops on communicating technical research to non-technical audiences, clinical AI and language-model misinformation evaluation, surgical computer vision, and digital health panels. The highlights below capture how convening clear, candid technical discussion builds shared understanding beyond any single lab or team.',
         links=[
             ('AI Society Leeds', 'https://aisocietyleeds.wordpress.com/'),
             ('AI² Forum archive', 'https://leeds-ai-cdt.github.io/ai_squared/'),
@@ -127,7 +127,7 @@ PROJECTS = [
         title='Music Note Rain',
         image=None,
         line='Synchronised falling piano notes with adjustable practice tempo.',
-        intro='Turns musical timing into a visual waterfall linked to live sound. Press Play below to follow “First Light” and adjust the tempo to practise slower or faster.',
+        intro='Learning a new piece of music means coordinating pitch, rhythm and hand timing at once—a gap that static sheet music makes steep for visual learners. Music Note Rain pairs live audio synthesis with a synchronised falling-note piano waterfall, supporting lead, accompaniment and combined arrangements across five difficulty levels that preserve the musical phrase while adjusting complexity. Press Play below and try the tempo controls to experience how tightly coupled visual timing and sound make practice more intuitive.',
         summary=[
             ('Arrangements', 'Supports lead, accompaniment and combined arrangements across five complexity levels while preserving the musical phrase.'),
             ('Interactive player', 'Synchronised Web Audio synthesis and SVG waterfall with tempo control from 0.75× practice speed to 1.25×.'),
@@ -139,7 +139,7 @@ PROJECTS = [
         title='Finding lane markings',
         image='assets/lane-overlay.jpg',
         line='Mask the road region, isolate markings and fit left and right lane lines.',
-        intro='Classical computer-vision pipeline from self-driving coursework: crop to the forward road polygon, filter yellow and white markings, and fit left and right lane boundaries.',
+        intro='Before reaching for heavy neural networks, classical computer vision often reveals how far clear geometric assumptions can take a perception task—and exactly where they break. Built from self-driving-car coursework, this concise Python pipeline masks the forward road polygon, isolates yellow and white lane markings in colour space, and fits left and right lane boundaries cleanly onto the road surface. Drag the slider or tap the presets below to inspect the transformation directly and read the short reproducible implementation behind it.',
         links=[
             ('Coursework repository', 'https://github.com/samllan/Self-Driving-Car-Lane-Lines'),
             ('Python implementation', 'https://github.com/samllan/samllan.github.io/blob/main/tool/lane_demo.py'),
@@ -151,7 +151,7 @@ PROJECTS = [
         title='Observing the Milky Way',
         image='assets/telescope.webp',
         line='Hardware setup, Python signal cleaning and sky maps from a mesh radio telescope.',
-        intro='My Durham MPhys project combined hands-on work on a student-built mesh radio telescope with Python signal cleaning and MATLAB sky-map visualisations to study galactic structure and rotation.',
+        intro='Real scientific measurements never arrive clean; understanding what an instrument is actually doing is inseparable from analysing the data it produces. For my Durham MPhys project, I worked hands-on with a student-built mesh radio telescope and built Python cleaning and automation scripts alongside MATLAB sky-map visualisations to map hydrogen emissions and investigate the Milky Way’s rotation and structure. The project reflects a habit that has stayed central to my work ever since: pairing hardware and domain understanding closely with repeatable analysis code.',
         visual='telescope',
     ),
     dict(
@@ -159,7 +159,7 @@ PROJECTS = [
         title='Reconstructing shapes from ultrasound',
         image='assets/ultrasound.png',
         line='Mapping raw Field II radio-frequency waveforms straight to target geometry.',
-        intro='Simulated ultrasound radio-frequency echoes with Field II and trained PyTorch models to reconstruct known object shapes directly from received waveforms.',
+        intro='Conventional ultrasound imaging relies on handcrafted beamforming pipelines to convert raw acoustic echoes into visual cross-sections, raising a natural physics-and-ML question: how much of that mapping can a neural network learn directly from waveforms? Using Field II to simulate radio-frequency echoes from known target geometries, I trained PyTorch models to reconstruct object shapes straight from received echo signals and compared them against the exact simulated ground truth. The experiment bridges physical wave simulation and learned inverse problems in a compact, inspectable setup.',
         summary=[
             ('Pipeline', 'Generated RF echo datasets in Field II (building on Jørgen Arendt Jensen’s scripts) and fed raw waveform tensors into neural reconstruction models.'),
             ('Focus', 'Investigated direct waveform-to-image learning alongside standard beamforming geometry using known target shapes as ground truth.'),
@@ -171,7 +171,7 @@ PROJECTS = [
         title='Clinical reasoning exercise',
         image='assets/medicine.webp',
         line='Four-person Imperial health hackathon tool for practising differential diagnosis.',
-        intro='Built in a four-person team at an Imperial health hackathon using Streamlit: presents a clinical case and accompanying image, asks the learner for their reasoning, and follows up conversationally.',
+        intro='Good clinical teaching asks learners to commit to a differential diagnosis and defend their thinking rather than passively reading answers. Built from scratch over a weekend in a four-person team at an Imperial health hackathon using Python and Streamlit, this interactive exercise presents a clinical case and image, prompts the student for their reasoning, and follows up with targeted probing questions. It demonstrates rapid collaborative product building around an active-learning workflow where interaction design matters as much as the underlying model.',
         summary=[
             ('Design', 'Kept the learner active by asking for a structured differential before offering targeted follow-up questions rather than dumping answers.'),
             ('Build', 'Built from scratch in a weekend team of four using Python and Streamlit.'),
@@ -183,7 +183,7 @@ PROJECTS = [
         title='Strathclyde boat challenge',
         image='assets/boat.jpg',
         line='Furthest-travelling build in the towing-tank challenge, plus Team Player award.',
-        intro='Hands-on engineering build at Strathclyde: our team designed and constructed a model boat for a maximum-distance towing-tank challenge, achieving the furthest distance overall.',
+        intro='Engineering ideas only prove themselves when a team turns sketches into working hardware under a fixed deadline and tests them in the water. In a hands-on Strathclyde towing-tank design challenge, I contributed a key design decision and built our model boat collaboratively with the team—achieving the furthest distance in the competition and earning the Team Player award. It captures a lasting strength: making decisive practical engineering choices and delivering them effectively with other people.',
         visual='boat',
     ),
 ]
