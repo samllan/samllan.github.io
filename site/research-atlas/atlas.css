@@ -1,7 +1,7 @@
-.atlas {max-width: 1230px; --deep: #122927; --soft: #e6eee6; --teal: #235e52; --dim: #57665d;}
-.atlas-intro {max-width: 820px;}
+.atlas {max-width: 980px; --deep: #122927; --soft: #e6eee6; --teal: #235e52; --dim: #57665d;}
+.atlas-intro {max-width: none; width: 100%;}
 .atlas h1 {margin-top: 0;}
-.atlas-intro p {margin-bottom: 0; max-width: 650px;}
+.atlas-intro p {margin-bottom: 0; max-width: none; width: 100%;}
 .atlas-shell {border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: #fbfaf6;}
 .atlas-toolbar,.atlas-sources,.atlas-arrange,.atlas-compare-head {display: flex; align-items: center;}
 .atlas-toolbar {justify-content: space-between; gap: 12px; padding: 13px 17px; border-bottom: 1px solid #d5dfd6;}
@@ -44,7 +44,7 @@
 .atlas-example {background: transparent; color: var(--teal); border: 1px solid #cddbd0;}
 .atlas-methods {margin: 26px 0 15px; border-bottom: 1px solid #d5dfd6; padding: 0 0 17px;}
 .atlas-methods summary {cursor: pointer; color: var(--teal); font-weight: 700;}
-.atlas-methods p,.atlas-credit {max-width: 730px; color: var(--dim); line-height: 1.7; font-size: 1rem;}
+.atlas-methods p,.atlas-credit {max-width: none; width: 100%; color: var(--dim); line-height: 1.7; font-size: 1rem;}
 .atlas-credit {margin: 0 0 45px;}
 .atlas-dialog {border: 1px solid #ccd8cf; border-radius: 14px; max-width: min(900px, calc(100% - 24px)); max-height: 88dvh; width: 100%; padding: 22px; background: #fbfcf8; color: var(--deep);}
 .atlas-dialog::backdrop {background: #112a25ae;}

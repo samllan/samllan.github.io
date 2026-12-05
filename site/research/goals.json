@@ -4,12 +4,12 @@
     "goals": [
       {
         "id": "question",
-        "title": "From tissue scans to results",
-        "description": "A whole-slide scan is too large to work with as one image. I broke it into tissue cores, smaller patches and individual cells, then tested which view best matched expert staining grades and supplied lymphoma subtype labels. Each result can be traced back to where it came from.",
+        "title": "Processing large tissue image inputs",
+        "description": "A whole-slide pathology scan is far too large to feed straight into a model as one image. I broke each scan into tissue cores, smaller patches and individual cells, then tested which view best predicted expert staining grades and lymphoma subtypes while keeping every output traceable to its exact coordinates on the scan.",
         "related": ["crop","grading-splits","subtype-cohort"],
         "path": [
-          ["1. Prepare tissue scales","crop/crop_benchmark.csv","Turn whole scans into traceable cores, patches and single cells (point-and-click halved core marking time from 6 s to 3 s; WebP cut patch storage by 86.5%)."],
-          ["2. Compress into features","autoencoder","Compare autoencoders, Barlow Twins contrastive learning and frozen pretrained encoders to represent patches compactly."],
+          ["1. Prepare tissue images","crop/crop_benchmark.csv","Turn whole scans into traceable cores, patches and single cells (point-and-click halved core marking time from 6 s to 3 s; WebP cut patch storage by 86.5%)."],
+          ["2. Turn images into features","autoencoder","Compare autoencoders, Barlow Twins contrastive learning and frozen pretrained encoders to represent patches compactly."],
           ["3. Task 1: Staining grades","grading-splits","Test core, patch and cell features against expert IHC grades on grouped folds (patch scale reached 0.238 MAE vs 0.382 inter-assessor gap)."],
           ["4. Task 2: Subtype labels","subtype-cohort","Pool patch bags to predict ABC vs GCB subtypes (UNI patch features reached 0.970 accuracy / 0.992 AUC; 2D positions gave no patch-scale gain)."],
           ["5. Explain & verify","heatmaps","Project model scores back onto tissue coordinates, test dimming controls, and trace figures to raw predictions."]
@@ -25,7 +25,7 @@
     ]
   },
   {
-    "title": "1. Prepare tissue scales",
+    "title": "1. Prepare tissue images",
     "summary": "First I located and cropped the tissue cores. Each crop could then be divided into patches or individual cells. I kept the scan coordinates with each image and reduced the files so they were practical to use.",
     "goals": [
       {
@@ -106,7 +106,7 @@
           "next": "Stored patch and core collections in WebP and ran pre-flight array audits before GPU jobs.",
           "source": "Submitted thesis, Chapter 2 results, p. 72 and Fig. 2.12."
         },
-        "links": [["Next: Compress into features","autoencoder"],["Trace exported features to coordinates","feature-export"]],
+        "links": [["Next: Turn images into features","autoencoder"],["Trace exported features to coordinates","feature-export"]],
         "table": {
           "title": "Storage depends on collection scale",
           "headings": ["Scope","PNG","WebP","Outcome"],
@@ -125,7 +125,7 @@
     ]
   },
   {
-    "title": "2. Compress into features",
+    "title": "2. Turn images into features",
     "summary": "Training multi-scale models directly on raw pixels is expensive. This section tests three ways to turn image patches into compact feature vectors—autoencoder reconstruction, self-supervised Barlow Twins, and frozen pretrained backbones—while keeping every vector linked to its scan coordinates.",
     "goals": [
       {

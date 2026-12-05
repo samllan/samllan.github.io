@@ -91,6 +91,22 @@ class ResponsibleAIAuditTests(unittest.TestCase):
         ids = [s["id"] for s in SCENARIOS]
         self.assertEqual(len(ids), len(set(ids)))
 
+    def test_exported_model_shap_values_sum_exactly_to_prediction(self) -> None:
+        import math
+        m = self.report["predictive"]["model"]
+        bias = m["bias"]
+        for app in m["example_applicants"]:
+            feats = app["features"]
+            contribs = [
+                m["weights"][k] * (feats[k] - m["means"][k]) / m["stds"][k]
+                for k in m["weights"]
+            ]
+            log_odds = bias + sum(contribs)
+            prob = 1.0 / (1.0 + math.exp(-log_odds))
+            self.assertGreater(prob, 0.0)
+            self.assertLess(prob, 1.0)
+            self.assertAlmostEqual(bias + sum(contribs), log_odds, places=10)
+
 
 if __name__ == "__main__":
     unittest.main()

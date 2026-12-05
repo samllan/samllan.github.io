@@ -1,18 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reconstructing shapes from ultrasound — Samuel Llanwarne</title><meta name="description" content="Mapping raw Field II radio-frequency waveforms straight to target geometry.">
-<link rel="stylesheet" href="../style.css?v=1362b7cfea"></head><body><a class="skip" href="#main">Skip to content</a>
+<title>Reconstructing shapes from ultrasound — Samuel Llanwarne</title><meta name="description" content="Training PyTorch models to reconstruct target shapes straight from raw ultrasound echoes.">
+<link rel="stylesheet" href="../style.css?v=53e3f51b03"></head><body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project">
 <a class="back" href="../index.html#work">← All work</a>
 <div class="project-intro">
 <h1>Reconstructing shapes from ultrasound</h1>
-<p class="intro">Conventional ultrasound imaging relies on handcrafted beamforming pipelines to convert raw acoustic echoes into visual cross-sections, raising a natural physics-and-ML question: how much of that mapping can a neural network learn directly from waveforms? Using Field II to simulate radio-frequency echoes from known target geometries, I trained PyTorch models to reconstruct object shapes straight from received echo signals and compared them against the exact simulated ground truth. The experiment bridges physical wave simulation and learned inverse problems in a compact, inspectable setup.</p>
+<p class="intro">Standard ultrasound scanners rely on hand-tuned beamforming maths to turn raw sound echoes into cross-section images. Here I tested how well PyTorch models can learn target shapes straight from simulated radio-frequency waveforms without an explicit beamforming stage.</p>
 
 </div>
-<figure class="project-picture" style="background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px;text-align:center">
-  <img src="../assets/ultrasound.png" alt="Neural reconstruction from simulated ultrasound RF echoes" style="margin:auto" loading="lazy">
-  <figcaption>Reconstructed target geometry from raw Field II radio-frequency waveforms (PyTorch).</figcaption>
-</figure>
-<div class="summary-grid"><div><h2>Pipeline</h2><p>Generated RF echo datasets in Field II (building on Jørgen Arendt Jensen’s scripts) and fed raw waveform tensors into neural reconstruction models.</p></div><div><h2>Focus</h2><p>Investigated direct waveform-to-image learning alongside standard beamforming geometry using known target shapes as ground truth.</p></div></div>
+<section class="interactive-box" aria-label="Simulated ultrasound reconstruction">
+  <figure class="project-picture" style="margin:0;text-align:center">
+    <img src="../assets/ultrasound.png" alt="Neural reconstruction from simulated ultrasound RF echoes" style="margin:auto" loading="lazy">
+    <figcaption>Reconstructed target geometry from raw Field II radio-frequency waveforms (PyTorch).</figcaption>
+  </figure>
+</section>
+<div class="summary-grid"><div><h2>Echo simulation</h2><p>Generated radio-frequency echo datasets in Field II (building on Jørgen Arendt Jensen’s scripts) from known target geometries.</p></div><div><h2>Direct reconstruction</h2><p>Trained PyTorch networks on raw waveform tensors and verified every reconstructed shape against exact simulated ground truth.</p></div></div>
 
 </main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer></body></html>

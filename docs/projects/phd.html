@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lymphoma image analysis — Samuel Llanwarne</title><meta name="description" content="Multi-scale deep learning across 9.1M cells, 230k patches and 1,109 tissue cores.">
-<link rel="stylesheet" href="../style.css?v=1362b7cfea"></head><body><a class="skip" href="#main">Skip to content</a>
+<title>Lymphoma image analysis — Samuel Llanwarne</title><meta name="description" content="Processing nearly a terabyte of cancer tissue scans across cells, patches and cores.">
+<link rel="stylesheet" href="../style.css?v=53e3f51b03"></head><body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project">
 <a class="back" href="../index.html#work">← All work</a>
 <div class="project-intro">
 <h1>Lymphoma image analysis</h1>
-<p class="intro">Whole-slide clinical pathology scans are enormous, noisy and expensive to label, making reliable medical machine learning as much a data-engineering and evaluation problem as a modelling one. My doctorate at the University of Leeds turned nearly a terabyte of diffuse large B-cell lymphoma scans into an end-to-end multi-scale pipeline—spanning point-and-click core extraction, 9.1 million single-cell crops and 230,000 patches, two-stage representation learning across an 81-run benchmark, visual explanations via Spectral Dream Dimming, and stress tests on unfamiliar inputs. Together, the workflow shows how high-volume imaging can be made fast to inspect, rigorously evaluated against human agreement, and clear about where models still break.</p>
+<p class="intro">Whole-slide cancer scans run into gigabytes each and are slow to label, so reliable medical imaging starts with clean data pipelines before any neural network runs. For my PhD at the University of Leeds, I turned nearly a terabyte of diffuse large B-cell lymphoma scans into 1,109 tissue cores, 229,683 patches and 9.13 million single-cell images. Try the cropping tool below that halved core extraction time from 6 to 3 seconds, inspect the 81-run grading and subtype benchmark, and see how visual explanations and unfamiliar-input tests reveal what the models rely on and where they still fail.</p>
 <div class="intro-actions"><a class="button" href="../research/">Open the full PhD logbook →</a></div>
 </div>
 <div class="stat-row" aria-label="Doctoral thesis key figures">
@@ -18,9 +18,9 @@
 
 <section class="interactive-box" data-tab-group aria-label="Interactive PhD pipeline workbench">
   <div class="tab-bar" role="tablist" aria-label="PhD stages">
-    <button type="button" class="tab-btn" role="tab" data-tab-target="prepare" aria-selected="true">1 · Prepare &amp; crop</button>
-    <button type="button" class="tab-btn" role="tab" data-tab-target="models" aria-selected="false">2 · Scale &amp; 81-run study</button>
-    <button type="button" class="tab-btn" role="tab" data-tab-target="inspect" aria-selected="false">3 · Explain &amp; stress-test</button>
+    <button type="button" class="tab-btn" role="tab" data-tab-target="prepare" aria-selected="true">1 · Cropping &amp; storage</button>
+    <button type="button" class="tab-btn" role="tab" data-tab-target="models" aria-selected="false">2 · Models &amp; 81-run study</button>
+    <button type="button" class="tab-btn" role="tab" data-tab-target="inspect" aria-selected="false">3 · Explanations &amp; stress tests</button>
   </div>
 
   <div class="tab-panel" data-tab-content="prepare">
@@ -59,7 +59,7 @@
         <h2>Two-stage representation learning</h2>
         <p style="font-size:var(--text-small);color:var(--muted)">Instead of training end-to-end supervised networks from raw pixels, I separated unsupervised representation learning (autoencoders, contrastive learning and UNI pathology features) from downstream prediction. Across an <strong>81-run benchmark</strong> (9 configurations × 3 folds × 3 seeds), I tracked accuracy alongside training time and GPU memory.</p>
         <h2 style="margin-top:16px">Cell scale vs patch scale</h2>
-        <p style="font-size:var(--text-small);color:var(--muted)">Evaluating 9.1 million single-cell crops alongside multi-cell tissue patches showed that individual cell morphology alone achieved comparable predictive strength even after stripping away spatial position and tissue architecture.</p>
+        <p style="font-size:var(--text-small);color:var(--muted)">Comparing 9.1 million individual cell crops against larger multi-cell patches showed that single-cell shape alone carried nearly as much predictive signal—even with all spatial layout removed.</p>
       </div>
       <div>
         <h2>Grading error (lower is better)</h2>
@@ -98,7 +98,7 @@
         <h2>Spectral Dream Dimming</h2>
         <p style="font-size:var(--text-small);color:var(--muted)">To see which sub-cellular features drove predictions inside cell crops, I developed <strong>Spectral Dream Dimming</strong>: learning class-specific suppression masks and combining them into colour-coded maps highlighting image regions supporting each output class.</p>
         <h2 style="margin-top:16px">Unfamiliar-input stress tests</h2>
-        <p style="font-size:var(--text-small);color:var(--muted)">Probing trained models with out-of-distribution inputs revealed an asymmetric failure mode: models rejected random noise reliably, yet struggled far more to reject structured anomalies. That finding directly informed the evaluation and stress-testing work on subsequent projects.</p>
+        <p style="font-size:var(--text-small);color:var(--muted)">Testing the trained models on unfamiliar inputs exposed an asymmetric blind spot: they rejected random noise reliably, yet often accepted structured anomalies with high confidence.</p>
       </div>
     </div>
   </div>
