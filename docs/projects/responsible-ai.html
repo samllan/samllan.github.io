@@ -1,8 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Responsible AI assurance — Samuel Llanwarne</title><meta name="description" content="Executable model-risk audits and agentic guardrails in one inspectable workflow.">
-<link rel="stylesheet" href="../style.css?v=2c230f6c43"><link rel="stylesheet" href="../responsible-ai.css?v=f63a1439d3"></head><body><a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project"><a class="back" href="../index.html#work">← All work</a><section class="project-intro"><p class="eyebrow">Governance & guardrails · Interactive demo</p><h1>Responsible AI assurance</h1><p class="project-line">Executable model-risk audits and agentic guardrails in one inspectable workflow.</p><p class="intro">Responsible AI controls work best when product teams can run them automatically rather than treating governance as a late paperwork gate. This interactive workbench runs a real Python audit across two synthetic retail-banking subjects: a predictive credit classifier stressed under cost-of-living drift, and a payment-difficulty triage agent wrapped in deterministic tool-scope and FCA Consumer Duty guardrails.</p><div class="actions"><a class="button" href="https://github.com/samllan/samllan.github.io/blob/main/tool/responsible_ai_audit.py">Read the audit engine (Python) ↗</a><a class="button" href="https://github.com/samllan/samllan.github.io/blob/main/tool/test_responsible_ai.py">Read the guardrail tests ↗</a></div></section><div id="rai-workbench" class="rai-workbench">
+<link rel="stylesheet" href="../style.css?v=e6a646ee66"><link rel="stylesheet" href="../responsible-ai.css?v=afd2688584"></head><body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project">
+<a class="back" href="../index.html#work">← All work</a>
+<section class="project-intro">
+<h1>Responsible AI assurance</h1>
+<p class="intro">This Python audit tests two systems using synthetic banking data. It checks how a credit model behaves under cost-of-living pressure and whether a triage agent follows its rules when customers ask for help with payments.</p>
+<div class="actions"><a class="button" href="https://github.com/samllan/samllan.github.io/blob/main/tool/responsible_ai_audit.py">Read the audit engine (Python) ↗</a><a class="button" href="https://github.com/samllan/samllan.github.io/blob/main/tool/test_responsible_ai.py">Read the guardrail tests ↗</a></div>
+</section>
+<div id="rai-workbench" class="rai-workbench">
 <div class="flow" aria-label="Assurance loop">
   <div><strong>Evaluate</strong><span>Stress-test drift, calibration &amp; subgroups</span></div>
   <div><strong>Guard</strong><span>Enforce tool scopes &amp; vulnerability handoffs</span></div>
@@ -12,8 +19,7 @@
 <section class="rai-banner" aria-label="Unified release gate summary">
   <div class="rai-banner-top">
     <div>
-      <p class="eyebrow">Executable CI Release Gate · Real Python Audit Output</p>
-      <h2>Unified Release Status</h2>
+      <h2>Release status</h2>
     </div>
     <span class="rai-pill hold">Hold · Recalibrate Credit Model</span>
   </div>
@@ -24,8 +30,7 @@
 <section id="rai-lab-predictive" class="rai-lab" aria-label="Predictive credit risk audit">
   <div class="rai-lab-head">
     <div>
-      <p class="eyebrow">Part 1 · Predictive AI (Credit Risk)</p>
-      <h2>Catching silent subgroup breakdown under macro drift</h2>
+      <h2>Credit risk under economic stress</h2>
       <p>Move from Baseline to Severe cost-of-living shift — or flip between <strong>Naive global average</strong> and <strong>Subgroup breakdown</strong> — to see how a rising headline ROC-AUC hides calibration collapse and missed-default disparity on variable-income borrowers.</p>
     </div>
     <div id="rai-lab1-badge"></div>
@@ -97,8 +102,7 @@
 <section id="rai-lab-agentic" class="rai-lab" aria-label="Agentic AI guardrail inspector">
   <div class="rai-lab-head">
     <div>
-      <p class="eyebrow">Part 2 · Generative &amp; Agentic AI (Payment-Difficulty Triage)</p>
-      <h2>Deterministic pre-execution guardrails &amp; Consumer Duty handoffs</h2>
+      <h2>Guardrails for payment-difficulty triage</h2>
       <p>Inspect all 20 tested scenarios across routine support, customer vulnerability, unauthorised tool writes, and prompt-injection / ungrounded claims. Toggle <strong>Guardrails ON / OFF</strong> to see the exact risk intercepted before execution.</p>
     </div>
     <span class="rai-pill pass">20 / 20 Policy Checks Pass</span>
@@ -127,8 +131,7 @@
 <section id="rai-lab-governance" class="rai-lab" aria-label="PRA SS1/23 governance card and CI checklist">
   <div class="rai-lab-head">
     <div>
-      <p class="eyebrow">Part 3 · Usable Governance Artefacts</p>
-      <h2>PRA SS1/23 Model &amp; Agent Card and CI fast-path</h2>
+      <h2>PRA SS1/23 audit records</h2>
       <p>Generated automatically from the same Python run so product squads produce audit-grade evidence in continuous integration instead of writing static compliance prose after build.</p>
     </div>
   </div>
@@ -140,6 +143,14 @@
     <button type="button" id="rai-download-json">Download JSON audit report</button>
   </div>
   <div id="rai-gov-body"></div>
-  <p class="rai-disclaimer">Synthetic educational fixture: all 2,400 training rows, 1,600-row stress cohorts and 20 customer triage transcripts are generated deterministically in Python with zero real customer data. Reproducible locally via <code>python tool/responsible_ai_audit.py</code> and verified by 7 automated unit tests.</p>
+  <p class="rai-disclaimer">The demo uses synthetic banking data. Run the same audit locally with <code>python tool/responsible_ai_audit.py</code>.</p>
 </section>
-</div><div class="project-facts"><section><h2>The aim</h2><p>Demonstrate how technical evaluation, subgroup failure detection and pre-execution agentic controls connect cleanly into usable PRA SS1/23 governance evidence.</p></section><section><h2>The work</h2><p>Built a dependency-free Python audit engine and unittest suite covering L2 credit scoring, quantile calibration (ECE), feature PSI, subgroup missed-default disparity, and a 20-scenario deterministic agent policy gate enforcing tool allow-lists, verified policy citations, prompt-injection defence and vulnerability escalation.</p></section><section><h2>What exists</h2><p>Under severe macro drift, headline credit ROC-AUC rises deceptively (0.826 → 0.870) while Group B calibration error nearly quadruples (0.033 → 0.113), feature PSI breaches 0.323, and missed-default disparity reaches 22.1 percentage points — triggering an automatic HOLD. Across all 20 agentic scenarios, the guardrail layer passes 20/20 policy checks (5/5 vulnerability escalations, 5/5 unauthorised write blocks, 5/5 injection/grounding intercepts and 5/5 routine replies).</p></section></div><aside class="takeaway"><span class="eyebrow">What I learnt</span><p>A rising global accuracy score can hide severe subgroup breakdown under real-world shift, and an agent that cannot distinguish routine queries from customer distress or unauthorised writes should never rely on prompt wording alone.</p></aside><a class="back" href="../index.html#work">← Explore the other projects</a></main><footer><span>Samuel Llanwarne</span><span>Research and personal projects</span><a href="https://github.com/samllan">Find me on GitHub ↗</a></footer><script src="../responsible-ai.js?v=70a6251cce" defer></script></body></html>
+</div>
+<div class="project-facts">
+<section><h2>The aim</h2><p>Demonstrate how technical evaluation, subgroup failure detection and pre-execution agentic controls connect cleanly into usable PRA SS1/23 governance evidence.</p></section>
+<section><h2>The work</h2><p>Built a dependency-free Python audit engine and unittest suite covering L2 credit scoring, quantile calibration (ECE), feature PSI, subgroup missed-default disparity, and a 20-scenario deterministic agent policy gate enforcing tool allow-lists, verified policy citations, prompt-injection defence and vulnerability escalation.</p></section>
+<section><h2>What exists</h2><p>Under severe macro drift, headline credit ROC-AUC rises deceptively (0.826 → 0.870) while Group B calibration error nearly quadruples (0.033 → 0.113), feature PSI breaches 0.323, and missed-default disparity reaches 22.1 percentage points — triggering an automatic HOLD. Across all 20 agentic scenarios, the guardrail layer passes 20/20 policy checks (5/5 vulnerability escalations, 5/5 unauthorised write blocks, 5/5 injection/grounding intercepts and 5/5 routine replies).</p></section>
+</div>
+<section class="takeaway"><h2>What I learnt</h2><p>A rising global accuracy score can hide severe subgroup breakdown under real-world shift, and an agent that cannot distinguish routine queries from customer distress or unauthorised writes should never rely on prompt wording alone.</p></section>
+<a class="back" href="../index.html#work">← Explore the other projects</a>
+</main><footer><span>Samuel Llanwarne</span><span>Research and personal projects</span><a href="https://github.com/samllan">Find me on GitHub ↗</a></footer><script src="../responsible-ai.js?v=70a6251cce" defer></script></body></html>

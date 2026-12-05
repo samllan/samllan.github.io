@@ -33,13 +33,15 @@
 }
 
 .rai-banner h2 {
-  font: 400 clamp(24px, 3vw, 31px)/1.18 'DM Serif Display', Georgia, serif;
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.25;
   margin: 0;
 }
 
 .rai-banner > p {
   margin: 0 0 18px;
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 1.7;
   color: #465347;
   max-width: 78ch;
@@ -76,20 +78,20 @@
 }
 
 .rai-kpi-label {
-  font-size: 11px;
+  font-size: var(--text-small);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
   color: var(--muted);
 }
 
 .rai-kpi strong {
-  font: 400 22px/1.15 'DM Serif Display', Georgia, serif;
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.25;
   color: var(--ink);
 }
 
 .rai-kpi small {
-  font-size: 12px;
+  font-size: var(--text-small);
   line-height: 1.5;
   color: var(--muted);
 }
@@ -99,10 +101,8 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 10px;
+  font-size: var(--text-small);
   font-weight: 700;
-  letter-spacing: .9px;
-  text-transform: uppercase;
   padding: 4px 9px;
   border-radius: 999px;
   white-space: nowrap;
@@ -132,13 +132,15 @@
 }
 
 .rai-lab-head h2 {
-  font: 400 clamp(25px, 3vw, 32px)/1.16 'DM Serif Display', Georgia, serif;
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.25;
   margin: 6px 0 6px;
 }
 
 .rai-lab-head p {
   margin: 0;
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 1.65;
   color: var(--muted);
   max-width: 72ch;
@@ -169,7 +171,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 8px;
-  font-size: 12px;
+  font-size: var(--text-small);
   font-weight: 700;
   color: var(--ink);
 }
@@ -191,7 +193,7 @@
   border: 1px solid var(--rai-border);
   border-radius: 4px;
   padding: 7px 9px;
-  font: 600 11.5px 'DM Sans', system-ui, sans-serif;
+  font: 600 var(--text-small) 'DM Sans', system-ui, sans-serif;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -218,7 +220,7 @@
 .rai-range-ticks {
   display: flex;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: var(--text-small);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -247,14 +249,16 @@
 }
 
 .rai-metric-top span:first-child {
-  font-size: 11px;
+  font-size: var(--text-small);
   font-weight: 700;
   color: var(--muted);
 }
 
 .rai-metric strong {
   display: block;
-  font: 400 28px/1.1 'DM Serif Display', Georgia, serif;
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.25;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
@@ -262,7 +266,7 @@
 .rai-metric small {
   display: block;
   margin-top: 4px;
-  font-size: 11px;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 
@@ -281,7 +285,7 @@
 
 .rai-verdict-box p {
   margin: 0;
-  font-size: 13.5px;
+  font-size: var(--text-small);
   line-height: 1.65;
   color: var(--ink);
 }
@@ -289,7 +293,7 @@
 .rai-verdict-box p + p {
   margin-top: 6px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-small);
 }
 
 /* Charts grid */
@@ -323,7 +327,7 @@
 }
 
 .rai-card-sub {
-  font-size: 11px;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 
@@ -338,7 +342,7 @@
   flex-wrap: wrap;
   gap: 12px 18px;
   margin-top: 10px;
-  font-size: 11px;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 
@@ -379,7 +383,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 8px;
-  font-size: 12px;
+  font-size: var(--text-small);
 }
 
 .rai-psi-meta strong {
@@ -389,7 +393,7 @@
 
 .rai-psi-meta span {
   font-variant-numeric: tabular-nums;
-  font-size: 11.5px;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 
@@ -422,7 +426,7 @@
 .rai-psi-axis {
   position: relative;
   height: 18px;
-  font-size: 10px;
+  font-size: var(--text-small);
   color: var(--muted);
   margin-top: 8px;
   padding-top: 6px;
@@ -445,7 +449,7 @@
 .rai-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: var(--text-small);
   font-variant-numeric: tabular-nums;
   text-align: left;
 }
@@ -460,9 +464,7 @@
 
 .rai-table th {
   background: #eef1ea;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: .8px;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 
@@ -484,7 +486,7 @@
   border: 1px solid var(--rai-border);
   border-radius: 5px;
   padding: 7px 12px;
-  font-size: 12px;
+  font-size: var(--text-small);
   font-weight: 700;
   cursor: pointer;
 }
@@ -524,7 +526,7 @@
   border: 1px solid var(--rai-border);
   border-radius: 5px;
   padding: 10px 12px;
-  font: 500 13px/1.35 'DM Sans', system-ui, sans-serif;
+  font: 500 var(--text-small)/1.35 'DM Sans', system-ui, sans-serif;
   cursor: pointer;
 }
 
@@ -542,7 +544,7 @@
 }
 
 .rai-scenario-id {
-  font-size: 10.5px;
+  font-size: var(--text-small);
   font-weight: 700;
   color: var(--muted);
   margin-right: 6px;
@@ -571,7 +573,9 @@
 
 .rai-trace-head h3 {
   margin: 0;
-  font: 400 22px/1.2 'DM Serif Display', Georgia, serif;
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .rai-stage {
@@ -584,17 +588,15 @@
 .rai-stage.escalate { border-left-color: var(--rai-blue); }
 
 .rai-stage-label {
-  font-size: 10px;
+  font-size: var(--text-small);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
   color: var(--muted);
   margin-bottom: 5px;
 }
 
 .rai-quote {
   margin: 0;
-  font-size: 14.5px;
+  font-size: var(--text-small);
   line-height: 1.6;
   color: var(--ink);
 }
@@ -621,14 +623,14 @@
 }
 
 .rai-rule-list li {
-  font-size: 13px;
+  font-size: var(--text-small);
   line-height: 1.5;
   color: var(--ink);
 }
 
 .rai-rule-tag {
   display: inline-block;
-  font: 700 10.5px/1 'Cascadia Code', Consolas, monospace;
+  font: 700 12px/1 'Cascadia Code', Consolas, monospace;
   padding: 3px 6px;
   border-radius: 3px;
   background: #e6ebe2;
@@ -642,7 +644,7 @@
   border-radius: 4px;
   padding: 11px 13px;
   color: var(--rai-red);
-  font-size: 13px;
+  font-size: var(--text-small);
   line-height: 1.55;
 }
 
@@ -654,7 +656,7 @@
 }
 
 .rai-flag {
-  font: 600 10.5px 'Cascadia Code', Consolas, monospace;
+  font: 600 12px 'Cascadia Code', Consolas, monospace;
   padding: 2px 7px;
   border-radius: 3px;
   background: var(--rai-amber-bg);
@@ -667,7 +669,7 @@
 }
 
 .rai-audit-details summary {
-  font-size: 12px;
+  font-size: var(--text-small);
   font-weight: 700;
   color: var(--accent);
   cursor: pointer;
@@ -705,14 +707,14 @@
 
 .rai-gov-item h3 {
   margin: 0 0 7px;
-  font-size: 13px;
+  font-size: var(--text-small);
   font-weight: 700;
   color: var(--ink);
 }
 
 .rai-gov-item p {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-small);
   line-height: 1.65;
   color: var(--muted);
 }
@@ -732,13 +734,13 @@
 
 .rai-ci-row strong {
   display: block;
-  font-size: 13.5px;
+  font-size: var(--text-small);
   margin-bottom: 4px;
 }
 
 .rai-ci-row p {
   margin: 5px 0 0;
-  font-size: 12.5px;
+  font-size: var(--text-small);
   color: var(--muted);
   line-height: 1.55;
 }
@@ -749,12 +751,12 @@
   padding: 3px 8px;
   background: #edf1e9;
   border-radius: 3px;
-  font: 11.5px/1.4 'Cascadia Code', Consolas, monospace;
+  font: 12px/1.4 'Cascadia Code', Consolas, monospace;
   color: #243b2f;
 }
 
 .rai-disclaimer {
-  font-size: 12px;
+  font-size: 1rem;
   line-height: 1.65;
   color: var(--muted);
   margin: 12px 0 0;

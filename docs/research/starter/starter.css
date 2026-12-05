@@ -26,10 +26,10 @@
 .draft #draft-move-row { margin: 4px 0 12px; padding: 10px; border: 1px solid var(--lab-rule); border-radius: 5px; }
 .draft .draft-entry { max-width: 710px; }
 .draft .draft-intro { margin-bottom: 18px; }
-.draft .draft-intro h2, .draft #draft-reading h2 { margin: 0; font-size: clamp(24px, 4vw, 37px); line-height: 1.24; }
+.draft .draft-intro h2, .draft #draft-reading h2 { margin: 0; font-size: clamp(1.5rem, 3.3vw, 2rem); line-height: 1.24; }
 .draft #draft-form input, .draft #draft-form textarea, .draft #draft-form select { margin-bottom: 13px; }
 .draft .draft-files { border-top: 1px solid var(--lab-rule); margin-top: 18px; padding-top: 10px; }
-.draft .draft-files p { font-size: 13px; color: #536052; margin: 0 0 8px; }
+.draft .draft-files p { font-size: var(--text-small); color: #536052; margin: 0 0 8px; }
 .draft .draft-actions { display: flex; flex-wrap: wrap; gap: 6px 8px; }
 .draft #draft-reading section { margin-top: 14px; }
 .draft #draft-preview-pane:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; }

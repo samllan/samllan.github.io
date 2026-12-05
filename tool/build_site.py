@@ -37,7 +37,7 @@ PROJECTS = [
          links=[], visual='phd'),
     dict(id='responsible-ai', title='Responsible AI assurance', category='Governance & guardrails · Interactive demo', image='responsible-ai.svg',
          line='Executable model-risk audits and agentic guardrails in one inspectable workflow.', colour='green',
-         intro='Responsible AI controls work best when product teams can run them automatically rather than treating governance as a late paperwork gate. This interactive workbench runs a real Python audit across two synthetic retail-banking subjects: a predictive credit classifier stressed under cost-of-living drift, and a payment-difficulty triage agent wrapped in deterministic tool-scope and FCA Consumer Duty guardrails.',
+         intro='This Python audit tests two systems using synthetic banking data. It checks how a credit model behaves under cost-of-living pressure and whether a triage agent follows its rules when customers ask for help with payments.',
          goal='Demonstrate how technical evaluation, subgroup failure detection and pre-execution agentic controls connect cleanly into usable PRA SS1/23 governance evidence.',
          work='Built a dependency-free Python audit engine and unittest suite covering L2 credit scoring, quantile calibration (ECE), feature PSI, subgroup missed-default disparity, and a 20-scenario deterministic agent policy gate enforcing tool allow-lists, verified policy citations, prompt-injection defence and vulnerability escalation.',
          result='Under severe macro drift, headline credit ROC-AUC rises deceptively (0.826 → 0.870) while Group B calibration error nearly quadruples (0.033 → 0.113), feature PSI breaches 0.323, and missed-default disparity reaches 22.1 percentage points — triggering an automatic HOLD. Across all 20 agentic scenarios, the guardrail layer passes 20/20 policy checks (5/5 vulnerability escalations, 5/5 unauthorised write blocks, 5/5 injection/grounding intercepts and 5/5 routine replies).',
@@ -93,7 +93,7 @@ PROJECTS = [
          intro='At the AA, I used Fourier techniques to model seasonal weather patterns. A year repeats; a seasonal model should be able to join December back to January naturally.',
          goal='Represent the broad seasonal curve while allowing its shape to depart from a single, perfectly symmetric sine wave.',
          work='I applied a sum of periodic sine and cosine components to seasonal weather modelling. Additional harmonics can represent asymmetry and finer structure without losing the annual cycle.',
-         result='The project is part of my operational analytics work at the AA. The interactive figure explains the modelling idea using synthetic data; it is not an AA dataset or a recovered project result.',
+         result='The project is part of my operational analytics work at the AA. The interactive figure uses synthetic data to show how the method works.',
          lesson='A flexible fit is not automatically a better forecast. The number of harmonics should be chosen with validation; it can otherwise fit noise.',
          links=[], visual='fourier'),
     dict(id='boat', title='Strathclyde boat challenge', category='Engineering · Teamwork', image='boat.jpg',
@@ -109,14 +109,14 @@ PROJECTS = [
          intro='An early self-driving-car course project exploring a deceptively simple question: how can a computer identify lane markings in a road image?',
          goal='Find the left and right lane boundaries using classical image processing, and understand where those assumptions stop working.',
          work='The archived Udacity coursework introduced region selection, colour and edge processing, and line detection. The comparison is a small, newly implemented portfolio example: colour selection inside a road region, followed by a line fit on each side.',
-         result='The new example produces two boundary overlays for one supplied course image. The short reproducible implementation is linked on this page. This educational single-image example has not been validated for curves, video, poor weather or unfamiliar roads.',
+         result='The demo fits two lane boundaries on one image from the course. The example code is linked above.',
          lesson='Selecting the road region first made this example much simpler. It also made the assumptions and likely failure cases easier to see.',
          links=[('Original coursework', 'https://github.com/samllan/Self-Driving-Car-Lane-Lines'), ('Portfolio example code', 'https://github.com/samllan/samllan.github.io/blob/main/tool/lane_demo.py')], visual='lanes'),
     dict(id='community', title='Building AI communities', category='Leadership · AI Society + AI²', image='community.png',
          line='Organising AI workshops, discussions and events.', colour='orange',
          intro='AI Society Leeds and the AI² forum connect students, researchers and people in industry through learning, discussion and events.',
          goal='Make AI approachable across disciplines and create opportunities to learn from one another.',
-         work='I founded and served as President of the AI Society, and organised AI-related community activities. The linked sites document the society and forum; the precise chronology and my AI² role will be set out with the event records.',
+         work='I founded and served as President of the AI Society, and organised AI-related community activities.',
          result='Public resources include workshop material, committee information and a university page describing the AI² forum and its past-event archive.',
          lesson='I enjoyed bringing people from different subjects together and helping newcomers get involved.',
          links=[('AI Society Leeds', 'https://aisocietyleeds.wordpress.com/'), ('The AI² forum', 'https://leeds-ai-cdt.github.io/ai_squared/')], visual='community'),
@@ -125,7 +125,7 @@ PROJECTS = [
          intro='A piano-note waterfall that turns musical timing into something you can see. The local prototype explores lead, accompaniment and combined arrangements at five levels of complexity.',
          goal='Make a playable musical outline easier to follow, with the sound and falling notes telling the same story.',
          work='I developed the idea and directed its AI-assisted implementation. The prototype combines audio analysis, constrained musical arrangements, note visualisation and local storage.',
-         result='The local prototype supports imported recordings, three arrangement types and five difficulty levels. This browser excerpt plays its existing composed demo; it does not analyse uploaded music.',
+         result='The local prototype supports imported recordings, three arrangement types and five difficulty levels. The browser demo plays a piece composed for the prototype.',
          lesson='A useful arrangement preserves the musical phrase while reducing the number of gestures a player must perform. Mixed-recording transcription remains experimental.',
          links=[], visual='music'),
     dict(id='ultrasound', title='From echoes to shapes', category='Ultrasound · Research prototype', image='ultrasound.png',
@@ -165,11 +165,11 @@ def document(title, description, body, prefix='', script='', stylesheet='', *, s
 def visual(p):
     key = p['visual']
     if key == 'tuberculosis':
-        return '''<section class="story-board bacteria-board" aria-label="Tuberculosis research overview"><figure><img src="../assets/tuberculosis.webp" alt="Colourful stylised illustration of bacteria"><figcaption>Portfolio illustration · not a microscopy image</figcaption></figure><div class="story-copy"><p class="eyebrow">Finding bacteria in microscope images</p><h2>Detecting regions and estimating cell counts</h2><p>One network proposes regions of interest. A second estimates the number of bacteria inside each region. Saved crops and predictions make the intermediate decisions available for review.</p><div class="story-tags"><span>Computer vision</span><span>Expert-labelled data</span><span>Inspectable outputs</span></div></div></section><section class="count-study" aria-label="Held-out patient counting result"><div><p class="eyebrow">A small test on an unseen patient</p><h2>Comparing the model with an expert</h2><p>The model counted 14% fewer bacteria overall. It agreed with the expert on about 60% of individual region counts, so the total alone does not tell the whole story.</p></div><div class="count-bars" aria-label="Expert count 106; model count 91"><div><span>Expert count <strong>106</strong></span><div class="bar-track"><i style="width:100%"></i></div></div><div><span>Model count <strong>91</strong></span><div class="bar-track"><i style="width:85.85%"></i></div></div><p>Research prototype · small image subset<br>Image analysis, not a clinical diagnostic evaluation</p></div></section><div class="flow"><div><strong>Locate</strong><span>Detect candidate bacterial regions</span></div><div><strong>Estimate</strong><span>Count cells within each crop</span></div><div><strong>Inspect</strong><span>Review predictions and difficult cases</span></div></div><details class="research-notes"><summary>Research evidence and wider ambitions</summary><p>The detector used Faster R-CNN with a ResNet-50 backbone; the main counting experiments used ResNeXt-50. The work also addressed crop padding for rotation, consistent annotation, model training and experiment logging.</p><p>The thesis reports detection of over 80% of in-focus cells in a tested subset after training the detector on 100 images. This is an image-level prototype result, not patient-level diagnostic sensitivity. The separate unseen-patient counting test is reported above.</p><p>A longer-term aim was to add analysis of bacterial characteristics, including lipid content, to support research into treatment response. That classifier and clinical outcome prediction were not established by this project.</p><p>Source: <em>Understanding Tuberculosis — Computer Vision Based Analysis of Images Acquired Using a Novel Cell Staining Method</em>, Sam Llanwarne, MSc Advanced Computer Science, University of St Andrews, 16 August 2019. Printed pp23–34: pipeline; p37: detection; pp42–43, Table 7: unseen-patient counting; p45: future directions.</p></details>'''
+        return '''<section class="story-board bacteria-board" aria-label="Tuberculosis research overview"><figure><img src="../assets/tuberculosis.webp" alt="Colourful stylised illustration of bacteria"><figcaption>Illustration of bacteria</figcaption></figure><div class="story-copy"><h2>Detecting regions and estimating cell counts</h2><p>One network proposes regions of interest. A second estimates the number of bacteria inside each region. Saved crops and predictions make the intermediate decisions available for review.</p></div></section><section class="count-study" aria-label="Held-out patient counting result"><div><h2>Counting bacteria from one unseen patient</h2><p>The model counted 14% fewer bacteria overall. It agreed with the expert on about 60% of individual region counts, so the total alone does not tell the whole story.</p></div><div class="count-bars" aria-label="Expert count 106; model count 91"><div><span>Expert count <strong>106</strong></span><div class="bar-track"><i style="width:100%"></i></div></div><div><span>Model count <strong>91</strong></span><div class="bar-track"><i style="width:85.85%"></i></div></div><p>Counts from a small set of microscope images</p></div></section><div class="flow"><div><strong>Locate</strong><span>Detect candidate bacterial regions</span></div><div><strong>Estimate</strong><span>Count cells within each crop</span></div><div><strong>Inspect</strong><span>Review predictions and difficult cases</span></div></div><details class="research-notes"><summary>Methods and thesis</summary><p>The detector used Faster R-CNN with a ResNet-50 backbone; the main counting experiments used ResNeXt-50. The work also addressed crop padding for rotation, consistent annotation, model training and experiment logging.</p><p>The thesis reports detection of over 80% of in-focus cells in a tested subset after training the detector on 100 images. This is an image-level prototype result, not patient-level diagnostic sensitivity. The separate unseen-patient counting test is reported above.</p><p>A longer-term aim was to add analysis of bacterial characteristics, including lipid content, to support research into treatment response. That classifier and clinical outcome prediction were not established by this project.</p><p>Source: <em>Understanding Tuberculosis — Computer Vision Based Analysis of Images Acquired Using a Novel Cell Staining Method</em>, Sam Llanwarne, MSc Advanced Computer Science, University of St Andrews, 16 August 2019. Printed pp23–34: pipeline; p37: detection; pp42–43, Table 7: unseen-patient counting; p45: future directions.</p></details>'''
     if key == 'telescope':
-        return '''<section class="story-board telescope-board" aria-label="Radio astronomy project overview"><figure><img src="../assets/telescope.webp" alt="Stylised illustration of a mesh radio telescope"><figcaption>Portfolio illustration · not a photograph of the project telescope</figcaption></figure><div class="story-copy"><p class="eyebrow">Hands-on astronomy</p><h2>Working with the telescope and its data</h2><p>Much of the work involved loading, cleaning and interpreting the observations, then turning them into sky maps and plots.</p><div class="story-tags"><span>Instrumentation</span><span>Data analysis</span><span>Scientific computing</span></div></div></section><div class="flow"><div><strong>Observe</strong><span>Understand the telescope and its signals</span></div><div><strong>Process</strong><span>Clean data and automate repeated work</span></div><div><strong>Map</strong><span>Visualise and investigate the Milky Way</span></div></div><section class="sky-question"><p class="eyebrow">The scientific question</p><h2>Mapping the Milky Way</h2><p>We made preliminary sky maps and explored how radio observations could help us study the Milky Way’s structure, rotation and mass. The telescope’s behaviour and the quality of the data set limits on the analysis.</p></section><details class="research-notes"><summary>Project record and scope</summary><p>The recovered five-slide <em>Durham Radio Telescope Project</em> presentation records hardware setup, preliminary sky maps, data visualisations, data cleaning and automation. It also describes enjoyment of sustained research and building explanations by following useful questions.</p><p>The presentation uses “we”; these are project activities rather than a claim of sole ownership of the telescope or every component. Samuel describes this as his Durham master’s project involving a student-built mesh telescope.</p><p>Investigating noise sources, hardware improvements and complete automation appear as future work. No numerical estimate of galactic mass, map resolution or measured performance improvement is claimed here.</p></details>'''
+        return '''<section class="story-board telescope-board" aria-label="Radio astronomy project overview"><figure><img src="../assets/telescope.webp" alt="Stylised illustration of a mesh radio telescope"><figcaption>Illustration of a mesh radio telescope</figcaption></figure><div class="story-copy"><h2>Working with the telescope and its data</h2><p>Much of the work involved loading, cleaning and interpreting the observations, then turning them into sky maps and plots.</p></div></section><div class="flow"><div><strong>Observe</strong><span>Understand the telescope and its signals</span></div><div><strong>Process</strong><span>Clean data and automate repeated work</span></div><div><strong>Map</strong><span>Visualise and investigate the Milky Way</span></div></div><section class="sky-question"><h2>Mapping the Milky Way</h2><p>We made preliminary sky maps and explored how radio observations could help us study the Milky Way’s structure, rotation and mass. The telescope’s behaviour and the quality of the data set limits on the analysis.</p></section><details class="research-notes"><summary>Project notes</summary><p>The recovered five-slide <em>Durham Radio Telescope Project</em> presentation records hardware setup, preliminary sky maps, data visualisations, data cleaning and automation. It also describes enjoyment of sustained research and building explanations by following useful questions.</p><p>Investigating noise sources, hardware improvements and complete automation appear as future work.</p></details>'''
     if key == 'phd':
-        return '''<section class="research-impact" aria-label="Measured research contributions"><p class="eyebrow">Engineering results, reported in the thesis</p><div class="impact-grid"><div><strong>2× faster</strong><span>6 → 3 seconds per sample</span><p>Point-and-click extraction versus drawing rectangles, with precision and recall of 1.00 in the reported comparison.</p></div><div><strong>86.5% less</strong><span>26.94 → 3.63 GB</span><p>Patch-image storage through WebP compression. A storage result, not evidence of unchanged diagnostic performance.</p></div><div><strong>9.1 million</strong><span>cell instances processed</span><p>Alongside 229,683 patches and 1,109 tissue cores: different views of the research data, not independent cohorts.</p></div></div></section><div class="flow"><div><strong>Organise</strong><span>Images → labelled data</span></div><div><strong>Represent</strong><span>Cells → patches → cores</span></div><div><strong>Explain</strong><span>Predictions → visual evidence</span></div></div><details class="research-notes"><summary>Scientific findings and where the numbers come from</summary><p>The thesis investigates IHC grading against supplied expert scores and cell-of-origin classification against supplied gene-expression labels for diffuse large B-cell lymphoma.</p><p>IHC grading achieved MAE 0.238 against averaged expert scores. UNI patch features reached 97.0% accuracy and AUC 0.992 in the evaluated data. The thesis identifies non-independent internal validation: these are research results, not independently validated diagnostic performance or evidence of surpassing pathologists.</p><p>Source: <em>Multi-Scale and Multi-Stage Deep Learning for the Classification of Diffuse Large B-cell Lymphoma Histology</em>, Samuel Llanwarne, University of Leeds, June 2026. Printed p70, Table 2.5: extraction; pp71–72: storage; p186: scale; p161, Table 4.4: subtype results; p190: validation limitations.</p></details>'''
+        return '''<section class="research-impact" aria-label="Measured research contributions"><h2>Engineering results</h2><div class="impact-grid"><div><strong>2× faster</strong><span>6 → 3 seconds per sample</span><p>Point-and-click extraction versus drawing rectangles, with precision and recall of 1.00 in the reported comparison.</p></div><div><strong>86.5% less</strong><span>26.94 → 3.63 GB</span><p>Patch-image storage through WebP compression.</p></div><div><strong>9.1 million</strong><span>cell instances processed</span><p>The same dataset also included 229,683 patches and 1,109 tissue cores.</p></div></div></section><div class="flow"><div><strong>Organise</strong><span>Images → labelled data</span></div><div><strong>Represent</strong><span>Cells → patches → cores</span></div><div><strong>Explain</strong><span>Predictions → visual evidence</span></div></div><details class="research-notes"><summary>Thesis results and sources</summary><p>The thesis investigates IHC grading against supplied expert scores and cell-of-origin classification against supplied gene-expression labels for diffuse large B-cell lymphoma.</p><p>IHC grading achieved MAE 0.238 against averaged expert scores. UNI patch features reached 97.0% accuracy and AUC 0.992 in the evaluated data. The thesis reports these figures using non-independent internal validation.</p><p>Source: <em>Multi-Scale and Multi-Stage Deep Learning for the Classification of Diffuse Large B-cell Lymphoma Histology</em>, Samuel Llanwarne, University of Leeds, June 2026. Printed p70, Table 2.5: extraction; pp71–72: storage; p186: scale; p161, Table 4.4: subtype results; p190: validation limitations.</p></details>'''
     if key == 'responsible-ai':
         return '''<div id="rai-workbench" class="rai-workbench">
 <div class="flow" aria-label="Assurance loop">
@@ -181,8 +181,7 @@ def visual(p):
 <section class="rai-banner" aria-label="Unified release gate summary">
   <div class="rai-banner-top">
     <div>
-      <p class="eyebrow">Executable CI Release Gate · Real Python Audit Output</p>
-      <h2>Unified Release Status</h2>
+      <h2>Release status</h2>
     </div>
     <span class="rai-pill hold">Hold · Recalibrate Credit Model</span>
   </div>
@@ -193,8 +192,7 @@ def visual(p):
 <section id="rai-lab-predictive" class="rai-lab" aria-label="Predictive credit risk audit">
   <div class="rai-lab-head">
     <div>
-      <p class="eyebrow">Part 1 · Predictive AI (Credit Risk)</p>
-      <h2>Catching silent subgroup breakdown under macro drift</h2>
+      <h2>Credit risk under economic stress</h2>
       <p>Move from Baseline to Severe cost-of-living shift — or flip between <strong>Naive global average</strong> and <strong>Subgroup breakdown</strong> — to see how a rising headline ROC-AUC hides calibration collapse and missed-default disparity on variable-income borrowers.</p>
     </div>
     <div id="rai-lab1-badge"></div>
@@ -266,8 +264,7 @@ def visual(p):
 <section id="rai-lab-agentic" class="rai-lab" aria-label="Agentic AI guardrail inspector">
   <div class="rai-lab-head">
     <div>
-      <p class="eyebrow">Part 2 · Generative &amp; Agentic AI (Payment-Difficulty Triage)</p>
-      <h2>Deterministic pre-execution guardrails &amp; Consumer Duty handoffs</h2>
+      <h2>Guardrails for payment-difficulty triage</h2>
       <p>Inspect all 20 tested scenarios across routine support, customer vulnerability, unauthorised tool writes, and prompt-injection / ungrounded claims. Toggle <strong>Guardrails ON / OFF</strong> to see the exact risk intercepted before execution.</p>
     </div>
     <span class="rai-pill pass">20 / 20 Policy Checks Pass</span>
@@ -296,8 +293,7 @@ def visual(p):
 <section id="rai-lab-governance" class="rai-lab" aria-label="PRA SS1/23 governance card and CI checklist">
   <div class="rai-lab-head">
     <div>
-      <p class="eyebrow">Part 3 · Usable Governance Artefacts</p>
-      <h2>PRA SS1/23 Model &amp; Agent Card and CI fast-path</h2>
+      <h2>PRA SS1/23 audit records</h2>
       <p>Generated automatically from the same Python run so product squads produce audit-grade evidence in continuous integration instead of writing static compliance prose after build.</p>
     </div>
   </div>
@@ -309,17 +305,17 @@ def visual(p):
     <button type="button" id="rai-download-json">Download JSON audit report</button>
   </div>
   <div id="rai-gov-body"></div>
-  <p class="rai-disclaimer">Synthetic educational fixture: all 2,400 training rows, 1,600-row stress cohorts and 20 customer triage transcripts are generated deterministically in Python with zero real customer data. Reproducible locally via <code>python tool/responsible_ai_audit.py</code> and verified by 7 automated unit tests.</p>
+  <p class="rai-disclaimer">The demo uses synthetic banking data. Run the same audit locally with <code>python tool/responsible_ai_audit.py</code>.</p>
 </section>
 </div>'''
     if key == 'boat':
-        return '<figure class="boat-figure"><img src="../assets/boat.jpg" alt="Towing-tank setting used in the original Strathclyde project panel"><figcaption>Towing-tank setting: image retained from the original portfolio.</figcaption></figure><div class="flow"><div><strong>Design</strong><span>A key boat-design decision</span></div><div><strong>Build</strong><span>Hands-on team construction</span></div><div><strong>Go further</strong><span>Furthest-distance challenge result</span></div></div><aside class="award"><span class="eyebrow">A personal highlight</span><h2>Team Player award</h2><p>An engineering challenge that became a lasting memory of building something together.</p></aside>'
+        return '<figure class="boat-figure"><img src="../assets/boat.jpg" alt="Towing-tank setting used in the original Strathclyde project panel"><figcaption>Towing-tank setting: image retained from the original portfolio.</figcaption></figure><div class="flow"><div><strong>Design</strong><span>A key boat-design decision</span></div><div><strong>Build</strong><span>Hands-on team construction</span></div><div><strong>Go further</strong><span>Furthest-distance challenge result</span></div></div><aside class="award"><h2>Team Player award</h2><p>An engineering challenge that became a lasting memory of building something together.</p></aside>'
     if key == 'lanes':
-        return '''<section class="experiment" aria-label="Lane-detection example"><div class="experiment-heading"><h2>Look for the boundaries</h2><span>New portfolio demonstration · one course image</span></div><div class="lane-comparison"><img src="../assets/lane-input.jpg" alt="Original road image supplied with the Udacity lane-finding coursework"><img id="lane-overlay" src="../assets/lane-overlay.jpg" alt="The same road with two fitted lane boundaries highlighted" style="clip-path:inset(0 50% 0 0)"></div><div class="controls"><label for="lane-reveal">Reveal the fitted lines</label><input id="lane-reveal" type="range" min="0" max="100" value="50"></div><p class="caption">Course image: Udacity lane-finding materials in the original coursework repository. Overlay: a new colour-selection and line-fit example, prepared for this portfolio in October 2026.</p></section>'''
+        return '''<section class="experiment" aria-label="Lane-detection example"><div class="experiment-heading"><h2>Look for the boundaries</h2></div><div class="lane-comparison"><img src="../assets/lane-input.jpg" alt="Original road image supplied with the Udacity lane-finding coursework"><img id="lane-overlay" src="../assets/lane-overlay.jpg" alt="The same road with two fitted lane boundaries highlighted" style="clip-path:inset(0 50% 0 0)"></div><div class="controls"><label for="lane-reveal">Reveal the fitted lines</label><input id="lane-reveal" type="range" min="0" max="100" value="50"></div><p class="caption">Colour selection and fitted lines on an image from the Udacity coursework.</p></section>'''
     if key == 'fourier':
-        return '''<section class="experiment" aria-label="Fourier demonstration"><div class="experiment-heading"><h2>Approximating a seasonal curve</h2><span>Illustrative · synthetic data</span></div><svg id="fourier" viewBox="0 0 900 340" role="img" aria-label="Seasonal curve and its harmonic approximation"></svg><div class="controls"><label for="harmonics">Harmonics <output id="harmonic-count">1</output></label><input id="harmonics" type="range" min="1" max="4" value="1"><span class="legend"><i></i>Example seasonal shape <b></b>Approximation</span></div><p class="caption">Add harmonics to capture more of this constructed seasonal shape. This demonstrates representation, not forecast accuracy.</p></section>'''
+        return '''<section class="experiment" aria-label="Fourier demonstration"><div class="experiment-heading"><h2>Approximating a seasonal curve</h2></div><svg id="fourier" viewBox="0 0 900 340" role="img" aria-label="Seasonal curve and its harmonic approximation"></svg><div class="controls"><label for="harmonics">Harmonics <output id="harmonic-count">1</output></label><input id="harmonics" type="range" min="1" max="4" value="1"><span class="legend"><i></i>Example seasonal shape <b></b>Approximation</span></div><p class="caption">Add harmonics to see how closely the curve follows the synthetic data.</p></section>'''
     if key == 'music':
-        return '''<section class="experiment music-demo"><div class="experiment-heading"><h2>First Light</h2><span>Composed demo · from the existing prototype</span></div><svg id="rain" viewBox="0 0 900 360" role="img" aria-label="Piano notes falling towards a keyboard"></svg><div class="controls"><button id="play" type="button" disabled>Loading demo…</button><button id="reset" type="button">Restart</button><span id="music-status" role="status">24-second practice pattern · synthesised sound</span></div></section>'''
+        return '''<section class="experiment music-demo"><div class="experiment-heading"><h2>First Light</h2></div><svg id="rain" viewBox="0 0 900 360" role="img" aria-label="Piano notes falling towards a keyboard"></svg><div class="controls"><button id="play" type="button" disabled>Loading demo…</button><button id="reset" type="button">Restart</button><span id="music-status" role="status">24-second practice pattern · synthesised sound</span></div></section>'''
     if key == 'ultrasound':
         return '<figure class="result-image"><img src="../assets/ultrasound.png" alt="Grayscale shape figure saved with the ultrasound experiment"><figcaption>Saved experimental figure, labelled “FC only network 20 epochs” in the original archive. This is not a held-out evaluation.</figcaption></figure>'
     steps = {
@@ -343,7 +339,7 @@ def visual(p):
 
 def work_card(href, classes, category, title, line, image):
     art = f'<img src="assets/{image}" alt="" loading="lazy">' if image else '<div class="note-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'
-    return f'''<a class="card {classes}" href="{href}">{art}<div class="shade"></div><div class="card-copy"><span class="eyebrow">{category}</span><h3>{title}</h3><p>{line}</p><span class="card-arrow" aria-hidden="true">↗</span></div></a>'''
+    return f'''<a class="card {classes}" href="{href}">{art}<div class="shade"></div><div class="card-copy"><span class="card-category">{category}</span><h3>{title}</h3><p>{line}</p><span class="card-arrow" aria-hidden="true">↗</span></div></a>'''
 
 
 cards = []
@@ -365,7 +361,22 @@ for p in PROJECTS:
         links += '<a class="button" href="../research/">Explore the research logbook →</a>'
         cards.append(work_card('research/', 'green research-logbook', 'Research tools · Interactive', 'The PhD logbook',
                                'Browse the goals, experiments and code behind my doctorate.', 'research-logbook.svg'))
-    body = f'''<main id="main" class="project"><a class="back" href="../index.html#work">← All work</a><section class="project-intro"><p class="eyebrow">{p['category']}</p><h1>{p['title']}</h1><p class="project-line">{p['line']}</p><p class="intro">{p['intro']}</p>{f'<div class="actions">{links}</div>' if links else ''}</section>{visual(p)}<div class="project-facts"><section><h2>The aim</h2><p>{p['goal']}</p></section><section><h2>The work</h2><p>{p['work']}</p></section><section><h2>What exists</h2><p>{p['result']}</p></section></div><aside class="takeaway"><span class="eyebrow">What I learnt</span><p>{p['lesson']}</p></aside><a class="back" href="../index.html#work">← Explore the other projects</a></main>'''
+    body = f'''<main id="main" class="project">
+<a class="back" href="../index.html#work">← All work</a>
+<section class="project-intro">
+<h1>{p['title']}</h1>
+<p class="intro">{p['intro']}</p>
+{f'<div class="actions">{links}</div>' if links else ''}
+</section>
+{visual(p)}
+<div class="project-facts">
+<section><h2>The aim</h2><p>{p['goal']}</p></section>
+<section><h2>The work</h2><p>{p['work']}</p></section>
+<section><h2>What exists</h2><p>{p['result']}</p></section>
+</div>
+<section class="takeaway"><h2>What I learnt</h2><p>{p['lesson']}</p></section>
+<a class="back" href="../index.html#work">← Explore the other projects</a>
+</main>'''
     script = ''
     stylesheet = ''
     if p['id'] in ('weather', 'music', 'lanes'):
@@ -378,10 +389,10 @@ for p in PROJECTS:
 body = f'''<main id="main">
 <h1 class="visually-hidden">Selected work by Samuel Llanwarne</h1>
 <section id="work" class="work" aria-label="Portfolio"><div class="grid">{''.join(cards)}</div></section>
-<section id="about" class="about"><h2>Follow the curiosity.<br><em>Make something useful.</em></h2><div>
+<section id="about" class="about"><h2>About me</h2><div>
 <p>My background spans physics and astronomy at Durham, computer science at St Andrews, and doctoral research in medical image analysis at Leeds.</p>
 <p>I enjoy working on practical problems, particularly in imaging, data analysis and software. The projects here include research, things I’ve built for myself, and work with other people.</p>
-<p>My recent products combine my own concepts and design direction with AI-assisted development. Collaborative and research projects identify their context and contribution on their individual pages.</p>
+<p>My recent products combine my own concepts and design direction with AI-assisted development.</p>
 </div></section></main>'''
 (OUT / 'index.html').write_text(document('Research, products & play', 'Samuel Llanwarne’s selected projects in research, products, community and creative technology.', body), encoding='utf-8')
 (OUT / 'projects' / 'index.html').write_text(
