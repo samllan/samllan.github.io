@@ -385,7 +385,6 @@ def render_leaf(ancestors, goal, file, details, snapshots, examples, demo, downs
         output_visual = f'<ul class="lab-metrics">{metrics}</ul>{output_visual}'
     input_text = f'<p class="lab-io-description">{escape(details["input"])}</p>' if details.get("input") else ""
     source_action = "View script" if filename.endswith(".py") else "Open file"
-    source_tag = "Script" if filename.endswith(".py") else "File"
     experiment = escape(target, quote=True)
     kicker = breadcrumb_markup([*ancestors, (key, goal["title"])])
     method_panel = render_panel("input", "What we did", input_text + method_html, input_visual, upstream)
@@ -410,17 +409,16 @@ def render_leaf(ancestors, goal, file, details, snapshots, examples, demo, downs
     <p class="lab-framing-text">{framing}</p>
     {situation_html}
   </section>
+  <div class="lab-io">
+    {method_panel}
+    {result_panel}
+  </div>
   <div class="lab-script-banner">
-    <span class="lab-script-tag" aria-hidden="true">{source_tag}</span>
     <a class="lab-script-name" data-preview href="{path}" title="{source_action}"><code>{escape(filename)}</code></a>
     <span class="lab-script-meta">{escape(date_label(date))}</span>
     <div class="lab-source-actions">
       {icon_button("lab-source-change", "Change file", "upload")}
     </div>
-  </div>
-  <div class="lab-io">
-    {method_panel}
-    {result_panel}
   </div>
 </article>"""
     return "\n".join(line.rstrip() for line in markup.splitlines())

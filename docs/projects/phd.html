@@ -1,20 +1,57 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Making medical images useful — Samuel Llanwarne</title><meta name="description" content="Deep learning for large medical images.">
-<link rel="stylesheet" href="../style.css?v=e6a646ee66"></head><body><a class="skip" href="#main">Skip to content</a>
+<title>Lymphoma image analysis — Samuel Llanwarne</title><meta name="description" content="From tissue scans to staining grades and subtype labels.">
+<link rel="stylesheet" href="../style.css?v=8086e0aa87"></head><body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project">
 <a class="back" href="../index.html#work">← All work</a>
-<section class="project-intro">
-<h1>Making medical images useful</h1>
-<p class="intro">Digital pathology images can be very large. My doctoral research developed a multi-scale pipeline for learning from lymphoma tissue: organise the data, reduce its cost, compare useful representations and inspect what the models learn.</p>
-<div class="actions"><a class="button" href="../research/">Explore the research logbook →</a></div>
-</section>
-<section class="research-impact" aria-label="Measured research contributions"><h2>Engineering results</h2><div class="impact-grid"><div><strong>2× faster</strong><span>6 → 3 seconds per sample</span><p>Point-and-click extraction versus drawing rectangles, with precision and recall of 1.00 in the reported comparison.</p></div><div><strong>86.5% less</strong><span>26.94 → 3.63 GB</span><p>Patch-image storage through WebP compression.</p></div><div><strong>9.1 million</strong><span>cell instances processed</span><p>The same dataset also included 229,683 patches and 1,109 tissue cores.</p></div></div></section><div class="flow"><div><strong>Organise</strong><span>Images → labelled data</span></div><div><strong>Represent</strong><span>Cells → patches → cores</span></div><div><strong>Explain</strong><span>Predictions → visual evidence</span></div></div><details class="research-notes"><summary>Thesis results and sources</summary><p>The thesis investigates IHC grading against supplied expert scores and cell-of-origin classification against supplied gene-expression labels for diffuse large B-cell lymphoma.</p><p>IHC grading achieved MAE 0.238 against averaged expert scores. UNI patch features reached 97.0% accuracy and AUC 0.992 in the evaluated data. The thesis reports these figures using non-independent internal validation.</p><p>Source: <em>Multi-Scale and Multi-Stage Deep Learning for the Classification of Diffuse Large B-cell Lymphoma Histology</em>, Samuel Llanwarne, University of Leeds, June 2026. Printed p70, Table 2.5: extraction; pp71–72: storage; p186: scale; p161, Table 4.4: subtype results; p190: validation limitations.</p></details>
-<div class="project-facts">
-<section><h2>The aim</h2><p>Investigate how deep learning can predict supplied expert scores and lymphoma subtype labels from stained tissue images, while making the data practical to process.</p></section>
-<section><h2>The work</h2><p>I developed image-preparation and labelling tools, structured cell-, patch- and core-level datasets, compared autoencoder and contrastive representations, and investigated model explanations including Spectral Dream Dimming.</p></section>
-<section><h2>What exists</h2><p>The thesis reports extraction time reduced from 6 to 3 seconds per sample, patch storage reduced from 26.94 to 3.63 GB, and processed views covering 1,109 cores, 229,683 patches and 9,126,415 cell instances.</p></section>
+<div class="project-intro">
+<h1>Lymphoma image analysis</h1>
+<p class="intro">For my doctorate at Leeds, I broke large tissue scans into cores, patches and cells. I tested which view best matched expert staining grades and supplied lymphoma subtype labels.</p>
+
 </div>
-<section class="takeaway"><h2>What I learnt</h2><p>Preparing the images and labels took as much thought as choosing the models. Those decisions affected both the computing cost and the results.</p></section>
-<a class="back" href="../index.html#work">← Explore the other projects</a>
-</main><footer><span>Samuel Llanwarne</span><span>Research and personal projects</span><a href="https://github.com/samllan">Find me on GitHub ↗</a></footer></body></html>
+<section class="project-section" aria-labelledby="crop-title">
+<h2 id="crop-title">Mark a tissue core</h2>
+<p>I clicked the centre of each core. The tool cut a fixed-size square and saved its position on the full scan.</p>
+<div class="crop-workspace"><div class="lab-demo">
+  <canvas id="crop-image" data-source="../research/examples/example_grid.png" width="640" height="240" tabindex="0" aria-label="Generated scan for marking crop centres" aria-describedby="demo-help"></canvas>
+  <p id="demo-help" class="lab-card-note">Click a core on the generated scan, or use the arrow keys and Enter.</p>
+</div>
+
+<div class="demo-preview">
+  <canvas id="crop-preview" width="96" height="96" aria-label="Most recent 96 by 96 pixel crop"></canvas>
+  <div><p class="crop-size">96 × 96 pixels per crop</p><p id="crop-status" aria-live="polite">No crops marked</p><p id="crop-coordinates"></p></div>
+</div>
+<div class="demo-actions"><button id="crop-edge" type="button">Try edge core</button><button id="crop-undo" type="button" disabled>Undo last</button><button id="crop-download" type="button" disabled>Download marks (CSV)</button></div>
+</div>
+<p>One click took 3 seconds per core versus 6 seconds for drawing a rectangle, with the same precision and recall in the thesis comparison.</p>
+<details class="project-detail">
+<summary>Compare the four cropping methods</summary>
+<table class="evidence-table">
+<caption>Core extraction, thesis Table 2.5</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">Per core</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead>
+<tbody><tr><th scope="row">Hough transform</th><td>0.06 s</td><td>0.91</td><td>0.89</td></tr><tr><th scope="row">Grid method</th><td>0.5 s</td><td>0.98</td><td>1.00</td></tr><tr><th scope="row">Manual rectangles</th><td>6 s</td><td>1.00</td><td>1.00</td></tr><tr><th scope="row">Point-and-click</th><td>3 s</td><td>1.00</td><td>1.00</td></tr></tbody>
+</table>
+<p>The grid was faster but could clip cores that sat off-centre. Point-and-click let me choose the centre directly.</p>
+</details>
+</section>
+<section class="project-section">
+<h2>From crops to predictions</h2>
+<p>I used the same set of 1,109 cores to make 229,683 patches and extract 9,126,415 cell instances. WebP reduced patch storage from 26.94 GB to 3.63 GB.</p>
+<p>I compared cores, patches and cells against expert staining grades. The patch model’s average error was 0.238 grade points. For subtype classification, patch features reached 97.0% accuracy under the thesis’s internal validation.</p>
+<p>To inspect a prediction, I mapped scores back onto tissue coordinates and tested which regions mattered by dimming parts of the image.</p>
+<details class="project-detail">
+<summary>See how scores map back to the image</summary>
+<figure class="project-picture">
+<img src="../research/examples/score_overlay_example.png" width="1247" height="536" alt="Two overlapping image patches score 0.30 and 0.80. Their overlap shows the mean, 0.55. Unscored areas are hatched." loading="lazy">
+<figcaption>Two example patches show how I display scores where they overlap.</figcaption>
+</figure>
+</details>
+<details class="project-detail">
+<summary>Thesis references</summary>
+<p>Samuel Llanwarne, <em>Multi-Scale and Multi-Stage Deep Learning for the Classification of Diffuse Large B-cell Lymphoma Histology</em>, University of Leeds, 2026. Core extraction p. 70, storage pp. 71–72, subtype results Table 4.4, data scale p. 186 and validation p. 190.</p>
+</details>
+</section>
+
+
+<section class="project-resources"><h2>Sources and further reading</h2><ul><li><a href="../research/">Read the research logbook</a></li><li><a href="../research/#figures/run_grading_example.py">Follow one example grade to the results</a></li><li><a href="../research/#heatmaps">Inspect the model explanations</a></li></ul></section>
+</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../research/crop-demo.js?v=cc0233e9e7" defer></script></body></html>

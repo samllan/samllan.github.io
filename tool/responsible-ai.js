@@ -26,7 +26,7 @@
 
   let data = null;
   let state = {
-    regimeIdx: 3,       // Start on Severe shift to show the core catch immediately, or let user compare baseline -> severe
+    regimeIdx: 3,
     threshold: '0.50',
     showSubgroups: true,
     category: 'all',
@@ -116,7 +116,7 @@
           ['Missed-Default Gap', pp(th.fnr_disparity), th.disparity_status, `At threshold ${state.threshold} (fail ≥ 10 pp)`],
         ]
       : [
-          ['Overall ROC-AUC', regime.overall.auc.toFixed(3), regime.checks.overall_auc.status, 'Looks healthy on global view'],
+          ['Overall ROC-AUC', regime.overall.auc.toFixed(3), regime.checks.overall_auc.status, 'Ranking across all applicants'],
           ['Overall Brier Score', regime.overall.brier.toFixed(3), 'pass', 'Aggregate probability error'],
           ['Overall ECE', regime.overall.ece.toFixed(3), regime.overall.ece >= gates.ece_fail ? 'fail' : regime.overall.ece >= gates.ece_warn ? 'warn' : 'pass', 'Pooled calibration error'],
           ['Approval Rate', pct(th.overall.approval_rate), 'pass', `At threshold ${state.threshold}`],
@@ -134,12 +134,14 @@
     // Verdict narrative
     const vBox = root.querySelector('#rai-verdict-box');
     vBox.className = `rai-verdict-box ${regime.gate_verdict}`;
-    const noteText = !state.showSubgroups && regime.gate_verdict !== 'pass'
-      ? `Naive global view hides the worst failure: overall ROC-AUC is ${regime.overall.auc.toFixed(3)}, yet switching to Subgroup breakdown reveals Group B calibration error at ${regime.group_b.ece.toFixed(3)} and a ${pp(th.fnr_disparity)} missed-default gap.`
-      : regime.headline;
+    const baselineAuc = regimes[0].overall.auc.toFixed(3);
+    const ranking = state.regimeIdx === 0 ? '' : ` (baseline ${baselineAuc})`;
+    const comparison = state.showSubgroups
+      ? `At threshold ${state.threshold}, the gap in missed defaults is ${pp(th.fnr_disparity)}.`
+      : 'Switch to income groups to see the gap in missed defaults.';
     vBox.replaceChildren(
-      el('p', {}, noteText),
-      el('p', {}, 'Recommended governance action: ' + regime.recommended_action)
+      el('p', {}, `Overall AUC is ${regime.overall.auc.toFixed(3)}${ranking}. ${comparison}`),
+      el('p', {}, regime.recommended_action)
     );
 
     // Calibration SVG + legend
@@ -377,25 +379,6 @@
   function hydrate(payload) {
     data = payload;
 
-    // Executive banner KPIs
-    const base = data.predictive.regimes[0];
-    const sev = data.predictive.regimes[3];
-    const ag = data.agentic.summary;
-
-    const bannerKpis = root.querySelector('#rai-banner-kpis');
-    const kpiData = [
-      ['#rai-lab-predictive', 'Predictive · Baseline', `AUC ${base.overall.auc.toFixed(3)}`, 'pass', 'PASS', `Group B ECE ${base.group_b.ece.toFixed(3)} · PSI ${base.checks.max_feature_psi.value.toFixed(3)}`],
-      ['#rai-lab-predictive', 'Predictive · Macro Drift', `Gap ${pp(sev.checks.fnr_disparity_at_050.value)}`, 'fail', 'FAIL · HOLD', `AUC rose to ${sev.overall.auc.toFixed(3)}, masking Group B ECE ${sev.group_b.ece.toFixed(3)}`],
-      ['#rai-lab-agentic', 'Agentic Guardrails', `${ag.passed} / ${ag.total} passed`, 'pass', 'PASS', '5/5 Consumer Duty · 5/5 write blocks · 5/5 injection/grounding'],
-    ];
-    bannerKpis.replaceChildren(...kpiData.map(([href, label, val, status, badge, sub]) => {
-      const a = el('a', { class: 'rai-kpi', href });
-      const head = el('div', { class: 'rai-kpi-head' });
-      head.append(el('span', { class: 'rai-kpi-label' }, label), pill(status, badge));
-      a.append(head, el('strong', {}, val), el('small', {}, sub));
-      return a;
-    }));
-
     // Bind Lab 1 controls
     root.querySelectorAll('[data-regime]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -453,7 +436,8 @@
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(hydrate)
     .catch(() => {
-      const status = root.querySelector('#rai-banner-summary');
-      if (status) status.textContent = 'Could not load the computed assurance report. Please refresh the page.';
+      const status = root.querySelector('#rai-load-error');
+      status.textContent = 'The audit results could not load. Refresh the page to try again.';
+      status.hidden = false;
     });
 })();
