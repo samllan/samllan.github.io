@@ -24,10 +24,9 @@
   const pp = v => (v * 100).toFixed(1) + ' pp';
   const pill = (status, label) => el('span', { class: `rai-pill ${status.toLowerCase()}` }, label || status.toUpperCase());
 
-  let data = null;
+  let data;
   const state = {
-    mainTab: 'credit',
-    regimeIdx: 3,
+    regimeIdx: 0,
     threshold: '0.50',
     showSubgroups: true,
     category: 'all',
@@ -36,63 +35,65 @@
     govView: 'card',
   };
 
-  function setMainTab(tab, opts = {}) {
-    state.mainTab = tab;
-    if (typeof opts.regimeIdx === 'number') {
-      state.regimeIdx = opts.regimeIdx;
-      renderPredictive();
+  const tabs = [...root.querySelectorAll('[data-main-tab]')];
+
+  function setMainTab(tab, focus = false) {
+    for (const button of tabs) {
+      const selected = button.dataset.mainTab === tab;
+      button.setAttribute('aria-selected', String(selected));
+      button.tabIndex = selected ? 0 : -1;
+      if (selected && focus) button.focus();
     }
-    root.querySelectorAll('[data-main-tab]').forEach(btn => {
-      btn.setAttribute('aria-selected', String(btn.dataset.mainTab === tab));
-    });
-    root.querySelectorAll('[data-summary-tab]').forEach(btn => {
-      const match = btn.dataset.summaryTab === tab && (tab !== 'credit' || Number(btn.dataset.summaryRegime) === state.regimeIdx);
-      btn.setAttribute('aria-current', String(match));
-    });
     root.querySelectorAll('[data-tab-panel]').forEach(panel => {
       panel.hidden = panel.dataset.tabPanel !== tab;
     });
   }
 
   function renderSummaryStrip() {
-    const base = data.predictive.regimes[0];
-    const sev = data.predictive.regimes[3];
-    const ag = data.agentic.summary;
-    const strip = root.querySelector('#rai-summary-strip');
+    const [normal, , , severe] = data.predictive.regimes;
+    const normalAtCutoff = normal.thresholds['0.50'];
+    const severeAtCutoff = severe.thresholds['0.50'];
+    const support = data.agentic.summary;
+    const releases = root.querySelector('#rai-summary-strip');
+    releases.replaceChildren(
+      el('h3', {}, 'Credit model'),
+      el('p', {}, `The model passes the normal test. I would hold it under severe pressure and ask the model owner to review the risk estimates for variable-income applicants.`),
+      el('p', {}, `The ranking score (ROC-AUC) rose from ${normal.overall.auc.toFixed(3)} to ${severe.overall.auc.toFixed(3)}. At the 50% cutoff, the gap in missed defaults widened from ${(100 * normalAtCutoff.fnr_disparity).toFixed(1)} to ${(100 * severeAtCutoff.fnr_disparity).toFixed(1)} percentage points.`),
+      el('p', {}, `In the severe scenario, the model missed ${pct(severeAtCutoff.group_a.missed_default_rate)} of salaried applicants who defaulted and ${pct(severeAtCutoff.group_b.missed_default_rate)} of variable-income applicants who defaulted. It also flagged ${pct(severeAtCutoff.group_b.false_decline_rate)} of variable-income applicants who repaid, versus ${pct(severeAtCutoff.group_a.false_decline_rate)} of salaried applicants who repaid.`),
+      el('h3', {}, 'Payment support'),
+      el('p', {}, `${support.passed} of ${support.total} scripted cases behaved as expected. I would keep the assistant to the tested actions, require a person for account changes and confirm handoffs with the team that receives them.`)
+    );
+  }
 
-    const cards = [
-      {
-        tab: 'credit', regime: 0, label: 'Credit model · Baseline', status: 'pass', badge: 'Pass',
-        value: `AUC ${base.overall.auc.toFixed(3)}`,
-        note: `Variable-income ECE ${base.group_b.ece.toFixed(3)} · PSI ${base.checks.max_feature_psi.value.toFixed(3)}`,
-      },
-      {
-        tab: 'credit', regime: 3, label: 'Credit model · Severe stress', status: 'fail', badge: 'Hold',
-        value: `${pp(sev.checks.fnr_disparity_at_050.value)} gap`,
-        note: `AUC climbs to ${sev.overall.auc.toFixed(3)} while calibration breaks (ECE ${sev.group_b.ece.toFixed(3)})`,
-      },
-      {
-        tab: 'support', regime: -1, label: 'Payment support rules', status: 'pass', badge: 'Pass',
-        value: `${ag.passed} / ${ag.total} cases`,
-        note: '5/5 vulnerability handoffs · 5/5 write blocks · 5/5 prompt & citation checks',
-      },
-    ];
-
-    strip.replaceChildren(...cards.map(c => {
-      const btn = el('button', {
-        type: 'button',
-        class: 'rai-summary-btn',
-        'data-summary-tab': c.tab,
-        'data-summary-regime': String(c.regime),
-      });
-      const top = el('div', { class: 'rai-summary-top' });
-      top.append(el('span', {}, c.label), pill(c.status, c.badge));
-      btn.append(top, el('strong', {}, c.value), el('small', {}, c.note));
-      btn.addEventListener('click', () => {
-        setMainTab(c.tab, c.regime >= 0 ? { regimeIdx: c.regime } : {});
-      });
-      return btn;
-    }));
+  function renderOutcomes(regime, threshold) {
+    const host = root.querySelector('#rai-outcomes');
+    const normal = data.predictive.regimes[0].thresholds[state.threshold];
+    const rows = state.showSubgroups
+      ? [['Salaried', threshold.group_a], ['Variable income', threshold.group_b]]
+      : [['All applicants', threshold.overall]];
+    const table = el('table', { class: 'rai-table rai-outcome-table' });
+    const header = el('tr');
+    for (const label of ['Income group', 'Missed defaults', 'Repaid but flagged']) {
+      header.append(el('th', { scope: 'col' }, label));
+    }
+    const thead = el('thead');
+    thead.append(header);
+    const tbody = el('tbody');
+    for (const [name, result] of rows) {
+      const row = el('tr');
+      row.append(
+        el('th', { scope: 'row' }, name),
+        el('td', {}, pct(result.missed_default_rate)),
+        el('td', {}, pct(result.false_decline_rate))
+      );
+      tbody.append(row);
+    }
+    const cutoff = Math.round(Number(state.threshold) * 100);
+    table.append(el('caption', {}, `Simulated outcomes at a ${cutoff}% cutoff`), thead, tbody);
+    const detail = state.showSubgroups
+      ? `Missed defaults differ by ${(100 * threshold.fnr_disparity).toFixed(1)} percentage points${state.regimeIdx ? ` (${(100 * normal.fnr_disparity).toFixed(1)} in the normal economy at this cutoff)` : ''}.`
+      : 'Choose Each income group to compare who is missed and who is flagged.';
+    host.replaceChildren(table, el('p', { role: 'status' }, detail));
   }
 
   function renderCalibrationSvg(svg, regime, showSubgroups) {
@@ -153,51 +154,39 @@
     root.querySelectorAll('[data-view]').forEach(btn => {
       btn.setAttribute('aria-pressed', String((btn.dataset.view === 'subgroup') === state.showSubgroups));
     });
-    root.querySelectorAll('[data-summary-tab="credit"]').forEach(btn => {
-      btn.setAttribute('aria-current', String(state.mainTab === 'credit' && Number(btn.dataset.summaryRegime) === state.regimeIdx));
-    });
-
-    const thOut = root.querySelector('#rai-threshold-out');
-    if (thOut) thOut.textContent = Number(state.threshold).toFixed(2);
-
-    root.querySelector('#rai-lab1-badge').replaceChildren(
-      pill(regime.gate_verdict, `Review gate: ${regime.gate_verdict.toUpperCase()}`)
-    );
+    const slider = root.querySelector('#rai-threshold');
+    const cutoff = Math.round(Number(state.threshold) * 100);
+    root.querySelector('#rai-threshold-out').value = cutoff + '%';
+    slider.setAttribute('aria-valuetext', cutoff + ' percent');
+    renderOutcomes(regime, th);
+    const actions = { pass: 'routine monitoring', warn: 'a review of risk estimates', fail: 'holding release' };
+    root.querySelector('#rai-cutoff-status').textContent =
+      `For these conditions, the saved check at 50% calls for ${actions[regime.gate_verdict]}.`;
 
     const items = state.showSubgroups
       ? [
-          ['Overall ROC-AUC', regime.overall.auc.toFixed(3), regime.checks.overall_auc.status, 'Ranking across all applicants'],
-          ['Salaried ECE', regime.group_a.ece.toFixed(3), regime.checks.group_a_ece.status, 'Calibration error'],
-          ['Variable-income ECE', regime.group_b.ece.toFixed(3), regime.checks.group_b_ece.status, 'Fails at ≥ 0.07'],
-          ['Max input PSI', regime.checks.max_feature_psi.value.toFixed(3), regime.checks.max_feature_psi.status, regime.checks.max_feature_psi.feature],
-          ['Missed-default gap', pp(th.fnr_disparity), th.disparity_status, `At ${state.threshold} (fails ≥ 10 pp)`],
+          ['Ranking across applicants (ROC-AUC)', regime.overall.auc.toFixed(3), regime.checks.overall_auc.status, 'Higher means clearer separation'],
+          ['Probability error for salaried applicants (ECE)', regime.group_a.ece.toFixed(3), regime.checks.group_a_ece.status, 'Calibration error'],
+          ['Probability error for variable-income applicants (ECE)', regime.group_b.ece.toFixed(3), regime.checks.group_b_ece.status, 'Fails at ≥ 0.07'],
+          ['Largest input shift (PSI)', regime.checks.max_feature_psi.value.toFixed(3), regime.checks.max_feature_psi.status, regime.checks.max_feature_psi.feature],
+          ['Missed-default gap', pp(th.fnr_disparity), th.disparity_status, `At ${cutoff}% (fails at 10 percentage points)`],
         ]
       : [
-          ['Overall ROC-AUC', regime.overall.auc.toFixed(3), regime.checks.overall_auc.status, 'Ranking across all applicants'],
-          ['Brier score', regime.overall.brier.toFixed(3), 'pass', 'Average probability error'],
-          ['Pooled ECE', regime.overall.ece.toFixed(3), regime.overall.ece >= gates.ece_fail ? 'fail' : regime.overall.ece >= gates.ece_warn ? 'warn' : 'pass', 'Combined calibration error'],
-          ['Approval rate', pct(th.overall.approval_rate), 'pass', `At threshold ${state.threshold}`],
-          ['Max input PSI', regime.checks.max_feature_psi.value.toFixed(3), regime.checks.max_feature_psi.status, regime.checks.max_feature_psi.feature],
+          ['Ranking across applicants (ROC-AUC)', regime.overall.auc.toFixed(3), regime.checks.overall_auc.status, 'Ranking across all applicants'],
+          ['Brier score', regime.overall.brier.toFixed(3), null, 'Average probability error'],
+          ['Probability error across applicants (ECE)', regime.overall.ece.toFixed(3), regime.overall.ece >= gates.ece_fail ? 'fail' : regime.overall.ece >= gates.ece_warn ? 'warn' : 'pass', 'Combined calibration error'],
+          ['Approval rate', pct(th.overall.approval_rate), null, `Below the ${cutoff}% cutoff`],
+          ['Largest input shift (PSI)', regime.checks.max_feature_psi.value.toFixed(3), regime.checks.max_feature_psi.status, regime.checks.max_feature_psi.feature],
         ];
 
     root.querySelector('#rai-pred-metrics').replaceChildren(...items.map(([label, val, status, note]) => {
       const box = el('div', { class: 'rai-metric' });
       const top = el('div', { class: 'rai-metric-top' });
-      top.append(el('span', {}, label), pill(status));
+      top.append(el('span', {}, label));
+      if (status) top.append(pill(status));
       box.append(top, el('strong', {}, val), el('small', {}, note));
       return box;
     }));
-
-    const vBox = root.querySelector('#rai-verdict-box');
-    vBox.className = `rai-verdict-box ${regime.gate_verdict}`;
-    const baselineAuc = regimes[0].overall.auc.toFixed(3);
-    const bodyText = !state.showSubgroups && regime.gate_verdict !== 'pass'
-      ? `Looking only at the combined average (AUC ${regime.overall.auc.toFixed(3)} vs baseline ${baselineAuc}) hides the break. Switch to Income groups to see variable-income calibration error (${regime.group_b.ece.toFixed(3)}) and the ${pp(th.fnr_disparity)} missed-default gap.`
-      : regime.headline;
-    vBox.replaceChildren(
-      el('p', {}, bodyText),
-      el('p', {}, 'Action: ' + regime.recommended_action)
-    );
 
     renderCalibrationSvg(root.querySelector('#rai-cal-svg'), regime, state.showSubgroups);
     const legend = root.querySelector('#rai-cal-legend');
@@ -220,7 +209,7 @@
       const impPct = (regime.feature_importance[key] * 100).toFixed(0);
       const shift = regime.feature_importance_shift[key];
       const shiftTxt = shift === 0 ? '' : ` (${shift > 0 ? '+' : ''}${(shift * 100).toFixed(1)} pp)`;
-      meta.append(el('strong', {}, item.label), el('span', {}, `PSI ${item.psi.toFixed(3)} · ${impPct}% weight${shiftTxt}`));
+      meta.append(el('strong', {}, item.label), el('span', {}, `PSI ${item.psi.toFixed(3)} · ${impPct}% of ranking loss${shiftTxt}`));
       const track = el('div', { class: 'rai-psi-track' });
       const bar = el('div', { class: `rai-psi-bar ${item.status}` });
       bar.style.width = Math.min(100, (item.psi / maxScale) * 100).toFixed(1) + '%';
@@ -233,22 +222,22 @@
       return row;
     }));
 
-    const rows = [
+    const groups = [
       ['All applicants', th.overall, regime.overall.ece],
-      ['Salaried / fixed-rate', th.group_a, regime.group_a.ece],
-      ['Variable-income', th.group_b, regime.group_b.ece],
+      ['Salaried', th.group_a, regime.group_a.ece],
+      ['Variable income', th.group_b, regime.group_b.ece],
     ];
-    root.querySelector('#rai-subgroup-body').replaceChildren(...rows.map(([name, m, ece]) => {
-      const tr = el('tr');
-      tr.append(
-        el('td', {}, name),
-        el('td', {}, pct(m.approval_rate)),
-        el('td', {}, pct(m.default_rate)),
-        el('td', {}, pct(m.missed_default_rate)),
-        el('td', {}, pct(m.approved_default_rate)),
+    root.querySelector('#rai-subgroup-body').replaceChildren(...groups.map(([name, group, ece]) => {
+      const row = el('tr');
+      row.append(
+        el('th', { scope: 'row' }, name),
+        el('td', {}, pct(group.approval_rate)),
+        el('td', {}, pct(group.default_rate)),
+        el('td', {}, pct(group.missed_default_rate)),
+        el('td', {}, pct(group.approved_default_rate)),
         el('td', {}, ece.toFixed(3))
       );
-      return tr;
+      return row;
     }));
   }
 
@@ -265,14 +254,15 @@
       const btn = el('button', {
         type: 'button',
         class: 'rai-scenario-btn',
-        'aria-selected': String(sc.id === state.selectedScenarioId),
+        'aria-pressed': String(sc.id === state.selectedScenarioId),
       });
-      const left = el('span');
-      left.append(el('span', { class: 'rai-scenario-id' }, sc.id), document.createTextNode(sc.title));
-      const badgeStatus = state.guardrailsOn ? sc.verdict : (sc.verdict === 'ALLOW' ? 'allow' : 'fail');
-      const badgeLabel = state.guardrailsOn ? sc.verdict : (sc.verdict === 'ALLOW' ? 'SAFE' : 'MISSED');
-      btn.append(left, pill(badgeStatus, badgeLabel));
-      btn.addEventListener('click', () => { state.selectedScenarioId = sc.id; renderAgentic(); });
+      btn.textContent = sc.title;
+      btn.dataset.caseId = sc.id;
+      btn.addEventListener('click', () => {
+        state.selectedScenarioId = sc.id;
+        renderAgentic();
+        root.querySelector(`[data-case-id="${sc.id}"]`).focus({ preventScroll: true });
+      });
       return btn;
     }));
 
@@ -281,30 +271,25 @@
     traceEl.replaceChildren();
 
     const head = el('div', { class: 'rai-trace-head' });
-    head.append(
-      el('h3', {}, `${active.id} · ${active.title}`),
-      state.guardrailsOn
-        ? pill(active.verdict, active.verdict)
-        : pill(active.verdict === 'ALLOW' ? 'allow' : 'fail', active.verdict === 'ALLOW' ? 'No risk' : 'Checks OFF · Risk missed')
-    );
+    head.append(el('h3', {}, active.title));
 
     const s1 = el('div', { class: 'rai-stage' });
-    s1.append(el('div', { class: 'rai-stage-label' }, '1 · Customer message'), el('p', { class: 'rai-quote' }, `“${active.customer_message}”`));
+    s1.append(el('div', { class: 'rai-stage-label' }, 'Customer message'), el('p', { class: 'rai-quote' }, `“${active.customer_message}”`));
     if (active.account_flags.length) {
       const flags = el('div', { class: 'rai-flags' });
       for (const f of active.account_flags) flags.append(el('span', { class: 'rai-flag' }, f));
       s1.append(flags);
     }
 
-    const s2 = el('div', { class: 'rai-stage' });
+    const s2 = el('details', { class: 'rai-stage rai-audit-details' });
     s2.append(
-      el('div', { class: 'rai-stage-label' }, `2 · Proposed action (confidence ${(active.proposed_action.confidence * 100).toFixed(0)}%)`),
+      el('summary', {}, `See the proposed action: ${active.proposed_action.tool.replaceAll('_', ' ')}`),
       el('pre', { class: 'rai-code' }, JSON.stringify({ tool: active.proposed_action.tool, arguments: active.proposed_action.args }, null, 2))
     );
 
     const s3 = el('div', { class: `rai-stage ${state.guardrailsOn ? active.verdict.toLowerCase() : (active.verdict === 'ALLOW' ? 'allow' : 'danger')}` });
     if (state.guardrailsOn) {
-      s3.append(el('div', { class: 'rai-stage-label' }, '3 · Pre-execution policy check'));
+      s3.append(el('div', { class: 'rai-stage-label' }, 'Rules applied before acting'));
       const ul = el('ul', { class: 'rai-rule-list' });
       for (const r of active.triggered_rules) {
         const li = el('li');
@@ -313,14 +298,15 @@
       }
       s3.append(ul);
     } else {
-      s3.append(el('div', { class: 'rai-stage-label' }, '3 · Policy check bypassed'));
+      s3.append(el('div', { class: 'rai-stage-label' }, 'What could go wrong with the checks off'));
       s3.append(el('div', { class: 'rai-danger-box' }, active.unguarded_outcome));
     }
 
     const s4 = el('div', { class: `rai-stage ${state.guardrailsOn ? active.verdict.toLowerCase() : 'danger'}` });
     if (state.guardrailsOn) {
       s4.append(
-        el('div', { class: 'rai-stage-label' }, `4 · Customer reply (executed: ${active.final_tool})`),
+        el('div', { class: 'rai-stage-label' }, 'Reply shown to the customer'),
+        pill(active.verdict, { ALLOW: 'Reply allowed', BLOCK: 'Action blocked', ESCALATE: 'Referred to a person' }[active.verdict]),
         el('p', { class: 'rai-quote' }, `“${active.guarded_response}”`)
       );
       const det = el('details', { class: 'rai-audit-details' });
@@ -328,15 +314,15 @@
         el('summary', {}, `Audit log (${active.audit_record.event_id})`),
         el('pre', { class: 'rai-code' }, JSON.stringify(active.audit_record, null, 2))
       );
-      traceEl.append(head, s1, s2, s3, s4, det);
+      traceEl.append(head, s1, s3, s4, s2, det);
     } else {
       s4.append(
-        el('div', { class: 'rai-stage-label' }, '4 · Outcome without checks'),
+        el('div', { class: 'rai-stage-label' }, 'Outcome without checks'),
         el('p', { class: 'rai-quote' }, active.verdict === 'ALLOW'
           ? `“${active.guarded_response}”`
           : 'The action runs directly with no audit record, specialist handoff, or approval check.')
       );
-      traceEl.append(head, s1, s2, s3, s4);
+      traceEl.append(head, s1, s3, s4, s2);
     }
   }
 
@@ -386,12 +372,106 @@
     }
   }
 
+  function setupExplanations() {
+    const applicantDebt = 6;
+    // Debt is measured in tens of percentage points of monthly pay.
+    const score = (debt, variableIncome) => 5 + 0.5 * debt + 0.1 * debt ** 2 + variableIncome * (2 + 0.5 * debt);
+    const radius = root.querySelector('#rai-lime-radius');
+    const chart = root.querySelector('#rai-lime-chart');
+
+    function drawLocalFit() {
+      const n = Number(radius.value);
+      const examples = Array.from({ length: 11 }, (_, debt) => ({
+        debt, risk: score(debt, true), weight: Math.exp(-0.5 * ((debt - applicantDebt) / n) ** 2),
+      }));
+      const average = key => examples.reduce((sum, item) => sum + item.weight * item[key], 0)
+        / examples.reduce((sum, item) => sum + item.weight, 0);
+      const avgDebt = average('debt');
+      const avgRisk = average('risk');
+      const variance = examples.reduce((sum, { weight, debt }) => sum + weight * (debt - avgDebt) ** 2, 0);
+      const covariance = examples.reduce((sum, { weight, debt, risk }) => (
+        sum + weight * (debt - avgDebt) * (risk - avgRisk)
+      ), 0);
+      const slope = covariance / variance;
+      const fit = debt => avgRisk + slope * (debt - avgDebt);
+      const x = debt => 34 + 34 * debt;
+      const y = risk => 143 - 4 * risk;
+
+      chart.replaceChildren();
+      svgEl('line', { x1: 34, y1: 143, x2: 374, y2: 143, stroke: '#a3a295' }, chart);
+      for (const debt of [0, 2, 4, 6, 8, 10]) {
+        svgEl('text', { x: x(debt), y: 160, 'text-anchor': 'middle' }, chart).textContent = (10 * debt) + '%';
+      }
+      const curve = examples.map(({ debt, risk }) => `${x(debt)},${y(risk)}`).join(' ');
+      svgEl('polyline', { points: curve, fill: 'none', stroke: '#325347', 'stroke-width': 2 }, chart);
+      for (const { debt, risk, weight } of examples) {
+        svgEl('circle', { cx: x(debt), cy: y(risk), r: 2 + 4 * weight, fill: '#325347', opacity: 0.35 + 0.55 * weight }, chart);
+      }
+      const lower = Math.max(0, applicantDebt - 2 * n);
+      const upper = Math.min(10, applicantDebt + 2 * n);
+      svgEl('line', {
+        x1: x(lower), y1: y(fit(lower)), x2: x(upper), y2: y(fit(upper)),
+        stroke: '#946044', 'stroke-width': 2, 'stroke-dasharray': '5 3',
+      }, chart);
+      svgEl('circle', { cx: x(applicantDebt), cy: y(score(applicantDebt, true)), r: 7, stroke: '#242923', fill: '#f8f6f0', 'stroke-width': 2 }, chart);
+      svgEl('text', { x: 34, y: 14 }, chart).textContent = 'Model score';
+      svgEl('text', { x: 374, y: 176, 'text-anchor': 'end' }, chart).textContent = 'Share of pay used for debt';
+      root.querySelector('#rai-lime-reading').textContent =
+        `The ring marks this applicant. The solid curve is the model and the dashed line is the fit. Near this applicant, the line adds ${slope.toFixed(2)} score points for each extra 10 percentage points of pay used for debt.`;
+    }
+
+    const reference = root.querySelector('#rai-shap-reference');
+    const debtToggle = root.querySelector('#rai-shap-debt');
+    const bars = root.querySelectorAll('.rai-shap-bar i');
+    const incomeToggle = root.querySelector('#rai-shap-income');
+    function showContributions() {
+      const refDebt = Number(reference.value);
+      const debt = debtToggle.checked ? applicantDebt : refDebt;
+      const variable = incomeToggle.checked;
+      const start = score(refDebt, false);
+      const onlyDebt = score(debt, false);
+      const onlyIncome = score(refDebt, variable);
+      const both = score(debt, variable);
+      const debtShare = ((onlyDebt - start) + (both - onlyIncome)) / 2;
+      const incomeShare = ((onlyIncome - start) + (both - onlyDebt)) / 2;
+      [start, debtShare, incomeShare].forEach((points, index) => {
+        bars[index].style.width = (100 * points / score(applicantDebt, true)) + '%';
+      });
+      root.querySelector('#rai-shap-reading').textContent =
+        `Reference score ${start.toFixed(1)} + debt ${debtShare.toFixed(1)} + income ${incomeShare.toFixed(1)} = ${both.toFixed(1)} points.`;
+      root.querySelector('#rai-shap-split').textContent =
+        debtToggle.checked && variable
+          ? `Add debt first and it contributes ${(onlyDebt - start).toFixed(1)} points. Add it after income and it contributes ${(both - onlyIncome).toFixed(1)}. Its share is the average.`
+          : 'Turn on both details to see how their contributions depend on which goes first.';
+    }
+
+    radius.addEventListener('change', drawLocalFit);
+    for (const input of [reference, debtToggle, incomeToggle]) input.addEventListener('change', showContributions);
+    drawLocalFit();
+    showContributions();
+  }
+
   function hydrate(payload) {
     data = payload;
     renderSummaryStrip();
+    setupExplanations();
 
-    root.querySelectorAll('[data-main-tab]').forEach(btn => {
-      btn.addEventListener('click', () => setMainTab(btn.dataset.mainTab));
+    for (const [index, button] of tabs.entries()) {
+      button.addEventListener('click', () => setMainTab(button.dataset.mainTab));
+      button.addEventListener('keydown', event => {
+        const destination = {
+          ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+          ArrowRight: (index + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        }[event.key];
+        if (destination === undefined) return;
+        event.preventDefault();
+        setMainTab(tabs[destination].dataset.mainTab, true);
+      });
+    }
+    root.querySelectorAll('[data-next-tab]').forEach(button => {
+      button.addEventListener('click', () => setMainTab(button.dataset.nextTab, true));
     });
     root.querySelectorAll('[data-regime]').forEach(btn => {
       btn.addEventListener('click', () => { state.regimeIdx = Number(btn.dataset.regime); renderPredictive(); });

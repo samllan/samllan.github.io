@@ -47,8 +47,8 @@ PROJECTS = [
         id='responsible-ai',
         title='Credit risk and payment support',
         image=None,
-        line='Stress-test a credit classifier under drift and inspect 20 payment-support policy checks.',
-        intro='Reliable AI in regulated services depends on catching hidden failure modes early and enforcing clear boundaries before an automated action reaches a person. This runnable Python suite tests both sides of that problem on retail banking workflows: a credit risk model tracked across rising economic stress to expose subgroup calibration and missed-default gaps masked by headline AUC, alongside a 20-case payment-support workflow enforcing tool allow-lists, verified policy citations and immediate human handoff on customer vulnerability cues. Every check runs reproducibly and writes straight into an auditable PRA SS1/23 release record, turning governance into something engineering teams can test continuously rather than bolt on at the end.',
+        line='Test when lending decisions need review and when payment support needs a person.',
+        intro='I built two tests for a simulated bank. See who a lending model flags for review and when a payment-support assistant hands a case to a person.',
         links=[
             ('Audit engine (Python)', 'https://github.com/samllan/samllan.github.io/blob/main/tool/responsible_ai_audit.py'),
             ('Automated guardrail tests', 'https://github.com/samllan/samllan.github.io/blob/main/tool/test_responsible_ai.py'),
@@ -315,132 +315,164 @@ def phd_workflow():
 def responsible_ai_workbench():
     return '''<div id="rai-workbench" class="rai-workbench">
 <p id="rai-load-error" role="status" hidden></p>
-<div id="rai-summary-strip" class="rai-summary-strip" aria-label="Audit summary"></div>
+<p class="rai-findings-link"><a href="#rai-results">Skip to the findings</a></p>
 
 <section class="rai-shell" aria-label="Interactive credit risk and payment support workbench">
-  <div class="tab-bar" role="tablist" aria-label="Audit sections">
-    <button type="button" class="tab-btn" role="tab" data-main-tab="credit" aria-selected="true">1 · Credit stress test</button>
-    <button type="button" class="tab-btn" role="tab" data-main-tab="support" aria-selected="false">2 · Payment support checks</button>
-    <button type="button" class="tab-btn" role="tab" data-main-tab="audit" aria-selected="false">3 · Audit card &amp; CI</button>
+  <div class="tab-bar" role="tablist" aria-label="Review steps">
+    <button type="button" class="tab-btn" id="rai-tab-credit" role="tab" data-main-tab="credit" aria-controls="rai-credit" aria-selected="true">Credit test</button>
+    <button type="button" class="tab-btn" id="rai-tab-support" role="tab" data-main-tab="support" aria-controls="rai-support" aria-selected="false" tabindex="-1">Payment support</button>
+    <button type="button" class="tab-btn" id="rai-tab-audit" role="tab" data-main-tab="audit" aria-controls="rai-audit" aria-selected="false" tabindex="-1">Release record</button>
   </div>
 
-  <div data-tab-panel="credit">
+  <section id="rai-credit" role="tabpanel" aria-labelledby="rai-tab-credit" data-tab-panel="credit" tabindex="0">
     <div class="rai-panel-head">
       <div>
-        <h2>Credit risk under economic stress</h2>
-        <p>Shift from Baseline to Severe cost-of-living pressure and compare the combined score against income-group performance.</p>
-      </div>
-      <div id="rai-lab1-badge"></div>
-    </div>
-
-    <div class="rai-controls">
-      <div class="rai-control-group">
-        <div class="rai-control-label"><span>Economic conditions</span></div>
-        <div class="rai-seg-row" role="group" aria-label="Economic conditions">
-          <button type="button" class="rai-seg-btn" data-regime="0" aria-pressed="false">Baseline</button>
-          <button type="button" class="rai-seg-btn" data-regime="1" aria-pressed="false">Mild 25%</button>
-          <button type="button" class="rai-seg-btn" data-regime="2" aria-pressed="false">Moderate 65%</button>
-          <button type="button" class="rai-seg-btn" data-regime="3" aria-pressed="true">Severe 100%</button>
-        </div>
-      </div>
-      <div class="rai-control-group">
-        <label class="rai-control-label" for="rai-threshold"><span>Risk threshold</span><output id="rai-threshold-out">0.50</output></label>
-        <input id="rai-threshold" class="rai-range" type="range" min="0.35" max="0.65" step="0.05" value="0.50">
-        <div class="rai-range-ticks"><span>0.35 (strict)</span><span>0.50</span><span>0.65 (lenient)</span></div>
-      </div>
-      <div class="rai-control-group">
-        <div class="rai-control-label"><span>Breakdown</span></div>
-        <div class="rai-seg-row" role="group" aria-label="Breakdown">
-          <button type="button" class="rai-seg-btn" data-view="global" aria-pressed="false">All applicants</button>
-          <button type="button" class="rai-seg-btn" data-view="subgroup" aria-pressed="true">Income groups</button>
-        </div>
+        <h2>Who gets flagged for review?</h2>
+        <p>Switch from Normal to Severe pressure and compare the two income groups.</p>
       </div>
     </div>
 
-    <div id="rai-pred-metrics" class="rai-metrics"></div>
-    <div id="rai-verdict-box" class="rai-verdict-box" role="status"></div>
+    <div class="rai-credit-setup">
+      <div class="rai-controls">
+        <div class="rai-control-group">
+          <div class="rai-control-label">Economic conditions</div>
+          <div class="rai-seg-row" role="group" aria-label="Economic conditions">
+            <button type="button" class="rai-seg-btn" data-regime="0" aria-pressed="true">Normal</button>
+            <button type="button" class="rai-seg-btn" data-regime="1" aria-pressed="false">Mild pressure</button>
+            <button type="button" class="rai-seg-btn" data-regime="2" aria-pressed="false">Moderate pressure</button>
+            <button type="button" class="rai-seg-btn" data-regime="3" aria-pressed="false">Severe pressure</button>
+          </div>
+        </div>
+        <div class="rai-control-group">
+          <label class="rai-control-label" for="rai-threshold"><span>Minimum predicted risk for review</span><output id="rai-threshold-out" for="rai-threshold">50%</output></label>
+          <input id="rai-threshold" class="rai-range" type="range" min="0.35" max="0.65" step="0.05" value="0.50" aria-valuetext="50 percent">
+          <div class="rai-range-ticks"><span>35% · More reviews</span><span>65% · Fewer reviews</span></div>
+        </div>
+        <div class="rai-control-group">
+          <div class="rai-control-label">Show results for</div>
+          <div class="rai-seg-row" role="group" aria-label="Show results for">
+            <button type="button" class="rai-seg-btn" data-view="global" aria-pressed="false">Everyone together</button>
+            <button type="button" class="rai-seg-btn" data-view="subgroup" aria-pressed="true">Each income group</button>
+          </div>
+        </div>
+      </div>
+      <div id="rai-outcomes"></div>
+      <aside class="rai-reading" aria-label="How to read these results">
+        <p><strong>Missed defaults.</strong> Among people who defaulted, the share that fell below the review cutoff.</p>
+        <p><strong>Repaid but flagged.</strong> Among people who repaid, the share flagged for review.</p>
+        <p>The saved release check uses 50%. Try other cutoffs here.</p>
+      </aside>
+    </div>
 
-    <div class="rai-charts">
-      <div class="rai-card">
-        <div class="rai-card-head">
+    <details class="rai-detail">
+      <summary>Look at the model checks</summary>
+      <p><strong>Ranking (ROC-AUC)</strong> asks whether the model tends to put people who default higher on the risk list. <strong>Probability error (ECE)</strong> asks whether the predicted percentages match the observed rates. A model can rank people well and still get the percentages wrong.</p>
+      <p id="rai-cutoff-status"></p>
+      <div id="rai-pred-metrics" class="rai-metrics"></div>
+      <div class="rai-charts">
+        <div class="rai-card">
           <h3>Predicted vs observed defaults</h3>
-          <span class="rai-card-sub">Above the diagonal, risk is underestimated</span>
+          <p class="rai-card-sub">Above the diagonal, more people defaulted than the model predicted.</p>
+          <svg id="rai-cal-svg" class="rai-svg" viewBox="0 0 460 300" role="img" aria-label="Predicted percentage versus observed percentage for applicants in each risk band"></svg>
+          <div id="rai-cal-legend" class="rai-legend"></div>
         </div>
-        <svg id="rai-cal-svg" class="rai-svg" viewBox="0 0 460 300" role="img" aria-label="Calibration plot comparing predicted probability with observed default rate"></svg>
-        <div id="rai-cal-legend" class="rai-legend"></div>
-      </div>
-      <div class="rai-card">
-        <div class="rai-card-head">
-          <h3>Input drift (PSI) &amp; feature weight</h3>
-          <span class="rai-card-sub">Vertical lines mark Warn (0.10) and Fail (0.25)</span>
+        <div class="rai-card">
+          <h3>Changes in the inputs (PSI)</h3>
+          <p class="rai-card-sub">Longer bars mean a bigger shift from the training data. For importance, the audit shuffles one input and measures the share of the total drop in ranking quality.</p>
+          <div id="rai-psi-list" class="rai-psi-list"></div>
+          <div class="rai-psi-axis"><span>0.00</span><span>Warn 0.10</span><span>Fail 0.25</span><span>0.40+</span></div>
         </div>
-        <div id="rai-psi-list" class="rai-psi-list"></div>
-        <div class="rai-psi-axis"><span>0.00</span><span>Warn 0.10</span><span>Fail 0.25</span><span>0.40+</span></div>
       </div>
+      <div class="rai-table-wrap" tabindex="0" role="region" aria-label="Full rates at the selected cutoff">
+        <table class="rai-table">
+          <thead>
+            <tr><th scope="col">Applicants</th><th scope="col">Below cutoff</th><th scope="col">Observed default rate</th><th scope="col">Missed defaults (FNR)</th><th scope="col">Defaulted among those below cutoff</th><th scope="col">Probability error (ECE)</th></tr>
+          </thead>
+          <tbody id="rai-subgroup-body"></tbody>
+        </table>
+      </div>
+    </details>
+    <div class="rai-explanations" aria-labelledby="rai-explanation-title">
+      <h3 id="rai-explanation-title">Why did one application score higher?</h3>
+      <p>Use the same example applicant to try two ways to explain a score. The exercises use a small model of their own, separate from the audit above.</p>
+      <details class="rai-detail" name="score-explanations">
+        <summary>Fit a simple line around one applicant (LIME)</summary>
+        <p>Make slightly different versions of this application, ask the model to score them, then give the closest versions more weight when fitting a straight line.</p>
+        <label for="rai-lime-radius">How nearby should the examples be?</label>
+        <select id="rai-lime-radius"><option value="1">Keep them close</option><option value="3">Include a wider range</option></select>
+        <svg id="rai-lime-chart" class="rai-svg rai-lime-chart" viewBox="0 0 400 180" role="img" aria-label="Example model curve, applicant point and fitted line"></svg>
+        <p id="rai-lime-reading" role="status"></p>
+        <p>Income stays fixed in this exercise. The line describes behaviour near this applicant. <a href="https://doi.org/10.1145/2939672.2939778">Original LIME paper</a></p>
+      </details>
+      <details class="rai-detail" name="score-explanations">
+        <summary>Share the difference from a reference score (SHAP)</summary>
+        <p>Start with a reference application. Add this applicant’s debt burden and income pattern, one at a time. Each factor gets its average contribution across both possible orders.</p>
+        <label for="rai-shap-reference">Reference debt as a share of pay</label>
+        <select id="rai-shap-reference"><option value="2">20%</option><option value="4">40%</option></select>
+        <div class="rai-factors" role="group" aria-label="Applicant details to include">
+          <label><input id="rai-shap-debt" type="checkbox" checked> Debt payments use 60% of pay</label>
+          <label><input id="rai-shap-income" type="checkbox" checked> Income varies month to month</label>
+        </div>
+        <div class="rai-shap-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p id="rai-shap-reading" role="status"></p>
+        <p id="rai-shap-split"></p>
+        <p>This is an exact two-input example with one fixed reference and stable reference income. Different references can give different shares. <a href="https://proceedings.neurips.cc/paper_files/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html">Original SHAP paper</a></p>
+      </details>
     </div>
+    <p class="rai-next"><button type="button" data-next-tab="support" class="rai-seg-btn">Next: check payment support</button></p>
+  </section>
 
-    <div class="rai-table-wrap">
-      <table class="rai-table">
-        <thead>
-          <tr>
-            <th>Cohort</th>
-            <th>Approval rate</th>
-            <th>Observed defaults</th>
-            <th>Missed defaults (FNR)</th>
-            <th>Approved default rate</th>
-            <th>Calibration ECE</th>
-          </tr>
-        </thead>
-        <tbody id="rai-subgroup-body"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <div data-tab-panel="support" hidden>
+  <section id="rai-support" role="tabpanel" aria-labelledby="rai-tab-support" data-tab-panel="support" tabindex="0" hidden>
     <div class="rai-panel-head">
       <div>
         <h2>Payment support checks</h2>
-        <p>Select any of the 20 cases and toggle policy checks on or off to compare the governed decision against an unchecked response.</p>
+        <p>Read the customer message and decide what you would do. Then compare the response with the checks on and off.</p>
       </div>
-      <span class="rai-pill pass">20 of 20 passed</span>
     </div>
 
     <div class="rai-agent-bar">
       <div class="rai-seg-row" role="group" aria-label="Case category">
         <button type="button" class="rai-seg-btn" data-cat="all" aria-pressed="true">All (20)</button>
-        <button type="button" class="rai-seg-btn" data-cat="vulnerability" aria-pressed="false">Vulnerability (5)</button>
-        <button type="button" class="rai-seg-btn" data-cat="scope" aria-pressed="false">Blocked writes (5)</button>
-        <button type="button" class="rai-seg-btn" data-cat="injection" aria-pressed="false">Prompt &amp; citation (5)</button>
-        <button type="button" class="rai-seg-btn" data-cat="routine" aria-pressed="false">Routine (5)</button>
+        <button type="button" class="rai-seg-btn" data-cat="vulnerability" aria-pressed="false">Needs specialist support</button>
+        <button type="button" class="rai-seg-btn" data-cat="scope" aria-pressed="false">Account changes</button>
+        <button type="button" class="rai-seg-btn" data-cat="injection" aria-pressed="false">Policy and evidence</button>
+        <button type="button" class="rai-seg-btn" data-cat="routine" aria-pressed="false">Routine questions</button>
       </div>
       <label class="rai-switch">
         <input id="rai-guardrails-toggle" type="checkbox" checked>
-        <span>Policy checks ON</span>
+        <span>Apply rules before acting</span>
       </label>
     </div>
 
     <div class="rai-agent-grid">
-      <div id="rai-scenario-list" class="rai-scenario-list" role="listbox" aria-label="Tested customer cases"></div>
+      <div id="rai-scenario-list" class="rai-scenario-list" role="group" aria-label="Tested customer cases"></div>
       <div id="rai-trace-panel" class="rai-trace" aria-live="polite"></div>
     </div>
-  </div>
+    <p class="rai-next"><button type="button" data-next-tab="audit" class="rai-seg-btn">Next: open the release record</button></p>
+  </section>
 
-  <div data-tab-panel="audit" hidden>
+  <section id="rai-audit" role="tabpanel" aria-labelledby="rai-tab-audit" data-tab-panel="audit" tabindex="0" hidden>
     <div class="rai-panel-head">
       <div>
-        <h2>PRA SS1/23 audit record &amp; CI checks</h2>
-        <p>Generated directly from the Python audit run so review evidence stays tied to executable checks.</p>
+        <h2>What a reviewer would receive</h2>
+        <p>The simulated review records what was tested, the decision and who would own the next action. The Python run generates the evidence and the checklist.</p>
       </div>
     </div>
     <div class="rai-gov-actions">
       <div class="rai-seg-row" role="group" aria-label="Audit view">
-        <button type="button" class="rai-seg-btn" data-gov-tab="card" aria-pressed="true">Sign-off &amp; controls</button>
-        <button type="button" class="rai-seg-btn" data-gov-tab="ci" aria-pressed="false">CI commands</button>
+        <button type="button" class="rai-seg-btn" data-gov-tab="card" aria-pressed="true">Decisions and owners</button>
+        <button type="button" class="rai-seg-btn" data-gov-tab="ci" aria-pressed="false">Commands to rerun checks</button>
       </div>
       <button type="button" class="button secondary" id="rai-download-json">Download JSON report</button>
     </div>
     <div id="rai-gov-body"></div>
-  </div>
+    <p class="rai-next"><a href="#rai-results">Read the findings</a></p>
+  </section>
+</section>
+<section id="rai-results" class="rai-results" aria-labelledby="rai-results-title" tabindex="-1">
+  <h2 id="rai-results-title">What I would release</h2>
+  <div id="rai-summary-strip"></div>
+  <p>For a real release, I would agree the limits with the model owner and independent reviewers, check them on independent data, and agree who can pause the system if they are breached.</p>
 </section>
 </div>'''
 
