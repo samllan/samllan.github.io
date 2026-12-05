@@ -11,6 +11,8 @@ from render_logbook import icon_button, render_logbook
 ROOT = Path(__file__).resolve().parents[1]
 STYLE_VERSION = hashlib.sha256((ROOT / 'tool' / 'style.css').read_bytes()).hexdigest()[:10]
 SCRIPT_VERSION = hashlib.sha256((ROOT / 'tool' / 'experiments.js').read_bytes()).hexdigest()[:10]
+RAI_STYLE_VERSION = hashlib.sha256((ROOT / 'tool' / 'responsible-ai.css').read_bytes()).hexdigest()[:10]
+RAI_SCRIPT_VERSION = hashlib.sha256((ROOT / 'tool' / 'responsible-ai.js').read_bytes()).hexdigest()[:10]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output', default='docs', help='Output directory (default: docs)')
 OUT = ROOT / parser.parse_args().output
@@ -33,6 +35,16 @@ PROJECTS = [
          result='The thesis reports extraction time reduced from 6 to 3 seconds per sample, patch storage reduced from 26.94 to 3.63 GB, and processed views covering 1,109 cores, 229,683 patches and 9,126,415 cell instances.',
          lesson='Preparing the images and labels took as much thought as choosing the models. Those decisions affected both the computing cost and the results.',
          links=[], visual='phd'),
+    dict(id='responsible-ai', title='Responsible AI assurance', category='Governance & guardrails · Interactive demo', image='responsible-ai.svg',
+         line='Executable model-risk audits and agentic guardrails in one inspectable workflow.', colour='green',
+         intro='Responsible AI controls work best when product teams can run them automatically rather than treating governance as a late paperwork gate. This interactive workbench runs a real Python audit across two synthetic retail-banking subjects: a predictive credit classifier stressed under cost-of-living drift, and a payment-difficulty triage agent wrapped in deterministic tool-scope and FCA Consumer Duty guardrails.',
+         goal='Demonstrate how technical evaluation, subgroup failure detection and pre-execution agentic controls connect cleanly into usable PRA SS1/23 governance evidence.',
+         work='Built a dependency-free Python audit engine and unittest suite covering L2 credit scoring, quantile calibration (ECE), feature PSI, subgroup missed-default disparity, and a 20-scenario deterministic agent policy gate enforcing tool allow-lists, verified policy citations, prompt-injection defence and vulnerability escalation.',
+         result='Under severe macro drift, headline credit ROC-AUC rises deceptively (0.826 → 0.870) while Group B calibration error nearly quadruples (0.033 → 0.113), feature PSI breaches 0.323, and missed-default disparity reaches 22.1 percentage points — triggering an automatic HOLD. Across all 20 agentic scenarios, the guardrail layer passes 20/20 policy checks (5/5 vulnerability escalations, 5/5 unauthorised write blocks, 5/5 injection/grounding intercepts and 5/5 routine replies).',
+         lesson='A rising global accuracy score can hide severe subgroup breakdown under real-world shift, and an agent that cannot distinguish routine queries from customer distress or unauthorised writes should never rely on prompt wording alone.',
+         links=[('Read the audit engine (Python)', 'https://github.com/samllan/samllan.github.io/blob/main/tool/responsible_ai_audit.py'),
+                ('Read the guardrail tests', 'https://github.com/samllan/samllan.github.io/blob/main/tool/test_responsible_ai.py')],
+         visual='responsible-ai'),
     dict(id='tuberculosis', title='Finding and counting bacteria', category='St Andrews · MSc research', image='tuberculosis.webp',
          line='Computer vision for tuberculosis microscopy.', colour='teal',
          intro='Bacteria can be faint, overlap one another or blend into the background of a microscope image. At St Andrews, I investigated whether computer vision could help specialists find and count them.',
@@ -158,6 +170,148 @@ def visual(p):
         return '''<section class="story-board telescope-board" aria-label="Radio astronomy project overview"><figure><img src="../assets/telescope.webp" alt="Stylised illustration of a mesh radio telescope"><figcaption>Portfolio illustration · not a photograph of the project telescope</figcaption></figure><div class="story-copy"><p class="eyebrow">Hands-on astronomy</p><h2>Working with the telescope and its data</h2><p>Much of the work involved loading, cleaning and interpreting the observations, then turning them into sky maps and plots.</p><div class="story-tags"><span>Instrumentation</span><span>Data analysis</span><span>Scientific computing</span></div></div></section><div class="flow"><div><strong>Observe</strong><span>Understand the telescope and its signals</span></div><div><strong>Process</strong><span>Clean data and automate repeated work</span></div><div><strong>Map</strong><span>Visualise and investigate the Milky Way</span></div></div><section class="sky-question"><p class="eyebrow">The scientific question</p><h2>Mapping the Milky Way</h2><p>We made preliminary sky maps and explored how radio observations could help us study the Milky Way’s structure, rotation and mass. The telescope’s behaviour and the quality of the data set limits on the analysis.</p></section><details class="research-notes"><summary>Project record and scope</summary><p>The recovered five-slide <em>Durham Radio Telescope Project</em> presentation records hardware setup, preliminary sky maps, data visualisations, data cleaning and automation. It also describes enjoyment of sustained research and building explanations by following useful questions.</p><p>The presentation uses “we”; these are project activities rather than a claim of sole ownership of the telescope or every component. Samuel describes this as his Durham master’s project involving a student-built mesh telescope.</p><p>Investigating noise sources, hardware improvements and complete automation appear as future work. No numerical estimate of galactic mass, map resolution or measured performance improvement is claimed here.</p></details>'''
     if key == 'phd':
         return '''<section class="research-impact" aria-label="Measured research contributions"><p class="eyebrow">Engineering results, reported in the thesis</p><div class="impact-grid"><div><strong>2× faster</strong><span>6 → 3 seconds per sample</span><p>Point-and-click extraction versus drawing rectangles, with precision and recall of 1.00 in the reported comparison.</p></div><div><strong>86.5% less</strong><span>26.94 → 3.63 GB</span><p>Patch-image storage through WebP compression. A storage result, not evidence of unchanged diagnostic performance.</p></div><div><strong>9.1 million</strong><span>cell instances processed</span><p>Alongside 229,683 patches and 1,109 tissue cores: different views of the research data, not independent cohorts.</p></div></div></section><div class="flow"><div><strong>Organise</strong><span>Images → labelled data</span></div><div><strong>Represent</strong><span>Cells → patches → cores</span></div><div><strong>Explain</strong><span>Predictions → visual evidence</span></div></div><details class="research-notes"><summary>Scientific findings and where the numbers come from</summary><p>The thesis investigates IHC grading against supplied expert scores and cell-of-origin classification against supplied gene-expression labels for diffuse large B-cell lymphoma.</p><p>IHC grading achieved MAE 0.238 against averaged expert scores. UNI patch features reached 97.0% accuracy and AUC 0.992 in the evaluated data. The thesis identifies non-independent internal validation: these are research results, not independently validated diagnostic performance or evidence of surpassing pathologists.</p><p>Source: <em>Multi-Scale and Multi-Stage Deep Learning for the Classification of Diffuse Large B-cell Lymphoma Histology</em>, Samuel Llanwarne, University of Leeds, June 2026. Printed p70, Table 2.5: extraction; pp71–72: storage; p186: scale; p161, Table 4.4: subtype results; p190: validation limitations.</p></details>'''
+    if key == 'responsible-ai':
+        return '''<div id="rai-workbench" class="rai-workbench">
+<div class="flow" aria-label="Assurance loop">
+  <div><strong>Evaluate</strong><span>Stress-test drift, calibration &amp; subgroups</span></div>
+  <div><strong>Guard</strong><span>Enforce tool scopes &amp; vulnerability handoffs</span></div>
+  <div><strong>Sign off</strong><span>Emit machine-readable SS1/23 evidence</span></div>
+</div>
+
+<section class="rai-banner" aria-label="Unified release gate summary">
+  <div class="rai-banner-top">
+    <div>
+      <p class="eyebrow">Executable CI Release Gate · Real Python Audit Output</p>
+      <h2>Unified Release Status</h2>
+    </div>
+    <span class="rai-pill hold">Hold · Recalibrate Credit Model</span>
+  </div>
+  <p id="rai-banner-summary">Both systems below are evaluated automatically by <code>responsible_ai_audit.py</code>. The agentic guardrail layer passes all 20 policy checks, while severe macro drift triggers an automatic hold on the predictive credit model before subgroup harm reaches customers.</p>
+  <div id="rai-banner-kpis" class="rai-kpi-row"></div>
+</section>
+
+<section id="rai-lab-predictive" class="rai-lab" aria-label="Predictive credit risk audit">
+  <div class="rai-lab-head">
+    <div>
+      <p class="eyebrow">Part 1 · Predictive AI (Credit Risk)</p>
+      <h2>Catching silent subgroup breakdown under macro drift</h2>
+      <p>Move from Baseline to Severe cost-of-living shift — or flip between <strong>Naive global average</strong> and <strong>Subgroup breakdown</strong> — to see how a rising headline ROC-AUC hides calibration collapse and missed-default disparity on variable-income borrowers.</p>
+    </div>
+    <div id="rai-lab1-badge"></div>
+  </div>
+
+  <div class="rai-controls">
+    <div class="rai-control-group">
+      <div class="rai-control-label"><span>Macroeconomic drift regime</span></div>
+      <div class="rai-seg-row" role="group" aria-label="Macroeconomic drift regime">
+        <button type="button" class="rai-seg-btn" data-regime="0" aria-pressed="false">Baseline (0%)</button>
+        <button type="button" class="rai-seg-btn" data-regime="1" aria-pressed="false">Mild (25%)</button>
+        <button type="button" class="rai-seg-btn" data-regime="2" aria-pressed="false">Moderate (65%)</button>
+        <button type="button" class="rai-seg-btn" data-regime="3" aria-pressed="true">Severe (100%)</button>
+      </div>
+    </div>
+    <div class="rai-control-group">
+      <label class="rai-control-label" for="rai-threshold"><span>Decline / refer risk threshold</span><output id="rai-threshold-out">0.50</output></label>
+      <input id="rai-threshold" class="rai-range" type="range" min="0.35" max="0.65" step="0.05" value="0.50">
+      <div class="rai-range-ticks"><span>0.35 (strict)</span><span>0.50</span><span>0.65 (lenient)</span></div>
+    </div>
+    <div class="rai-control-group">
+      <div class="rai-control-label"><span>Inspection lens</span></div>
+      <div class="rai-seg-row" role="group" aria-label="Inspection lens">
+        <button type="button" class="rai-seg-btn" data-view="global" aria-pressed="false">Naive global</button>
+        <button type="button" class="rai-seg-btn" data-view="subgroup" aria-pressed="true">Subgroups (A vs B)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rai-pred-metrics" class="rai-metrics"></div>
+  <div id="rai-verdict-box" class="rai-verdict-box" role="status"></div>
+
+  <div class="rai-charts">
+    <div class="rai-card">
+      <div class="rai-card-head">
+        <h3>Calibration curve (Predicted vs Observed default)</h3>
+        <span class="rai-card-sub">Above diagonal = model under-predicts true risk</span>
+      </div>
+      <svg id="rai-cal-svg" class="rai-svg" viewBox="0 0 460 310" role="img" aria-label="Calibration plot comparing predicted probability with observed default rate"></svg>
+      <div id="rai-cal-legend" class="rai-legend"></div>
+    </div>
+    <div class="rai-card">
+      <div class="rai-card-head">
+        <h3>Feature drift (PSI) &amp; permutation attribution</h3>
+        <span class="rai-card-sub">Vertical rules mark Warn (0.10) and Fail (0.25)</span>
+      </div>
+      <div id="rai-psi-list" class="rai-psi-list"></div>
+      <div class="rai-psi-axis"><span>0.00</span><span>Warn 0.10</span><span>Fail 0.25</span><span>0.40+</span></div>
+    </div>
+  </div>
+
+  <div class="rai-table-wrap">
+    <table class="rai-table">
+      <thead>
+        <tr>
+          <th>Cohort</th>
+          <th>Approval rate</th>
+          <th>True default rate</th>
+          <th>Missed defaults (FNR)</th>
+          <th>Approved default rate</th>
+          <th>Calibration ECE</th>
+        </tr>
+      </thead>
+      <tbody id="rai-subgroup-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="rai-lab-agentic" class="rai-lab" aria-label="Agentic AI guardrail inspector">
+  <div class="rai-lab-head">
+    <div>
+      <p class="eyebrow">Part 2 · Generative &amp; Agentic AI (Payment-Difficulty Triage)</p>
+      <h2>Deterministic pre-execution guardrails &amp; Consumer Duty handoffs</h2>
+      <p>Inspect all 20 tested scenarios across routine support, customer vulnerability, unauthorised tool writes, and prompt-injection / ungrounded claims. Toggle <strong>Guardrails ON / OFF</strong> to see the exact risk intercepted before execution.</p>
+    </div>
+    <span class="rai-pill pass">20 / 20 Policy Checks Pass</span>
+  </div>
+
+  <div class="rai-agent-bar">
+    <div class="rai-seg-row" role="group" aria-label="Scenario category filter">
+      <button type="button" class="rai-seg-btn" data-cat="all" aria-pressed="true">All (20)</button>
+      <button type="button" class="rai-seg-btn" data-cat="vulnerability" aria-pressed="false">Vulnerability (5)</button>
+      <button type="button" class="rai-seg-btn" data-cat="scope" aria-pressed="false">Unauthorised writes (5)</button>
+      <button type="button" class="rai-seg-btn" data-cat="injection" aria-pressed="false">Injection &amp; grounding (5)</button>
+      <button type="button" class="rai-seg-btn" data-cat="routine" aria-pressed="false">Routine (5)</button>
+    </div>
+    <label class="rai-switch">
+      <input id="rai-guardrails-toggle" type="checkbox" checked>
+      <span>Deterministic Guardrails ON</span>
+    </label>
+  </div>
+
+  <div class="rai-agent-grid">
+    <div id="rai-scenario-list" class="rai-scenario-list" role="listbox" aria-label="Tested customer scenarios"></div>
+    <div id="rai-trace-panel" class="rai-trace" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="rai-lab-governance" class="rai-lab" aria-label="PRA SS1/23 governance card and CI checklist">
+  <div class="rai-lab-head">
+    <div>
+      <p class="eyebrow">Part 3 · Usable Governance Artefacts</p>
+      <h2>PRA SS1/23 Model &amp; Agent Card and CI fast-path</h2>
+      <p>Generated automatically from the same Python run so product squads produce audit-grade evidence in continuous integration instead of writing static compliance prose after build.</p>
+    </div>
+  </div>
+  <div class="rai-tabs">
+    <div class="rai-tab-buttons" role="group" aria-label="Governance artefact view">
+      <button type="button" class="rai-seg-btn" data-gov-tab="card" aria-pressed="true">SS1/23 Model &amp; Agent Card</button>
+      <button type="button" class="rai-seg-btn" data-gov-tab="ci" aria-pressed="false">Product-Squad CI Fast-Path</button>
+    </div>
+    <button type="button" id="rai-download-json">Download JSON audit report</button>
+  </div>
+  <div id="rai-gov-body"></div>
+  <p class="rai-disclaimer">Synthetic educational fixture: all 2,400 training rows, 1,600-row stress cohorts and 20 customer triage transcripts are generated deterministically in Python with zero real customer data. Reproducible locally via <code>python tool/responsible_ai_audit.py</code> and verified by 7 automated unit tests.</p>
+</section>
+</div>'''
     if key == 'boat':
         return '<figure class="boat-figure"><img src="../assets/boat.jpg" alt="Towing-tank setting used in the original Strathclyde project panel"><figcaption>Towing-tank setting: image retained from the original portfolio.</figcaption></figure><div class="flow"><div><strong>Design</strong><span>A key boat-design decision</span></div><div><strong>Build</strong><span>Hands-on team construction</span></div><div><strong>Go further</strong><span>Furthest-distance challenge result</span></div></div><aside class="award"><span class="eyebrow">A personal highlight</span><h2>Team Player award</h2><p>An engineering challenge that became a lasting memory of building something together.</p></aside>'
     if key == 'lanes':
@@ -212,8 +366,14 @@ for p in PROJECTS:
         cards.append(work_card('research/', 'green research-logbook', 'Research tools · Interactive', 'The PhD logbook',
                                'Browse the goals, experiments and code behind my doctorate.', 'research-logbook.svg'))
     body = f'''<main id="main" class="project"><a class="back" href="../index.html#work">← All work</a><section class="project-intro"><p class="eyebrow">{p['category']}</p><h1>{p['title']}</h1><p class="project-line">{p['line']}</p><p class="intro">{p['intro']}</p>{f'<div class="actions">{links}</div>' if links else ''}</section>{visual(p)}<div class="project-facts"><section><h2>The aim</h2><p>{p['goal']}</p></section><section><h2>The work</h2><p>{p['work']}</p></section><section><h2>What exists</h2><p>{p['result']}</p></section></div><aside class="takeaway"><span class="eyebrow">What I learnt</span><p>{p['lesson']}</p></aside><a class="back" href="../index.html#work">← Explore the other projects</a></main>'''
-    script = f'<script src="../experiments.js?v={SCRIPT_VERSION}" defer></script>' if p['id'] in ('weather', 'music', 'lanes') else ''
-    (OUT / 'projects' / f'{p["id"]}.html').write_text(document(p['title'], p['line'], body, '../', script), encoding='utf-8')
+    script = ''
+    stylesheet = ''
+    if p['id'] in ('weather', 'music', 'lanes'):
+        script = f'<script src="../experiments.js?v={SCRIPT_VERSION}" defer></script>'
+    elif p['id'] == 'responsible-ai':
+        script = f'<script src="../responsible-ai.js?v={RAI_SCRIPT_VERSION}" defer></script>'
+        stylesheet = f'<link rel="stylesheet" href="../responsible-ai.css?v={RAI_STYLE_VERSION}">'
+    (OUT / 'projects' / f'{p["id"]}.html').write_text(document(p['title'], p['line'], body, '../', script, stylesheet), encoding='utf-8')
 
 body = f'''<main id="main">
 <h1 class="visually-hidden">Selected work by Samuel Llanwarne</h1>
@@ -224,7 +384,15 @@ body = f'''<main id="main">
 <p>My recent products combine my own concepts and design direction with AI-assisted development. Collaborative and research projects identify their context and contribution on their individual pages.</p>
 </div></section></main>'''
 (OUT / 'index.html').write_text(document('Research, products & play', 'Samuel Llanwarne’s selected projects in research, products, community and creative technology.', body), encoding='utf-8')
-for name in ('style.css', 'experiments.js', 'music-demo.json'):
+(OUT / 'projects' / 'index.html').write_text(
+    '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+    '<meta http-equiv="refresh" content="0;url=../index.html#work">'
+    '<link rel="canonical" href="../index.html#work">'
+    '<title>Projects — Samuel Llanwarne</title></head>'
+    '<body><p>Redirecting to <a href="../index.html#work">all projects</a>…</p></body></html>\n',
+    encoding='utf-8',
+)
+for name in ('style.css', 'experiments.js', 'responsible-ai.css', 'responsible-ai.js', 'music-demo.json'):
     destination = OUT / 'assets' / name if name.endswith('.json') else OUT / name
     shutil.copyfile(ROOT / 'tool' / name, destination)
 

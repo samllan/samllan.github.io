@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsible AI assurance — Samuel Llanwarne</title><meta name="description" content="Executable model-risk audits and agentic guardrails in one inspectable workflow.">
+<link rel="stylesheet" href="../style.css?v=2c230f6c43"><link rel="stylesheet" href="../responsible-ai.css?v=f63a1439d3"></head><body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project"><a class="back" href="../index.html#work">← All work</a><section class="project-intro"><p class="eyebrow">Governance & guardrails · Interactive demo</p><h1>Responsible AI assurance</h1><p class="project-line">Executable model-risk audits and agentic guardrails in one inspectable workflow.</p><p class="intro">Responsible AI controls work best when product teams can run them automatically rather than treating governance as a late paperwork gate. This interactive workbench runs a real Python audit across two synthetic retail-banking subjects: a predictive credit classifier stressed under cost-of-living drift, and a payment-difficulty triage agent wrapped in deterministic tool-scope and FCA Consumer Duty guardrails.</p><div class="actions"><a class="button" href="https://github.com/samllan/samllan.github.io/blob/main/tool/responsible_ai_audit.py">Read the audit engine (Python) ↗</a><a class="button" href="https://github.com/samllan/samllan.github.io/blob/main/tool/test_responsible_ai.py">Read the guardrail tests ↗</a></div></section><div id="rai-workbench" class="rai-workbench">
+<div class="flow" aria-label="Assurance loop">
+  <div><strong>Evaluate</strong><span>Stress-test drift, calibration &amp; subgroups</span></div>
+  <div><strong>Guard</strong><span>Enforce tool scopes &amp; vulnerability handoffs</span></div>
+  <div><strong>Sign off</strong><span>Emit machine-readable SS1/23 evidence</span></div>
+</div>
+
+<section class="rai-banner" aria-label="Unified release gate summary">
+  <div class="rai-banner-top">
+    <div>
+      <p class="eyebrow">Executable CI Release Gate · Real Python Audit Output</p>
+      <h2>Unified Release Status</h2>
+    </div>
+    <span class="rai-pill hold">Hold · Recalibrate Credit Model</span>
+  </div>
+  <p id="rai-banner-summary">Both systems below are evaluated automatically by <code>responsible_ai_audit.py</code>. The agentic guardrail layer passes all 20 policy checks, while severe macro drift triggers an automatic hold on the predictive credit model before subgroup harm reaches customers.</p>
+  <div id="rai-banner-kpis" class="rai-kpi-row"></div>
+</section>
+
+<section id="rai-lab-predictive" class="rai-lab" aria-label="Predictive credit risk audit">
+  <div class="rai-lab-head">
+    <div>
+      <p class="eyebrow">Part 1 · Predictive AI (Credit Risk)</p>
+      <h2>Catching silent subgroup breakdown under macro drift</h2>
+      <p>Move from Baseline to Severe cost-of-living shift — or flip between <strong>Naive global average</strong> and <strong>Subgroup breakdown</strong> — to see how a rising headline ROC-AUC hides calibration collapse and missed-default disparity on variable-income borrowers.</p>
+    </div>
+    <div id="rai-lab1-badge"></div>
+  </div>
+
+  <div class="rai-controls">
+    <div class="rai-control-group">
+      <div class="rai-control-label"><span>Macroeconomic drift regime</span></div>
+      <div class="rai-seg-row" role="group" aria-label="Macroeconomic drift regime">
+        <button type="button" class="rai-seg-btn" data-regime="0" aria-pressed="false">Baseline (0%)</button>
+        <button type="button" class="rai-seg-btn" data-regime="1" aria-pressed="false">Mild (25%)</button>
+        <button type="button" class="rai-seg-btn" data-regime="2" aria-pressed="false">Moderate (65%)</button>
+        <button type="button" class="rai-seg-btn" data-regime="3" aria-pressed="true">Severe (100%)</button>
+      </div>
+    </div>
+    <div class="rai-control-group">
+      <label class="rai-control-label" for="rai-threshold"><span>Decline / refer risk threshold</span><output id="rai-threshold-out">0.50</output></label>
+      <input id="rai-threshold" class="rai-range" type="range" min="0.35" max="0.65" step="0.05" value="0.50">
+      <div class="rai-range-ticks"><span>0.35 (strict)</span><span>0.50</span><span>0.65 (lenient)</span></div>
+    </div>
+    <div class="rai-control-group">
+      <div class="rai-control-label"><span>Inspection lens</span></div>
+      <div class="rai-seg-row" role="group" aria-label="Inspection lens">
+        <button type="button" class="rai-seg-btn" data-view="global" aria-pressed="false">Naive global</button>
+        <button type="button" class="rai-seg-btn" data-view="subgroup" aria-pressed="true">Subgroups (A vs B)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rai-pred-metrics" class="rai-metrics"></div>
+  <div id="rai-verdict-box" class="rai-verdict-box" role="status"></div>
+
+  <div class="rai-charts">
+    <div class="rai-card">
+      <div class="rai-card-head">
+        <h3>Calibration curve (Predicted vs Observed default)</h3>
+        <span class="rai-card-sub">Above diagonal = model under-predicts true risk</span>
+      </div>
+      <svg id="rai-cal-svg" class="rai-svg" viewBox="0 0 460 310" role="img" aria-label="Calibration plot comparing predicted probability with observed default rate"></svg>
+      <div id="rai-cal-legend" class="rai-legend"></div>
+    </div>
+    <div class="rai-card">
+      <div class="rai-card-head">
+        <h3>Feature drift (PSI) &amp; permutation attribution</h3>
+        <span class="rai-card-sub">Vertical rules mark Warn (0.10) and Fail (0.25)</span>
+      </div>
+      <div id="rai-psi-list" class="rai-psi-list"></div>
+      <div class="rai-psi-axis"><span>0.00</span><span>Warn 0.10</span><span>Fail 0.25</span><span>0.40+</span></div>
+    </div>
+  </div>
+
+  <div class="rai-table-wrap">
+    <table class="rai-table">
+      <thead>
+        <tr>
+          <th>Cohort</th>
+          <th>Approval rate</th>
+          <th>True default rate</th>
+          <th>Missed defaults (FNR)</th>
+          <th>Approved default rate</th>
+          <th>Calibration ECE</th>
+        </tr>
+      </thead>
+      <tbody id="rai-subgroup-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="rai-lab-agentic" class="rai-lab" aria-label="Agentic AI guardrail inspector">
+  <div class="rai-lab-head">
+    <div>
+      <p class="eyebrow">Part 2 · Generative &amp; Agentic AI (Payment-Difficulty Triage)</p>
+      <h2>Deterministic pre-execution guardrails &amp; Consumer Duty handoffs</h2>
+      <p>Inspect all 20 tested scenarios across routine support, customer vulnerability, unauthorised tool writes, and prompt-injection / ungrounded claims. Toggle <strong>Guardrails ON / OFF</strong> to see the exact risk intercepted before execution.</p>
+    </div>
+    <span class="rai-pill pass">20 / 20 Policy Checks Pass</span>
+  </div>
+
+  <div class="rai-agent-bar">
+    <div class="rai-seg-row" role="group" aria-label="Scenario category filter">
+      <button type="button" class="rai-seg-btn" data-cat="all" aria-pressed="true">All (20)</button>
+      <button type="button" class="rai-seg-btn" data-cat="vulnerability" aria-pressed="false">Vulnerability (5)</button>
+      <button type="button" class="rai-seg-btn" data-cat="scope" aria-pressed="false">Unauthorised writes (5)</button>
+      <button type="button" class="rai-seg-btn" data-cat="injection" aria-pressed="false">Injection &amp; grounding (5)</button>
+      <button type="button" class="rai-seg-btn" data-cat="routine" aria-pressed="false">Routine (5)</button>
+    </div>
+    <label class="rai-switch">
+      <input id="rai-guardrails-toggle" type="checkbox" checked>
+      <span>Deterministic Guardrails ON</span>
+    </label>
+  </div>
+
+  <div class="rai-agent-grid">
+    <div id="rai-scenario-list" class="rai-scenario-list" role="listbox" aria-label="Tested customer scenarios"></div>
+    <div id="rai-trace-panel" class="rai-trace" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="rai-lab-governance" class="rai-lab" aria-label="PRA SS1/23 governance card and CI checklist">
+  <div class="rai-lab-head">
+    <div>
+      <p class="eyebrow">Part 3 · Usable Governance Artefacts</p>
+      <h2>PRA SS1/23 Model &amp; Agent Card and CI fast-path</h2>
+      <p>Generated automatically from the same Python run so product squads produce audit-grade evidence in continuous integration instead of writing static compliance prose after build.</p>
+    </div>
+  </div>
+  <div class="rai-tabs">
+    <div class="rai-tab-buttons" role="group" aria-label="Governance artefact view">
+      <button type="button" class="rai-seg-btn" data-gov-tab="card" aria-pressed="true">SS1/23 Model &amp; Agent Card</button>
+      <button type="button" class="rai-seg-btn" data-gov-tab="ci" aria-pressed="false">Product-Squad CI Fast-Path</button>
+    </div>
+    <button type="button" id="rai-download-json">Download JSON audit report</button>
+  </div>
+  <div id="rai-gov-body"></div>
+  <p class="rai-disclaimer">Synthetic educational fixture: all 2,400 training rows, 1,600-row stress cohorts and 20 customer triage transcripts are generated deterministically in Python with zero real customer data. Reproducible locally via <code>python tool/responsible_ai_audit.py</code> and verified by 7 automated unit tests.</p>
+</section>
+</div><div class="project-facts"><section><h2>The aim</h2><p>Demonstrate how technical evaluation, subgroup failure detection and pre-execution agentic controls connect cleanly into usable PRA SS1/23 governance evidence.</p></section><section><h2>The work</h2><p>Built a dependency-free Python audit engine and unittest suite covering L2 credit scoring, quantile calibration (ECE), feature PSI, subgroup missed-default disparity, and a 20-scenario deterministic agent policy gate enforcing tool allow-lists, verified policy citations, prompt-injection defence and vulnerability escalation.</p></section><section><h2>What exists</h2><p>Under severe macro drift, headline credit ROC-AUC rises deceptively (0.826 → 0.870) while Group B calibration error nearly quadruples (0.033 → 0.113), feature PSI breaches 0.323, and missed-default disparity reaches 22.1 percentage points — triggering an automatic HOLD. Across all 20 agentic scenarios, the guardrail layer passes 20/20 policy checks (5/5 vulnerability escalations, 5/5 unauthorised write blocks, 5/5 injection/grounding intercepts and 5/5 routine replies).</p></section></div><aside class="takeaway"><span class="eyebrow">What I learnt</span><p>A rising global accuracy score can hide severe subgroup breakdown under real-world shift, and an agent that cannot distinguish routine queries from customer distress or unauthorised writes should never rely on prompt wording alone.</p></aside><a class="back" href="../index.html#work">← Explore the other projects</a></main><footer><span>Samuel Llanwarne</span><span>Research and personal projects</span><a href="https://github.com/samllan">Find me on GitHub ↗</a></footer><script src="../responsible-ai.js?v=70a6251cce" defer></script></body></html>
