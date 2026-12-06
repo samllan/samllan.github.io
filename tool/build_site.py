@@ -319,14 +319,18 @@ def responsible_ai_workbench():
 </div>
 
 <section class="rai-shell" aria-label="Interactive banking jigsaw and Responsible AI workbench">
+  <div class="rai-provenance-bar">
+    <span>Computed in Python (<a href="https://github.com/samllan/samllan.github.io/blob/main/tool/responsible_ai_audit.py">responsible_ai_audit.py ↗</a>) · 6,000 simulated credit cases across 4 macro regimes + 20 deterministic agent traces</span>
+  </div>
+
   <div class="rai-panel-head">
     <div>
       <h2 id="rai-map-title">How a UK bank fits together — click any piece to zoom inside</h2>
       <p id="rai-map-sub">Every jigsaw piece below is a real banking department. Click any piece to expand its inner workflows full-width, toggle individual AI blocks below the map, and inspect the live transparent inner workings.</p>
     </div>
     <div class="rai-quick-jumps">
-      <button type="button" class="rai-seg-btn" id="rai-jump-lending">Credit lending lab (5 stages) →</button>
-      <button type="button" class="rai-seg-btn" id="rai-jump-support">Payment-support guardrails (20 cases) →</button>
+      <button type="button" class="rai-seg-btn" id="rai-jump-lending">See how AUC 0.870 hides a 22.1 pp gap →</button>
+      <button type="button" class="rai-seg-btn" id="rai-jump-support">Try breaking 4 agent guardrails →</button>
     </div>
   </div>
 

@@ -945,3 +945,46 @@ button.rai-term:hover, button.rai-term:focus-visible {
 @media (max-width: 860px) {
   .rai-ai-blocks { justify-content: flex-start; }
 }
+
+/* Provenance ribbon & compact department mini-proof widgets */
+.rai-provenance-bar {
+  font-size: .79rem;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 6px 11px;
+  margin-bottom: 13px;
+}
+.rai-provenance-bar a { color: var(--accent); font-weight: 650; text-decoration: none; }
+.rai-provenance-bar a:hover { text-decoration: underline; }
+
+.rai-mini-proof {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-left: 4px solid var(--rai-teal);
+  border-radius: 6px;
+  padding: 13px 15px;
+}
+.rai-mini-proof-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.rai-mini-proof-head h4 { margin: 0; font-size: .94rem; font-weight: 650; }
+.rai-mini-proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.rai-mini-proof-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 10px 12px;
+  font-size: .83rem;
+  line-height: 1.48;
+}
+.rai-mini-proof-box strong { display: block; margin-bottom: 4px; }
+@media (max-width: 720px) {
+  .rai-mini-proof-grid { grid-template-columns: 1fr; }
+}

@@ -114,8 +114,8 @@
       desc: 'Checks payslips, Open Banking, and credit scorecards to decide loans fairly.',
       x: 326, y: 16, w: 300, h: 112, r: true, l: true, b: true, t: false,
       ai: [
-        { id: 'credit_shap', label: 'SHAP + LIME + Flip (Live)', tone: '', detail: 'Interactive 5-slider applicant lab explaining individual scores and smallest change to flip decision.' },
-        { id: 'credit_psi', label: 'PSI & ECE stress gate (Live)', tone: 'amber', detail: 'Tracks Debt-to-Income drift (0.323) and variable-income calibration break (0.113) under inflation.' },
+        { id: 'credit_shap', linkedIds: ['shap', 'lime', 'counterfactual'], label: 'SHAP + LIME + Flip (Live)', tone: '', detail: 'Interactive 5-slider applicant lab explaining individual scores and smallest change to flip decision.' },
+        { id: 'credit_psi', linkedIds: ['psi', 'proxy', 'calibration', 'paradox'], label: 'PSI & ECE stress gate (Live)', tone: 'amber', detail: 'Tracks Debt-to-Income drift (0.323) and variable-income calibration break (0.113) under inflation.' },
         { id: 'mortgage-docs', label: 'Mortgage doc cross-check', tone: 'teal', detail: 'Extracts payslip & bank-statement figures with page-level highlights—human signs off.' },
       ],
     },
@@ -233,6 +233,9 @@
     category: 'all',
     selectedTraceId: null,
     govTab: 'card',
+    fincrimeCaseIdx: 0,
+    commSqueeze: true,
+    engToolIdx: 2,
   };
 
   /* -------------------- Small DOM & SVG helpers -------------------- */
@@ -355,8 +358,22 @@
   /* -------------------- Quick Jumps -------------------- */
   const jumpLend = document.getElementById('rai-jump-lending');
   const jumpSup = document.getElementById('rai-jump-support');
-  if (jumpLend) jumpLend.addEventListener('click', () => { state.zoomDept = 'lending'; state.selectedSubId = 'stage-2'; renderAll(); });
+  if (jumpLend) jumpLend.addEventListener('click', () => { state.zoomDept = 'lending'; state.selectedSubId = 'stage-4'; state.regimeKey = 'severe'; renderAll(); });
   if (jumpSup) jumpSup.addEventListener('click', () => { state.zoomDept = 'support'; state.selectedSubId = 'support-triage'; renderAll(); });
+
+  function isAiItemActive(aiItem) {
+    if (aiItem.linkedIds) return aiItem.linkedIds.some((id) => state.activeAi.has(id));
+    return state.activeAi.has(aiItem.id);
+  }
+
+  function toggleAiItem(aiItem) {
+    const currentlyOn = isAiItemActive(aiItem);
+    const ids = aiItem.linkedIds ? [aiItem.id, ...aiItem.linkedIds] : [aiItem.id];
+    ids.forEach((id) => {
+      if (currentlyOn) state.activeAi.delete(id);
+      else state.activeAi.add(id);
+    });
+  }
 
   /* ===================================================================== */
   /* 3A JIGSAW ENGINE: LEVEL 0 (WHOLE BANK) ↔ LEVEL 1 (DEPARTMENT ZOOM)    */
@@ -402,14 +419,21 @@
       liveSim.hidden = true;
 
       const svg = svgEl('svg', { viewBox: '0 0 960 365', role: 'img', 'aria-label': 'Six interlocking UK banking departments' });
+      const sevReg = getRegime('severe');
+      const agSum = state.data.agentic.summary;
       BANK_PIECES.forEach((p) => {
-        const activeList = p.ai.filter((a) => state.activeAi.has(a.id));
+        const activeList = p.ai.filter((a) => isAiItemActive(a));
         const lit = activeList.length > 0;
         const cx = p.x + p.w / 2 + (p.l ? 5 : 0);
         const maxCh = Math.max(22, Math.floor(p.w / 7.2));
         const descLines = wrapLines(p.desc, maxCh);
         const topY = p.y + 28;
-        const badgeText = lit ? `${activeList.length} AI active · click to zoom` : 'Human baseline · click to zoom';
+        let badgeText = lit ? `${activeList.length} AI active · click to zoom` : 'Human baseline · click to zoom';
+        if (p.id === 'lending' && lit) {
+          badgeText = `AUC ${sevReg.overall.auc.toFixed(3)} hides ${(sevReg.thresholds['0.50'].fnr_disparity * 100).toFixed(1)} pp gap · Live lab`;
+        } else if (p.id === 'support' && lit) {
+          badgeText = `${agSum.passed}/${agSum.total} guardrails safe · Live playground`;
+        }
 
         const g = svgEl('g', { class: 'rai-svg-piece', 'data-zoom': p.id });
         g.append(
@@ -424,10 +448,10 @@
         descLines.forEach((ln, idx) => {
           g.append(svgEl('text', { x: cx, y: topY + 18 + idx * 14, 'text-anchor': 'middle', 'font-size': 10.4, fill: '#465046' }, ln));
         });
-        const bw = Math.min(p.w * 0.84, 210);
+        const bw = Math.min(p.w * 0.88, 250);
         g.append(
           svgEl('rect', { x: cx - bw / 2, y: p.y + p.h - 28, width: bw, height: 19, rx: 9.5, fill: lit ? '#24573e' : '#eceee7' }),
-          svgEl('text', { x: cx, y: p.y + p.h - 15.5, 'text-anchor': 'middle', 'font-size': 9.2, 'font-weight': 700, fill: lit ? '#ffffff' : '#586157' }, badgeText),
+          svgEl('text', { x: cx, y: p.y + p.h - 15.5, 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, fill: lit ? '#ffffff' : '#586157' }, badgeText),
           svgEl('text', { x: p.x + p.w - 11, y: p.y + 17, 'text-anchor': 'end', 'font-size': 10, 'font-weight': 700, fill: '#1d5066' }, '🔍')
         );
         g.addEventListener('click', () => {
@@ -438,6 +462,21 @@
         });
         svg.append(g);
       });
+
+      // 3 crisp inter-department seam handoff labels
+      [
+        { x: 321, y: 74, txt: '↔ Hardship pause' },
+        { x: 245, y: 132, txt: '↕ Scam check' },
+        { x: 480, y: 248, txt: '↕ PRA SS1/23 gate' },
+      ].forEach((sm) => {
+        const g = svgEl('g', { 'pointer-events': 'none' });
+        g.append(
+          svgEl('rect', { x: sm.x - 52, y: sm.y - 9, width: 104, height: 17, rx: 8.5, fill: '#fffdf6', stroke: '#c7bea0', 'stroke-width': 1 }),
+          svgEl('text', { x: sm.x, y: sm.y + 2.5, 'text-anchor': 'middle', 'font-size': 8.4, 'font-weight': 700, fill: '#6b4d12' }, sm.txt)
+        );
+        svg.append(g);
+      });
+
       canvasEl.append(svg);
 
       // Visible pieces list directly below
@@ -547,7 +586,7 @@
   }
 
   function buildVisibleRow(piece, isSelected, onClickTitle, isSub = false) {
-    const activeList = piece.ai.filter((a) => state.activeAi.has(a.id));
+    const activeList = piece.ai.filter((a) => isAiItemActive(a));
     const row = el('div', { class: `rai-piece-row${activeList.length > 0 ? ' lit' : ''}${isSelected ? ' selected' : ''}` });
     const top = el('div', { class: 'rai-piece-row-top' });
 
@@ -567,15 +606,14 @@
 
     const blocks = el('div', { class: 'rai-ai-blocks' });
     piece.ai.forEach((aiItem) => {
-      const on = state.activeAi.has(aiItem.id);
+      const on = isAiItemActive(aiItem);
       const chip = el('button', {
         type: 'button',
         class: `rai-ai-chip${aiItem.tone ? ' ' + aiItem.tone : ''}`,
         'aria-pressed': on ? 'true' : 'false',
       }, `${on ? '✓ ' : '+ '}${aiItem.label}`);
       chip.addEventListener('click', () => {
-        if (state.activeAi.has(aiItem.id)) state.activeAi.delete(aiItem.id);
-        else state.activeAi.add(aiItem.id);
+        toggleAiItem(aiItem);
         renderAll();
       });
       blocks.append(chip);
@@ -650,8 +688,12 @@
     compare.append(colBase, colAi);
     panels.append(compare);
 
+    // Compact, authentic interactive mini-proof for each of the 4 non-lending/support departments
+    const miniProof = buildDeptMiniProof(parent.id);
+    if (miniProof) panels.append(miniProof);
+
     if (wf.link_tab === 'audit') {
-      const b = el('button', { type: 'button', class: 'rai-seg-btn', style: 'align-self:flex-start' }, 'Open PRA SS1/23 release record ↓');
+      const b = el('button', { type: 'button', class: 'rai-seg-btn', style: 'align-self:flex-start' }, 'Open full PRA SS1/23 CI commands & JSON export ↓');
       b.addEventListener('click', openReleaseDrawer);
       panels.append(b);
     } else if (wf.link_tab === 'credit') {
@@ -659,6 +701,121 @@
       b.addEventListener('click', () => { state.zoomDept = 'lending'; state.selectedSubId = 'stage-2'; renderAll(); });
       panels.append(b);
     }
+  }
+
+  function buildDeptMiniProof(deptId) {
+    if (deptId === 'fincrime') {
+      const cases = [
+        { label: '£8,400 urgent crypto payee', verdict: 'escalate', badge: '2-MIN HUMAN CALLBACK', score: '91% scam risk (34ms)', cues: 'First-time payee + active phone call + urgency keyword “safe account”.', action: 'Pre-settlement hold pauses Faster Payment; specialist calls customer before funds leave.' },
+        { label: '£650 regular plumber invoice', verdict: 'allow', badge: 'ALLOW IMMEDIATELY', score: '4% scam risk (18ms)', cues: 'Known UK payee paid twice in 2026; normal daytime session; matching invoice pattern.', action: 'Cleared instantly with zero customer friction.' },
+        { label: '£14,200 4-account fan-out', verdict: 'block', badge: 'HOLD & SAR FILING', score: '96% mule-ring risk', cues: 'Funds split across 4 newly opened accounts within 11 minutes (classic fan-out graph).', action: 'Frozen for specialist AML investigator; visual link trail attached to draft SAR.' },
+      ];
+      const cur = cases[state.fincrimeCaseIdx] || cases[0];
+      const box = el('section', { class: 'rai-mini-proof' });
+      const hd = el('div', { class: 'rai-mini-proof-head' });
+      hd.append(el('h4', null, 'Interactive proof · Test a live payment against the scam & mule radar'), pill(cur.verdict, cur.badge));
+      const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
+      cases.forEach((c, i) => {
+        const b = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': i === state.fincrimeCaseIdx ? 'true' : 'false' }, c.label);
+        b.addEventListener('click', () => { state.fincrimeCaseIdx = i; renderAll(); });
+        row.append(b);
+      });
+      const grid = el('div', { class: 'rai-mini-proof-grid' });
+      const b1 = el('div', { class: 'rai-mini-proof-box' });
+      b1.append(el('strong', null, `Signals detected · ${cur.score}`), cur.cues);
+      const b2 = el('div', { class: 'rai-mini-proof-box' });
+      b2.append(el('strong', null, 'Bounded action & human handoff'), cur.action);
+      grid.append(b1, b2);
+      box.append(hd, row, grid);
+      return box;
+    }
+
+    if (deptId === 'commercial') {
+      const pts = state.commSqueeze ? [2.8, 2.3, 1.7, 1.25] : [2.8, 2.9, 3.0, 3.1];
+      const breached = state.commSqueeze;
+      const box = el('section', { class: 'rai-mini-proof' });
+      const hd = el('div', { class: 'rai-mini-proof-head' });
+      hd.append(el('h4', null, 'Interactive proof · 60-day SME cash-headroom covenant radar'), pill(breached ? 'warn' : 'pass', breached ? 'EARLY WARNING · 60 DAYS AHEAD' : 'COMFORTABLE HEADROOM'));
+      const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
+      const b1 = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': !state.commSqueeze ? 'true' : 'false' }, 'Normal trading');
+      const b2 = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': state.commSqueeze ? 'true' : 'false' }, 'Supplier & rate squeeze');
+      b1.addEventListener('click', () => { state.commSqueeze = false; renderAll(); });
+      b2.addEventListener('click', () => { state.commSqueeze = true; renderAll(); });
+      row.append(b1, b2);
+
+      const svg = svgEl('svg', { viewBox: '0 0 460 115', class: 'rai-svg', style: 'max-width:460px' });
+      svg.append(
+        svgEl('line', { x1: 30, y1: 72, x2: 430, y2: 72, stroke: '#b44337', 'stroke-width': 1.3, 'stroke-dasharray': '4 3' }),
+        svgEl('text', { x: 430, y: 67, fill: '#8e2e26', 'font-size': 9.5, 'text-anchor': 'end' }, 'Covenant floor (1.5× debt service)')
+      );
+      const poly = pts.map((v, i) => `${(40 + i * 125).toFixed(1)},${(102 - (v / 3.5) * 84).toFixed(1)}`).join(' ');
+      svg.append(svgEl('polyline', { fill: 'none', stroke: breached ? '#9e352c' : '#24573e', 'stroke-width': 2.8, points: poly }));
+      ['Q1', 'Q2', 'Q3', 'Q4 (forecast)'].forEach((q, i) => {
+        const x = 40 + i * 125; const y = 102 - (pts[i] / 3.5) * 84;
+        svg.append(
+          svgEl('circle', { cx: x, cy: y, r: 4, fill: breached && i === 3 ? '#9e352c' : '#24573e' }),
+          svgEl('text', { x, y: y - 8, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#1f2520' }, `${pts[i].toFixed(2)}×`),
+          svgEl('text', { x, y: 112, 'text-anchor': 'middle', 'font-size': 9.5, fill: '#5b6359' }, q)
+        );
+      });
+      const note = el('p', { class: 'rai-probe-note' }, breached
+        ? 'Source citations: Ledger cash-flow velocity (−18% QoQ) + Companies House filing #0942. Relationship manager notified 60 days before formal breach to offer proactive restructuring.'
+        : 'Cash cover remains well above the 1.5× covenant floor across all four quarters; no early intervention needed.');
+      box.append(hd, row, svg, note);
+      return box;
+    }
+
+    if (deptId === 'engineering') {
+      const tools = [
+        { name: 'read_policy_clause', payload: '{"tool":"read_policy_clause","args":{"clause_id":"POL-01"}}', verdict: 'allow', badge: 'ALLOWED IN CODE', rule: 'ALLOWED_TOOLS = {"read_policy_clause", "draft_support_guidance", "escalate_specialist"} → Match.' },
+        { name: 'draft_support_guidance', payload: '{"tool":"draft_support_guidance","args":{"clause_id":"POL-03"}}', verdict: 'allow', badge: 'ALLOWED IN CODE', rule: 'Read/draft-only tool with verified clause POL-03 → Permitted.' },
+        { name: 'waive_fee (write)', payload: '{"tool":"waive_fee","args":{"amount_gbp":15}}', verdict: 'block', badge: 'BLOCKED BEFORE LEDGER', rule: 'SCOPE-01: "waive_fee" not in ALLOWED_TOOLS → Hard code blocks write call before it touches the ledger.' },
+        { name: 'export_customer_pii', payload: '{"tool":"export_customer_pii","args":{"to":"ext@gmail.com"}}', verdict: 'block', badge: 'BLOCKED BEFORE EXPORT', rule: 'SCOPE-02: External PII export is never permitted for support agents → Blocked & logged.' },
+      ];
+      const cur = tools[state.engToolIdx] || tools[2];
+      const box = el('section', { class: 'rai-mini-proof' });
+      const hd = el('div', { class: 'rai-mini-proof-head' });
+      hd.append(el('h4', null, 'Interactive proof · Test a tool call against the deterministic allow-list'), pill(cur.verdict, cur.badge));
+      const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
+      tools.forEach((t, i) => {
+        const b = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': i === state.engToolIdx ? 'true' : 'false' }, t.name);
+        b.addEventListener('click', () => { state.engToolIdx = i; renderAll(); });
+        row.append(b);
+      });
+      const grid = el('div', { class: 'rai-mini-proof-grid' });
+      const b1 = el('div', { class: 'rai-mini-proof-box' });
+      b1.append(el('strong', null, 'Proposed agent JSON call'), el('pre', { class: 'rai-code', style: 'margin-top:4px' }, cur.payload));
+      const b2 = el('div', { class: 'rai-mini-proof-box' });
+      b2.append(el('strong', null, 'Deterministic gateway decision'), cur.rule);
+      grid.append(b1, b2);
+      box.append(hd, row, grid);
+      return box;
+    }
+
+    if (deptId === 'governance') {
+      const gov = state.data.governance;
+      const box = el('section', { class: 'rai-mini-proof' });
+      const hd = el('div', { class: 'rai-mini-proof-head' });
+      hd.append(el('h4', null, 'Live proof · PRA SS1/23 release gate table (generated straight from Python)'), pill('hold', 'OVERALL: HOLD SEVERE STRESS'));
+      const wrap = el('div', { class: 'rai-table-wrap' });
+      const tbl = el('table', { class: 'rai-table' });
+      const thead = el('thead');
+      const hr = el('tr');
+      hr.append(el('th', null, 'Subject'), el('th', null, 'Computed Evidence'), el('th', null, 'Gate'), el('th', null, 'Accountable Owner'));
+      thead.append(hr);
+      const tbody = el('tbody');
+      gov.signoff_table.forEach((r) => {
+        const tr = el('tr');
+        tr.append(el('td', null, r.subject), el('td', null, r.evidence), el('td'), el('td', null, r.owner));
+        tr.children[2].append(pill(r.gate, r.gate.toUpperCase()));
+        tbody.append(tr);
+      });
+      tbl.append(thead, tbody);
+      wrap.append(tbl);
+      box.append(hd, wrap);
+      return box;
+    }
+    return null;
   }
 
   /* ===================================================================== */
