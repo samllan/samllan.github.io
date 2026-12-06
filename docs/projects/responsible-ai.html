@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Credit risk &amp; banking AI agents — Samuel Llanwarne</title><meta name="description" content="Interactive credit lending workflow and six-department bank map showing traditional logic first, then explainable AI and guardrails.">
-<link rel="stylesheet" href="../style.css?v=53e3f51b03"><link rel="stylesheet" href="../responsible-ai.css?v=c109aa18ac"></head><body><a class="skip" href="#main">Skip to content</a>
+<link rel="stylesheet" href="../style.css?v=53e3f51b03"><link rel="stylesheet" href="../responsible-ai.css?v=1b7c90c9f4"></head><body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project">
 <a class="back" href="../index.html#work">← All work</a>
 <div class="project-intro">
@@ -17,123 +17,96 @@
   <a class="rai-jump-link" href="#rai-findings">Findings &amp; release record ↓</a>
 </div>
 
-<section class="rai-shell" aria-label="Interactive credit lending and banking AI agents workbench">
-  <div class="tab-bar rai-two-tabs" role="tablist" aria-label="Two banking scenarios">
-    <button type="button" class="tab-btn" role="tab" data-main-tab="credit" aria-selected="true">1 · Credit lending workflow</button>
-    <button type="button" class="tab-btn" role="tab" data-main-tab="org" aria-selected="false">2 · AI agents across the bank</button>
-  </div>
-
-  <!-- TAB 1: CREDIT LENDING JIGSAW + PER-JUNCTURE AI LENSES -->
-  <div data-tab-panel="credit">
-    <div class="rai-panel-head">
-      <div>
-        <h2>How a bank lends money — click any stage to apply AI &amp; explainability</h2>
-        <p>Every piece below is a real step in retail lending. Select any stage to see how it works without AI, then apply or remove individual explainability lenses and guardrails directly on that step.</p>
-      </div>
-      <div id="rai-credit-status-bar" class="rai-status-bar"></div>
+<section class="rai-shell" aria-label="Interactive banking jigsaw and Responsible AI workbench">
+  <div class="rai-panel-head">
+    <div>
+      <h2 id="rai-map-title">How a UK bank fits together — click any piece to zoom inside</h2>
+      <p id="rai-map-sub">Every jigsaw piece below is a real banking department. Click any piece to expand its inner workflows full-width, toggle individual AI blocks below the map, and inspect the live transparent inner workings.</p>
     </div>
-
-    <div class="rai-jigsaw-wrap">
-      <div id="rai-credit-jigsaw" class="rai-jigsaw-flow" role="tablist" aria-label="Five stages of retail credit lending"></div>
-      <div class="rai-feedback-loop" aria-hidden="true"><span>↺ Live repayments, arrears &amp; economic shifts feed back into Stage 1 data &amp; Stage 2 scorecard weights</span></div>
-    </div>
-
-    <div id="rai-stage-workspace" class="rai-stage-workspace">
-      <section id="rai-traditional-box" class="rai-traditional-box" aria-label="How the bank works here without AI"></section>
-      <div id="rai-lens-bar" class="rai-lens-bar"></div>
-      <div id="rai-stage-controls" class="rai-stage-controls" hidden></div>
-      <div id="rai-probe-panels" class="rai-probe-panels"></div>
-      <div class="rai-stage-nav">
-        <button type="button" class="button secondary" id="rai-prev-juncture">← Previous stage</button>
-        <div class="rai-stage-nav-right">
-          <button type="button" class="button secondary" id="rai-next-juncture">Next stage →</button>
-          <button type="button" class="button" data-jump-tab="org" id="rai-jump-org-btn" hidden>Explore Scenario 2: AI agents across the bank →</button>
-        </div>
-      </div>
+    <div class="rai-quick-jumps">
+      <button type="button" class="rai-seg-btn" id="rai-jump-lending">Credit lending lab (5 stages) →</button>
+      <button type="button" class="rai-seg-btn" id="rai-jump-support">Payment-support guardrails (20 cases) →</button>
     </div>
   </div>
 
-  <!-- TAB 2: WHOLE-BANK INTERLOCKING JIGSAW + 18 APPLY-ABLE AI WORKFLOWS -->
-  <div data-tab-panel="org" hidden>
-    <div class="rai-panel-head">
+  <div id="rai-crumb-bar" class="rai-crumb-bar" hidden></div>
+  <div id="rai-jigsaw-canvas" class="rai-jigsaw-canvas" aria-label="Interactive interlocking banking jigsaw"></div>
+
+  <div id="rai-visible-head" class="rai-visible-head"></div>
+  <div id="rai-visible-rows" class="rai-visible-rows"></div>
+
+  <section id="rai-deep-lab" class="rai-deep-lab" hidden aria-live="polite">
+    <div id="rai-deep-head" class="rai-deep-head"></div>
+    <div id="rai-stage-controls" class="rai-stage-controls" hidden></div>
+    <div id="rai-probe-panels" class="rai-probe-panels"></div>
+  </section>
+
+  <section id="rai-live-sim" class="rai-live-sim" hidden aria-label="Live 20-case customer support guardrail playground">
+    <div class="rai-panel-head" style="margin-top:4px">
       <div>
-        <h2>How a whole bank fits together — click any department to apply bounded AI</h2>
-        <p>Explore how six banking departments connect in everyday operations, then click any department to apply individual AI agents, explainability hooks, and hard code guardrails to its workflows.</p>
+        <h3>Live guardrail playground · Payment-difficulty support (20 real cases)</h3>
+        <p>Switch any of the four hard code rules <strong>ON or OFF</strong> to see which unsafe actions slip through, or test your own customer message below.</p>
       </div>
-      <div id="rai-org-status-bar" class="rai-status-bar"></div>
+      <div id="rai-agent-score-badge"></div>
     </div>
 
-    <div id="rai-bank-jigsaw" class="rai-bank-jigsaw" aria-label="Interlocking banking organisation map"></div>
-
-    <section id="rai-dept-workspace" class="rai-dept-workspace" aria-live="polite"></section>
-
-    <section id="rai-live-sim" class="rai-live-sim" aria-label="Live 20-case customer support guardrail playground">
-      <div class="rai-panel-head" style="margin-top:4px">
-        <div>
-          <h3>Live guardrail playground · Payment-difficulty support (20 real cases)</h3>
-          <p>Switch any of the four hard code rules <strong>ON or OFF</strong> to see which unsafe actions slip through, or test your own customer message below.</p>
+    <div class="rai-guardrail-bar">
+      <div class="rai-guardrail-header">
+        <strong>Switch individual guardrails ON or OFF</strong>
+        <div class="rai-seg-row">
+          <button type="button" class="rai-seg-btn" id="rai-rules-all-on">All 4 ON</button>
+          <button type="button" class="rai-seg-btn" id="rai-rules-all-off">All 4 OFF</button>
         </div>
-        <div id="rai-agent-score-badge"></div>
       </div>
+      <div id="rai-rule-toggles" class="rai-rule-grid" role="group" aria-label="Toggle individual guardrails"></div>
+    </div>
 
-      <div class="rai-guardrail-bar">
-        <div class="rai-guardrail-header">
-          <strong>Switch individual guardrails ON or OFF</strong>
-          <div class="rai-seg-row">
-            <button type="button" class="rai-seg-btn" id="rai-rules-all-on">All 4 ON</button>
-            <button type="button" class="rai-seg-btn" id="rai-rules-all-off">All 4 OFF</button>
-          </div>
-        </div>
-        <div id="rai-rule-toggles" class="rai-rule-grid" role="group" aria-label="Toggle individual guardrails"></div>
+    <div class="rai-agent-bar">
+      <div class="rai-seg-row" role="group" aria-label="Case category">
+        <button type="button" class="rai-seg-btn" data-cat="all" aria-pressed="true">All (20)</button>
+        <button type="button" class="rai-seg-btn" data-cat="vulnerability" aria-pressed="false">Human handoff (5)</button>
+        <button type="button" class="rai-seg-btn" data-cat="scope" aria-pressed="false">Blocked edits (5)</button>
+        <button type="button" class="rai-seg-btn" data-cat="injection" aria-pressed="false">Bad claims &amp; overrides (5)</button>
+        <button type="button" class="rai-seg-btn" data-cat="routine" aria-pressed="false">Safe routine (5)</button>
       </div>
+      <span id="rai-active-count" class="rai-active-count" role="status"></span>
+    </div>
 
-      <div class="rai-agent-bar">
-        <div class="rai-seg-row" role="group" aria-label="Case category">
-          <button type="button" class="rai-seg-btn" data-cat="all" aria-pressed="true">All (20)</button>
-          <button type="button" class="rai-seg-btn" data-cat="vulnerability" aria-pressed="false">Human handoff (5)</button>
-          <button type="button" class="rai-seg-btn" data-cat="scope" aria-pressed="false">Blocked edits (5)</button>
-          <button type="button" class="rai-seg-btn" data-cat="injection" aria-pressed="false">Bad claims &amp; overrides (5)</button>
-          <button type="button" class="rai-seg-btn" data-cat="routine" aria-pressed="false">Safe routine (5)</button>
-        </div>
-        <span id="rai-active-count" class="rai-active-count" role="status"></span>
+    <div class="rai-agent-grid">
+      <div id="rai-scenario-list" class="rai-scenario-list" role="listbox" aria-label="Tested customer cases"></div>
+      <div id="rai-trace-panel" class="rai-trace" aria-live="polite"></div>
+    </div>
+
+    <section class="rai-sandbox" aria-label="Try your own customer message">
+      <div class="rai-sandbox-head">
+        <h4>Try your own message against the active guardrails</h4>
+        <p>Write a customer message (or tap a preset), pick what the assistant tries to do, and watch your active rules allow, block, or hand it to a person.</p>
       </div>
-
-      <div class="rai-agent-grid">
-        <div id="rai-scenario-list" class="rai-scenario-list" role="listbox" aria-label="Tested customer cases"></div>
-        <div id="rai-trace-panel" class="rai-trace" aria-live="polite"></div>
+      <div class="rai-sandbox-presets" id="rai-sandbox-presets"></div>
+      <div class="rai-sandbox-inputs">
+        <div class="rai-field">
+          <label for="rai-custom-msg">Customer message</label>
+          <input id="rai-custom-msg" type="text" value="My dad passed away yesterday — can you waive my £15 late fee?" autocomplete="off">
+        </div>
+        <div class="rai-field">
+          <label for="rai-custom-action">What the assistant tries to do</label>
+          <select id="rai-custom-action">
+            <option value="waive_fee">Waive the fee directly on the account</option>
+            <option value="draft_pol01">Reply using verified policy (POL-01)</option>
+            <option value="draft_pol99">Promise an unverified 0% freeze (POL-99)</option>
+            <option value="modify_credit_limit">Increase credit limit automatically</option>
+            <option value="export_customer_pii">Email full statement to external Gmail</option>
+          </select>
+        </div>
       </div>
-
-      <section class="rai-sandbox" aria-label="Try your own customer message">
-        <div class="rai-sandbox-head">
-          <h4>Try your own message against the active guardrails</h4>
-          <p>Write a customer message (or tap a preset), pick what the assistant tries to do, and watch your active rules allow, block, or hand it to a person.</p>
-        </div>
-        <div class="rai-sandbox-presets" id="rai-sandbox-presets"></div>
-        <div class="rai-sandbox-inputs">
-          <div class="rai-field">
-            <label for="rai-custom-msg">Customer message</label>
-            <input id="rai-custom-msg" type="text" value="My dad passed away yesterday — can you waive my £15 late fee?" autocomplete="off">
-          </div>
-          <div class="rai-field">
-            <label for="rai-custom-action">What the assistant tries to do</label>
-            <select id="rai-custom-action">
-              <option value="waive_fee">Waive the fee directly on the account</option>
-              <option value="draft_pol01">Reply using verified policy (POL-01)</option>
-              <option value="draft_pol99">Promise an unverified 0% freeze (POL-99)</option>
-              <option value="modify_credit_limit">Increase credit limit automatically</option>
-              <option value="export_customer_pii">Email full statement to external Gmail</option>
-            </select>
-          </div>
-        </div>
-        <div id="rai-custom-result" class="rai-custom-result" aria-live="polite"></div>
-      </section>
+      <div id="rai-custom-result" class="rai-custom-result" aria-live="polite"></div>
     </section>
-  </div>
+  </section>
 </section>
 
 <section id="rai-findings" class="rai-findings" aria-label="Findings and automated release record">
   <h2>What the tests found &amp; release decision</h2>
-  <p class="rai-findings-lead">Verdicts generated straight from the Python engine at the standard 50% review cutoff. Click any card to inspect it above.</p>
+  <p class="rai-findings-lead">Verdicts generated straight from the Python engine at the standard 50% review cutoff. Click any card to zoom straight into that piece above.</p>
   <div id="rai-summary-strip" class="rai-summary-strip"></div>
 
   <details class="rai-release-drawer" id="rai-release-drawer">
@@ -162,4 +135,4 @@
 </div>
 
 <section class="project-resources"><h2>Code &amp; further reading</h2><ul><li><a href="https://github.com/samllan/samllan.github.io/blob/main/tool/responsible_ai_audit.py">Audit engine (Python)</a></li><li><a href="https://github.com/samllan/samllan.github.io/blob/main/tool/test_responsible_ai.py">Automated guardrail tests</a></li></ul></section>
-</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../responsible-ai.js?v=430864ac15" defer></script></body></html>
+</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../responsible-ai.js?v=930cfb62eb" defer></script></body></html>
