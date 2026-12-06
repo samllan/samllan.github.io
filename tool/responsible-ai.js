@@ -332,7 +332,12 @@
       }
     });
     if (cur) lines.push(cur);
-    return lines.slice(0, 3);
+    if (lines.length > 3) {
+      const kept = lines.slice(0, 3);
+      kept[2] = kept[2].replace(/[.,;:\s]+$/, '') + '…';
+      return kept;
+    }
+    return lines;
   }
 
   /* -------------------- Popover (plain-English term explainers) -------------------- */
