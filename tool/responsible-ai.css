@@ -1010,3 +1010,37 @@ button.rai-term:hover, button.rai-term:focus-visible {
   font-size: .82rem; color: var(--muted);
 }
 .rai-story-link-bar strong { color: var(--rai-teal); }
+
+/* 3-part Premise -> Method -> Result Change headline strip on every leaf */
+.rai-pmr-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 10px;
+}
+.rai-pmr-cell {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: .83rem;
+  line-height: 1.46;
+}
+.rai-pmr-cell strong {
+  display: block;
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.rai-pmr-cell.result {
+  background: #f1f8f3;
+  border-color: #93b39c;
+  border-left: 4px solid var(--rai-green);
+}
+.rai-pmr-cell.result strong { color: var(--rai-green); }
+.rai-pmr-cell.result span { font-weight: 600; color: #193827; }
+@media (max-width: 760px) {
+  .rai-pmr-strip { grid-template-columns: 1fr; }
+}
