@@ -107,6 +107,49 @@ class ResponsibleAIAuditTests(unittest.TestCase):
             self.assertLess(prob, 1.0)
             self.assertAlmostEqual(bias + sum(contribs), log_odds, places=10)
 
+    def test_proxy_correlations_rise_under_severe_stress(self) -> None:
+        base = self.regimes["baseline"]["proxy_correlations"]
+        sev = self.regimes["severe"]["proxy_correlations"]
+        self.assertLess(abs(base["debt_to_income"]["r"]), 0.10)
+        self.assertLess(abs(base["savings_buffer_months"]["r"]), 0.15)
+        self.assertGreater(abs(sev["debt_to_income"]["r"]), 0.30)
+        self.assertGreater(abs(sev["savings_buffer_months"]["r"]), 0.40)
+
+    def test_pdp_curves_are_strictly_monotonic_in_banking_direction(self) -> None:
+        pdp = self.report["predictive"]["pdp"]
+        self.assertEqual(len(pdp), 5)
+        for name, item in pdp.items():
+            self.assertEqual(len(item["curve"]), 9, msg=name)
+            self.assertTrue(item["monotonic_ok"], msg=f"Non-monotonic PDP for {name}")
+            self.assertGreater(item["swing_pp"], 5.0, msg=f"Unexpected flat PDP for {name}")
+
+    def test_ood_probes_flag_anomalies_and_corrupted_inputs(self) -> None:
+        probes = self.report["predictive"]["ood_probes"]
+        self.assertEqual(len(probes), 4)
+        self.assertEqual(probes[0]["status"], "pass")
+        self.assertEqual(probes[-1]["status"], "fail")
+        self.assertGreaterEqual(probes[-1]["max_abs_z"], 4.0)
+
+    def test_organisation_chart_covers_six_departments_and_twelve_workflows(self) -> None:
+        org = self.report["organisation"]
+        depts = org["departments"]
+        self.assertEqual(len(depts), 6)
+        wf_ids = []
+        live_sims = 0
+        for dept in depts:
+            for wf in dept["workflows"]:
+                wf_ids.append(wf["id"])
+                self.assertGreaterEqual(len(wf["without_ai"]["steps"]), 2)
+                self.assertTrue(wf["with_ai"]["allowed"])
+                self.assertTrue(wf["with_ai"]["blocked"])
+                self.assertTrue(wf["with_ai"]["human_handoff"])
+                self.assertTrue(wf["with_ai"]["failure_prevented"])
+                if wf["has_live_sim"]:
+                    live_sims += 1
+        self.assertEqual(len(wf_ids), 12)
+        self.assertEqual(len(set(wf_ids)), 12)
+        self.assertEqual(live_sims, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

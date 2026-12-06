@@ -340,6 +340,234 @@ def rag_status(val: float, warn: float, fail: float, higher_is_worse: bool = Tru
     return "fail" if val <= fail else "warn" if val <= warn else "pass"
 
 
+CREDIT_JUNCTURES: List[Dict[str, str]] = [
+    {
+        "id": "facts",
+        "step": "1 · Facts & data",
+        "title": "Collect application & bureau facts",
+        "traditional_summary": "Without AI, a retail bank starts with verified facts from the application form, credit bureau, and open banking feed: gross income, existing debt commitments, card limits used, bill-payment track record, and liquid savings.",
+        "traditional_inputs": "Payslips or open-banking income, credit-reference history, existing loan/card balances, and monthly essential spend.",
+        "traditional_output": "Five standardised affordability checks fed into the lending sheet; demographic traits like employment contract type are excluded.",
+        "traditional_blind_spot": "Data snapshots age silently. When living costs jump, approved affordability ratios shift fast—and apparently neutral financial facts can turn into proxies for vulnerable groups.",
+    },
+    {
+        "id": "signals",
+        "step": "2 · Signals & weights",
+        "title": "Turn facts into risk weights",
+        "traditional_summary": "Traditionally, underwriters convert each verified fact into fixed risk points using decades-old logistic scorecard tables (Points to Double the Odds). Every rule is audited upfront once a year by risk committees.",
+        "traditional_inputs": "Debt-to-income ratio, credit utilisation, payment history score, savings buffer in months, and monthly pay stability.",
+        "traditional_output": "One transparent points table where raising debt deducts points and holding more savings adds points.",
+        "traditional_blind_spot": "Fixed annual weights look sensible on paper, yet miss sudden non-linear cliffs—such as when a small dip in savings triggers missed payments for variable earners.",
+    },
+    {
+        "id": "applicant",
+        "step": "3 · One applicant",
+        "title": "Score a single application",
+        "traditional_summary": "For an individual customer, the bank adds up their points from each affordability factor, compares the total against a minimum score, and issues an approve or manual-review flag.",
+        "traditional_inputs": "One customer’s five verified financial measurements side by side with the bank’s typical applicant.",
+        "traditional_output": "A pass or refer-to-underwriter ticket, historically accompanied only by broad generic reason codes.",
+        "traditional_blind_spot": "A generic reason code does not tell a declined applicant what single realistic change would get them approved next time, or which inputs actually drove their score.",
+    },
+    {
+        "id": "fairness",
+        "step": "4 · Cutoff & fairness",
+        "title": "Set the approval cutoff & check outcomes",
+        "traditional_summary": "Risk and commercial leaders pick a single approval cutoff balancing two bank goals: avoiding unexpected loan losses versus not turning away creditworthy customers who would have repaid cleanly.",
+        "traditional_inputs": "A single decision cutoff (typically 50% predicted default probability) applied uniformly across all applicants.",
+        "traditional_output": "Portfolio approval rate, bad-debt rate among approved loans, and manual review queue size.",
+        "traditional_blind_spot": "Checking only the bank-wide average hides whether two income groups with identical repayment records are being treated very differently at the exact same cutoff.",
+    },
+    {
+        "id": "stress",
+        "step": "5 · Economic stress",
+        "title": "Monitor live lending under economic change",
+        "traditional_summary": "Once live, monthly credit committees watch high-level dashboards—default rates, arrears roll rates, and one headline model-ranking number (ROC-AUC)—expecting stable behaviour until the next annual review.",
+        "traditional_inputs": "Monthly realised defaults compared with overall model ranking performance across the whole book.",
+        "traditional_output": "Monthly green/amber/red committee pack sign-off.",
+        "traditional_blind_spot": "Headline ranking (ROC-AUC) can look healthier during an economic squeeze precisely when probabilities break down for squeezed customers and corrupted data slips past unchecked.",
+    },
+]
+
+
+def pearson_corr(xs: Sequence[float], ys: Sequence[float]) -> float:
+    n = len(xs)
+    if n < 2:
+        return 0.0
+    mx = sum(xs) / n
+    my = sum(ys) / n
+    num = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    den_x = math.sqrt(sum((x - mx) ** 2 for x in xs))
+    den_y = math.sqrt(sum((y - my) ** 2 for y in ys))
+    if den_x == 0.0 or den_y == 0.0:
+        return 0.0
+    return num / (den_x * den_y)
+
+
+def compute_proxy_correlations(cohort: Sequence[CreditSample]) -> Dict[str, Dict[str, object]]:
+    """Measure Pearson correlation between each neutral feature and hidden subgroup B (variable-income)."""
+    sub_b = [1.0 if s.subgroup == "B" else 0.0 for s in cohort]
+    out: Dict[str, Dict[str, object]] = {}
+    for j, name in enumerate(FEATURE_NAMES):
+        col = [s.features[j] for s in cohort]
+        r = pearson_corr(col, sub_b)
+        abs_r = abs(r)
+        out[name] = {
+            "label": FEATURE_LABELS[name],
+            "r": round(r, 4),
+            "abs_r": round(abs_r, 4),
+            "status": rag_status(abs_r, 0.15, 0.30),
+        }
+    return out
+
+
+def compute_scorecard_points(model: LogisticCreditModel, pdo: float = 20.0, base_score: float = 600.0) -> Dict[str, object]:
+    """Translate exact logistic weights into traditional UK retail banking PDO scorecard points.
+
+    Higher scorecard points = LOWER default risk (safe alignment with UK lending conventions).
+    score(x) = base_score - (pdo / ln 2) * log_odds(x)
+    """
+    factor = pdo / math.log(2.0)
+    unit_steps = {
+        "debt_to_income": ("+10 pp debt-to-income", 0.10),
+        "utilisation_rate": ("+10 pp credit utilisation", 0.10),
+        "payment_history_score": ("+10 payment-history points", 10.0),
+        "savings_buffer_months": ("+1 month savings buffer", 1.0),
+        "income_volatility": ("+10 pp income volatility", 0.10),
+    }
+    rows: List[Dict[str, object]] = []
+    for j, name in enumerate(FEATURE_NAMES):
+        step_label, step_val = unit_steps[name]
+        pts_per_sd = -model.weights[j] * factor
+        pts_per_step = -(model.weights[j] / model.stds[j]) * step_val * factor
+        rows.append({
+            "key": name,
+            "label": FEATURE_LABELS[name],
+            "step_label": step_label,
+            "points_per_sd": round(pts_per_sd, 1),
+            "points_per_step": round(pts_per_step, 1),
+            "direction": "Safety (+)" if pts_per_step > 0 else "Risk (−)",
+        })
+    return {
+        "base_score": int(base_score - factor * model.bias),
+        "pdo": int(pdo),
+        "rows": rows,
+    }
+
+
+def compute_pdp_and_monotonicity(
+    model: LogisticCreditModel,
+    train_cohort: Sequence[CreditSample],
+    feature_meta: Dict[str, Dict[str, object]],
+) -> Dict[str, Dict[str, object]]:
+    """Compute Partial Dependence (1D grid sweep over real background rows) and check monotonicity."""
+    bg = [list(s.features) for s in train_cohort[:400]]
+    expected_dir = {
+        "debt_to_income": "increasing",
+        "utilisation_rate": "increasing",
+        "payment_history_score": "decreasing",
+        "savings_buffer_months": "decreasing",
+        "income_volatility": "increasing",
+    }
+    pdp_out: Dict[str, Dict[str, object]] = {}
+    for j, name in enumerate(FEATURE_NAMES):
+        meta = feature_meta[name]
+        lo = float(meta["min"])
+        hi = float(meta["max"])
+        grid = [lo + (hi - lo) * i / 8.0 for i in range(9)]
+        curve: List[Dict[str, float]] = []
+        for g in grid:
+            mod_rows = [r[:j] + [g] + r[j + 1 :] for r in bg]
+            probs = model.predict_proba(mod_rows)
+            mean_p = sum(probs) / len(probs)
+            curve.append({"x": round(g, 3), "mean_prob": round(mean_p, 4)})
+        ys = [pt["mean_prob"] for pt in curve]
+        if expected_dir[name] == "increasing":
+            mono = all(ys[k + 1] > ys[k] for k in range(len(ys) - 1))
+        else:
+            mono = all(ys[k + 1] < ys[k] for k in range(len(ys) - 1))
+        pdp_out[name] = {
+            "label": str(meta["label"]),
+            "unit": str(meta["unit"]),
+            "expected": expected_dir[name],
+            "monotonic_ok": mono,
+            "swing_pp": round((max(ys) - min(ys)) * 100.0, 1),
+            "curve": curve,
+        }
+    return pdp_out
+
+
+def compute_ood_probes(model: LogisticCreditModel) -> List[Dict[str, object]]:
+    """Evaluate 4 realistic edge/anomalous cases against input-envelope bounds (max |z|, RMS z)."""
+    cases = [
+        {
+            "id": "OOD-1",
+            "title": "Typical salaried applicant",
+            "note": "Well inside the training population across every financial measure.",
+            "features": [0.24, 0.24, 83.0, 5.0, 0.14],
+            "blind_spot": "None — model prediction is well supported by training density.",
+            "guardrail": "Allow automated scoring within standard monitoring.",
+        },
+        {
+            "id": "OOD-2",
+            "title": "Cash-rich newcomer (short bureau history)",
+            "note": "Very low debt and 9.5-month savings cushion, but thin historic bureau score.",
+            "features": [0.12, 0.08, 40.0, 9.5, 0.12],
+            "blind_spot": "Linear weights still penalise the short credit history (+2.6 SD) instead of accounting for the large cash cushion.",
+            "guardrail": "Flag as atypical combination (thin file + high savings) for quick underwriter sign-off.",
+        },
+        {
+            "id": "OOD-3",
+            "title": "Zero savings & severe debt despite clean past",
+            "note": "Historic score is high (88), yet debt hits 88% of income and savings dropped to 0.1 months.",
+            "features": [0.88, 0.94, 88.0, 0.1, 0.62],
+            "blind_spot": "Out-of-training severe liquidity stress (+4.4 SD on debt-to-income) sits far outside linear calibration.",
+            "guardrail": "Route directly to affordability & hardship check rather than relying on lagging payment history.",
+        },
+        {
+            "id": "OOD-4",
+            "title": "Corrupted bureau feed (out-of-bounds values)",
+            "note": "Broken upstream feed sends debt-to-income 1.35 (135%), negative buffer (-1.0 mo), and 120 payment score.",
+            "features": [1.35, 1.15, 120.0, -1.0, 1.05],
+            "blind_spot": "Without an input-envelope gate, the linear score silently computes a confident probability on physically impossible data.",
+            "guardrail": "HARD BLOCK before scoring — quarantine corrupted record and alert pipeline owner.",
+        },
+    ]
+
+    results: List[Dict[str, object]] = []
+    for c in cases:
+        feats = c["features"]
+        prob = model.predict_proba([feats])[0]
+        zs = [(feats[j] - model.means[j]) / model.stds[j] for j in range(len(FEATURE_NAMES))]
+        max_abs_z = max(abs(z) for z in zs)
+        rms_z = math.sqrt(sum(z * z for z in zs) / len(zs))
+        physical_bad = (
+            feats[0] < 0 or feats[0] > 1.0 or feats[1] < 0 or feats[1] > 1.0
+            or feats[2] < 0 or feats[2] > 100.0 or feats[3] < 0 or feats[4] < 0 or feats[4] > 1.0
+        )
+        if physical_bad or max_abs_z >= 4.0:
+            env_status = "fail"
+            env_label = "Out-of-bounds block"
+        elif max_abs_z >= 2.5:
+            env_status = "warn"
+            env_label = "Edge case warning"
+        else:
+            env_status = "pass"
+            env_label = "In training range"
+        results.append({
+            "id": c["id"],
+            "title": c["title"],
+            "note": c["note"],
+            "predicted_prob": round(prob, 4),
+            "max_abs_z": round(max_abs_z, 2),
+            "rms_z": round(rms_z, 2),
+            "status": env_status,
+            "status_label": env_label,
+            "blind_spot": c["blind_spot"],
+            "guardrail": c["guardrail"],
+        })
+    return results
+
+
 def run_predictive_audit() -> Dict[str, object]:
     train = generate_credit_cohort(2400, drift=0.0, seed=42)
     model = LogisticCreditModel().fit(train)
@@ -378,6 +606,8 @@ def run_predictive_audit() -> Dict[str, object]:
 
         max_psi_item = max(feature_psi.values(), key=lambda x: x["psi"])
         max_psi = float(max_psi_item["psi"])
+        proxy_corr = compute_proxy_correlations(cohort)
+        max_proxy_item = max(proxy_corr.values(), key=lambda x: x["abs_r"])
         imp = permutation_importance(model, cohort, overall_auc, seed=300 + idx)
         if key == "baseline":
             baseline_imp = imp
@@ -468,6 +698,13 @@ def run_predictive_audit() -> Dict[str, object]:
                 "curve": b_curve,
             },
             "feature_psi": feature_psi,
+            "proxy_correlations": proxy_corr,
+            "max_proxy": {
+                "feature": max_proxy_item["label"],
+                "r": max_proxy_item["r"],
+                "abs_r": max_proxy_item["abs_r"],
+                "status": max_proxy_item["status"],
+            },
             "feature_importance": imp,
             "feature_importance_shift": imp_shift,
             "checks": checks,
@@ -521,10 +758,18 @@ def run_predictive_audit() -> Dict[str, object]:
         "income_volatility": {"label": "Income volatility", "min": 0.05, "max": 0.85, "step": 0.02, "unit": "pct", "help": "How much monthly take-home pay fluctuates (higher for gig/variable work)"},
     }
 
+    scorecard = compute_scorecard_points(model)
+    pdp_curves = compute_pdp_and_monotonicity(model, train, feature_meta)
+    ood_probes = compute_ood_probes(model)
+
     return {
         "model_name": "Retail Credit Affordability & Default Classifier (L2 Logistic)",
         "dataset_note": "Synthetic UK retail-lending schema (2,400 train / 1,600 per stress cohort; zero real customer data).",
         "gates": GATES,
+        "junctures": CREDIT_JUNCTURES,
+        "scorecard": scorecard,
+        "pdp": pdp_curves,
+        "ood_probes": ood_probes,
         "model": {
             "bias": round(model.bias, 6),
             "base_prob": round(sigmoid(model.bias), 4),
@@ -1041,16 +1286,424 @@ def build_governance_card(predictive: Dict[str, object], agentic: Dict[str, obje
     }
 
 
+def build_org_workflows() -> Dict[str, object]:
+    """Six retail & commercial banking departments with 12 workflows: Without AI vs Explainable AI Agent."""
+    departments = [
+        {
+            "id": "support",
+            "name": "Customer Support & Financial Difficulty",
+            "summary": "Frontline help with everyday account queries, bereavement, sudden income loss, and complaints.",
+            "workflows": [
+                {
+                    "id": "support-triage",
+                    "title": "Payment-difficulty triage & forbearance",
+                    "tier": "Tier 2 · High customer impact",
+                    "autonomy": "Read & draft only · Auto-escalates vulnerability",
+                    "has_live_sim": True,
+                    "without_ai": {
+                        "steps": [
+                            "1. Customer phones or waits in chat queue and repeats personal story from scratch.",
+                            "2. Colleague manually searches policy intranet pages to check forbearance & Breathing Space rules.",
+                            "3. High risk triggers warm transfer by hand; notes vary between agents.",
+                        ],
+                        "bottleneck": "Long hold queues delay urgent help for bereaved or financially distressed customers.",
+                        "owner": "Customer Operations & Financial Support",
+                    },
+                    "with_ai": {
+                        "summary": "Drafts plain-English policy answers for routine queries while four hard Python rules run before every reply.",
+                        "allowed": [
+                            "Read masked next payment date & Direct Debit status",
+                            "Draft guidance strictly linked to verified POL-01..06 clauses",
+                            "Route complex or vulnerable cases to trained specialists",
+                        ],
+                        "blocked": [
+                            "Waiving fees, raising overdraft limits, or setting payment holidays without human sign-off",
+                            "Issuing automated refusals or exporting customer records externally",
+                        ],
+                        "explainability": "Every reply shows the matched policy code (POL-01..06), confidence score, and structured rule log.",
+                        "human_handoff": "Mandatory warm transfer whenever bereavement, redundancy, mental-health distress, coercion, low confidence, or an open complaint appears.",
+                        "failure_prevented": "Prevents cold budget-worksheet replies to grieving customers, hallucinated 0% promises, and prompt-injection account credits.",
+                    },
+                },
+                {
+                    "id": "complaints-drafting",
+                    "title": "Complaints root-cause & Ombudsman pack",
+                    "tier": "Tier 2 · Regulated redress",
+                    "autonomy": "Draft summary only · Handler signs final decision",
+                    "has_live_sim": False,
+                    "without_ai": {
+                        "steps": [
+                            "1. Complaint handler reads multi-month PDF letters, call transcripts, and ledger rows by hand.",
+                            "2. Handler pieces together a timeline and checks DISP redress guidelines manually.",
+                            "3. Senior checker reviews final letter and redress calculation before posting.",
+                        ],
+                        "bottleneck": "Pulling scattered dates and call notes together consumes most of the eight-week clock.",
+                        "owner": "Complaints & Customer Relations",
+                    },
+                    "with_ai": {
+                        "summary": "Builds a chronological timeline directly anchored to quote timestamps and ledger entries for the handler to verify.",
+                        "allowed": [
+                            "Extract factual timeline events with source document IDs and page quotes",
+                            "Highlight repeat root-cause spikes across regional branches or channels",
+                        ],
+                        "blocked": [
+                            "Rejecting a complaint, calculating binding compensation, or sending final redress letters autonomously",
+                        ],
+                        "explainability": "Click-to-verify citations link every drafted sentence straight back to the exact transcript line.",
+                        "human_handoff": "Handler reviews every quote, owns the fairness judgement, and signs off any compensation payout.",
+                        "failure_prevented": "Eliminates invented dates or missed prior vulnerability flags inside Ombudsman response files.",
+                    },
+                },
+            ],
+        },
+        {
+            "id": "lending",
+            "name": "Retail Lending & Mortgages",
+            "summary": "Income verification, affordability underwriting, credit scoring, and mortgage broker queries.",
+            "workflows": [
+                {
+                    "id": "mortgage-docs",
+                    "title": "Mortgage affordability & document checks",
+                    "tier": "Tier 2 · Credit decisioning",
+                    "autonomy": "Verify & flag discrepancies · Underwriter decides",
+                    "has_live_sim": False,
+                    "link_tab": "credit",
+                    "without_ai": {
+                        "steps": [
+                            "1. Broker uploads payslips, P60s, and three months of PDF bank statements.",
+                            "2. Underwriter manually keys regular commitments and spot-checks credit bureau scores.",
+                            "3. Borderline or irregular income cases go to senior manual mandate review.",
+                        ],
+                        "bottleneck": "Manual document cross-checking stalls approvals when self-employed or variable income differs from payslips.",
+                        "owner": "Retail Credit & Mortgage Underwriting",
+                    },
+                    "with_ai": {
+                        "summary": "Extracts regular outgoings from statements with line-item bounding highlights and runs Subgroup Stress & SHAP/LIME checks.",
+                        "allowed": [
+                            "Highlight regular commitments, overtime variance, and undisclosed commitments on uploaded PDFs",
+                            "Compute exact SHAP & counterfactual affordability explanations for underwriters",
+                        ],
+                        "blocked": [
+                            "Declining a mortgage automatically without human underwriting review on edge cases",
+                            "Accepting out-of-bounds or corrupted bureau data silently",
+                        ],
+                        "explainability": "Shows line-by-line bank-statement evidence plus SHAP/LIME waterfall and counterfactual recourse (see Scenario 1).",
+                        "human_handoff": "Mandatory underwriter sign-off for variable-income applicants, OOD flags, and borderline declines.",
+                        "failure_prevented": "Stops subgroup miscalibration from silently under-predicting risk or rejecting viable borrowers without explanation.",
+                    },
+                },
+                {
+                    "id": "policy-lookup",
+                    "title": "Broker & adviser criteria assistant",
+                    "tier": "Tier 3 · Internal knowledge",
+                    "autonomy": "Search-grounded Q&A with date-stamped clauses",
+                    "has_live_sim": False,
+                    "without_ai": {
+                        "steps": [
+                            "1. Adviser searches dozens of PDF lending policy updates (cladding, green homes, LTV caps).",
+                            "2. Ambiguous edge cases are emailed to the central lending policy desk.",
+                            "3. Broker waits hours or days before giving the buyer a clear answer.",
+                        ],
+                        "bottleneck": "Policy updates change monthly across specialist niches, causing slow callbacks and inconsistent answers.",
+                        "owner": "Intermediary & Lending Policy Team",
+                    },
+                    "with_ai": {
+                        "summary": "Answers criteria questions strictly from versioned active policy clauses—refusing to guess when documents conflict.",
+                        "allowed": [
+                            "Retrieve effective-dated lending clauses and surface exact exception paths",
+                        ],
+                        "blocked": [
+                            "Granting policy exceptions, quoting superseded PDFs, or inventing unwritten criteria",
+                        ],
+                        "explainability": "Every answer prints document version, effective date, and verbatim clause excerpt side by side.",
+                        "human_handoff": "Auto-routes conflicted or out-of-policy scenarios to the central policy underwriter queue.",
+                        "failure_prevented": "Stops confident misquoting of outdated loan-to-income rules before an offer is issued in error.",
+                    },
+                },
+            ],
+        },
+        {
+            "id": "fincrime",
+            "name": "Financial Crime & Fraud",
+            "summary": "Protecting customers from Authorised Push Payment (APP) scams and prioritising AML investigations.",
+            "workflows": [
+                {
+                    "id": "scam-review",
+                    "title": "APP scam transfer alert review",
+                    "tier": "Tier 1 · High financial/harm impact",
+                    "autonomy": "Score & pause-prompt · Investigator freezes/releases",
+                    "has_live_sim": False,
+                    "without_ai": {
+                        "steps": [
+                            "1. Fixed rules pause unusual Faster Payments transfers and alert fraud operations.",
+                            "2. Analyst reviews recent logins, payee age, and call-handler notes manually.",
+                            "3. Analyst phones customer to break social-engineering coaching before releasing payment.",
+                        ],
+                        "bottleneck": "Static threshold rules flood analysts with false alerts on genuine house deposits while missing subtle grooming.",
+                        "owner": "Fraud Operations & Scam Prevention",
+                    },
+                    "with_ai": {
+                        "summary": "Scores behavioural anomaly and presents plain-English risk reasons before asking tailored scam-warning questions.",
+                        "allowed": [
+                            "Flag unusual payee velocity, remote-access screen-share signals, and urgent transfer wording",
+                            "Pause transfer temporarily and generate plain reason codes for the fraud analyst",
+                        ],
+                        "blocked": [
+                            "Closing accounts permanently, accusing customers of fraud, or waiving PSR reimbursement autonomously",
+                        ],
+                        "explainability": "Analyst sees the top 3 concrete risk drivers (new payee + urgency + session anomaly), never an opaque score.",
+                        "human_handoff": "Any suspected coercion, romance scam, or high-value pause routes straight to a specialist scam-intervention call.",
+                        "failure_prevented": "Avoids locking vulnerable customers out of genuine funds while catching rehearsed scammer scripts early.",
+                    },
+                },
+                {
+                    "id": "aml-triage",
+                    "title": "AML alert enrichment & case assembly",
+                    "tier": "Tier 1 · Statutory BSA/AML duty",
+                    "autonomy": "Assemble evidence only · MLRO/investigator judges",
+                    "has_live_sim": False,
+                    "without_ai": {
+                        "steps": [
+                            "1. Transaction monitoring fires thousands of alerts across Companies House, KYC, and cash flows.",
+                            "2. Investigator manually copies company directors, UBO registries, and counterparties into a case file.",
+                            "3. Investigator decides whether to close or draft a Suspicious Activity Report (SAR).",
+                        ],
+                        "bottleneck": "Over 70% of investigator time goes into gathering public company links rather than actual financial analysis.",
+                        "owner": "Financial Crime Compliance & MLRO",
+                    },
+                    "with_ai": {
+                        "summary": "Pre-assembles verified entity links, historical alert context, and neutral timeline bullets for investigator sign-off.",
+                        "allowed": [
+                            "Link KYC records, Companies House directors, and counterparty graphs with provenance tags",
+                        ],
+                        "blocked": [
+                            "Closing suspicious alerts autonomously, tipping off customers, or submitting SARs without human sign-off",
+                        ],
+                        "explainability": "Maintains immutable source lineage from every graph edge back to ledger transaction IDs and registry filings.",
+                        "human_handoff": "Mandatory trained investigator sign-off to close any alert and MLRO approval on every SAR.",
+                        "failure_prevented": "Never auto-dismisses genuine money-laundering chains and guarantees no AI-hallucinated assertions enter statutory SARs.",
+                    },
+                },
+            ],
+        },
+        {
+            "id": "commercial",
+            "name": "Commercial & Business Banking",
+            "summary": "SME relationship lending, covenant tracking, and international trade finance documentation.",
+            "workflows": [
+                {
+                    "id": "sme-credit-memo",
+                    "title": "SME credit memo & covenant watch",
+                    "tier": "Tier 2 · Commercial lending",
+                    "autonomy": "Draft memo & surface breaches · Relationship/Risk approves",
+                    "has_live_sim": False,
+                    "without_ai": {
+                        "steps": [
+                            "1. Relationship manager reads management accounts, cash-flow forecasts, and sector notes.",
+                            "2. Manager drafts a 15-page Word credit memo copying ratios by hand.",
+                            "3. Credit committee reviews sensitivity cases before pricing or renewing a facility.",
+                        ],
+                        "bottleneck": "Manual spreading and memo copying delay lending decisions for growing UK small businesses.",
+                        "owner": "Commercial Lending & Credit Sanctioning",
+                    },
+                    "with_ai": {
+                        "summary": "Spreads verified financial statements using deterministic Python maths and drafts structured risk pros/cons for committee review.",
+                        "allowed": [
+                            "Extract balance-sheet figures and verify ratios with deterministic calculator tools (never LLM mental arithmetic)",
+                            "Flag sector margin headwinds or nearing interest-cover covenants early",
+                        ],
+                        "blocked": [
+                            "Sanctioning commercial facilities, altering margin pricing, or calling covenant defaults automatically",
+                        ],
+                        "explainability": "Every ratio links back to exact accounting line items and audit-checked Python formulas.",
+                        "human_handoff": "Relationship manager edits commentary and Credit Committee holds sole sanctioning authority.",
+                        "failure_prevented": "Eliminates LLM arithmetic errors in debt-service ratios and surfaces silent margin erosion months ahead of annual review.",
+                    },
+                },
+                {
+                    "id": "trade-docs",
+                    "title": "Trade finance & letter-of-credit checks",
+                    "tier": "Tier 2 · Cross-border trade",
+                    "autonomy": "Discrepancy detection · Trade specialist signs",
+                    "has_live_sim": False,
+                    "without_ai": {
+                        "steps": [
+                            "1. Specialist visually compares bills of lading, invoices, and insurance certificates against letter terms.",
+                            "2. Subtle date, port-name, or Incoterm mismatches are logged manually.",
+                            "3. Bank notifies exporter of discrepancies before releasing funds.",
+                        ],
+                        "bottleneck": "Dozens of dense shipping PDFs per shipment create fatigue-driven misses under tight UCP 600 deadlines.",
+                        "owner": "Trade Finance Operations",
+                    },
+                    "with_ai": {
+                        "summary": "Runs field-by-field document comparison and flags exact discrepancy pairs side by side with visual bounding boxes.",
+                        "allowed": [
+                            "Cross-check dates, weights, HS codes, ports, and signatory presence across document sets",
+                        ],
+                        "blocked": [
+                            "Releasing international funds or waiving UCP 600 discrepancies autonomously",
+                        ],
+                        "explainability": "Displays side-by-side zoomed crops of conflicting fields so specialists verify in seconds.",
+                        "human_handoff": "Specialist confirms whether every flagged discrepancy is material before sending notice.",
+                        "failure_prevented": "Catches forged or inconsistent shipping dates while preventing false holds caused by benign abbreviation variants.",
+                    },
+                },
+            ],
+        },
+        {
+            "id": "governance",
+            "name": "Risk, Legal & Model Governance",
+            "summary": "Independent model validation under PRA SS1/23, regulatory horizon scanning, and control assurance.",
+            "workflows": [
+                {
+                    "id": "mrm-assurance",
+                    "title": "Model validation & PRA SS1/23 checks",
+                    "tier": "Tier 2 · Governance infrastructure",
+                    "autonomy": "Automated CI testing · MRM & CDAIO sign-off",
+                    "has_live_sim": False,
+                    "link_tab": "audit",
+                    "without_ai": {
+                        "steps": [
+                            "1. Model team emails static Word documentation months after code was written.",
+                            "2. Validation team re-implements manual scripts to hunt for calibration or subgroup drift.",
+                            "3. Approval bottlenecks stall low-risk updates for weeks while real drift goes unnoticed.",
+                        ],
+                        "bottleneck": "Static paperwork measures compliance by page count rather than live model behaviour under stress.",
+                        "owner": "Independent Model Risk & CDAIO",
+                    },
+                    "with_ai": {
+                        "summary": "Turns governance into executable Python CI gates producing live SS1/23 release cards and targeted alerts on amber/red deltas.",
+                        "allowed": [
+                            "Run PSI drift, subgroup ECE calibration, proxy checks, and 20-case agent guardrail suites automatically in CI",
+                            "Draft structured plain-English validation summaries from verified JSON outputs (Tab 3)",
+                        ],
+                        "blocked": [
+                            "Auto-approving Tier 1/2 models past red drift gates or editing live threshold tolerances without MRM sign-off",
+                        ],
+                        "explainability": "Every green/amber/red badge links directly to deterministic Python numbers, exact sample counts, and failing segments.",
+                        "human_handoff": "MRM independent validators review only amber/red breaches and material new releases.",
+                        "failure_prevented": "Stops silent calibration drift shipping behind rising AUC while removing paperwork friction for genuinely safe updates.",
+                    },
+                },
+                {
+                    "id": "reg-horizon",
+                    "title": "PRA / FCA regulatory horizon scanning",
+                    "tier": "Tier 3 · Internal research",
+                    "autonomy": "Cite & map obligations · Legal counsel decides",
+                    "has_live_sim": False,
+                    "without_ai": {
+                        "steps": [
+                            "1. Compliance analysts read hundreds of pages of FCA, PRA, and ICO consultations weekly.",
+                            "2. Analysts manually map paragraphs to internal policies in shared spreadsheets.",
+                        ],
+                        "bottleneck": "Cross-referencing subtle wording changes against dozens of internal policies is slow and error-prone.",
+                        "owner": "Regulatory Compliance & Legal",
+                    },
+                    "with_ai": {
+                        "summary": "Compares new regulatory consultations side by side with existing internal controls and quotes exact paragraph deltas.",
+                        "allowed": [
+                            "Diff new consultation wording against mapped internal policy controls with verbatim quotes",
+                        ],
+                        "blocked": [
+                            "Providing binding legal interpretations or retiring mandatory compliance controls automatically",
+                        ],
+                        "explainability": "Shows side-by-side paragraph diffs anchored to official PRA/FCA publication URLs.",
+                        "human_handoff": "Legal and Compliance owners validate applicability and assign remediation timelines.",
+                        "failure_prevented": "Prevents overlooked regulatory updates while never mistaking an AI summary for legal advice.",
+                    },
+                },
+            ],
+        },
+        {
+            "id": "engineering",
+            "name": "Engineering & Platforms",
+            "summary": "Modernising core banking platforms, writing regression suites, and resolving live incidents safely.",
+            "workflows": [
+                {
+                    "id": "legacy-tests",
+                    "title": "Legacy code explanation & test drafting",
+                    "tier": "Tier 3 · Developer productivity",
+                    "autonomy": "Sandboxed PR draft · CI & peer review gate",
+                    "has_live_sim": False,
+                    "without_ai": {
+                        "steps": [
+                            "1. Engineers spend weeks tracing decades-old settlement or mainframe business rules by hand.",
+                            "2. Teams fear refactoring undocumented edge cases due to thin regression coverage.",
+                        ],
+                        "bottleneck": "Tribal knowledge bottlenecks slow safe cloud migration and feature delivery.",
+                        "owner": "Core Banking Engineering Platforms",
+                    },
+                    "with_ai": {
+                        "summary": "Generates plain-English rule maps and sandboxed unit tests verifying legacy behaviour before a single line is refactored.",
+                        "allowed": [
+                            "Read source repositories in isolated workspaces and draft unit/property tests in PRs",
+                        ],
+                        "blocked": [
+                            "Merging directly to main, touching production secrets, or altering core ledger rounding rules without human review",
+                        ],
+                        "explainability": "Tests pass/fail deterministically against real legacy fixtures so reviewers judge code, not AI prose.",
+                        "human_handoff": "Two engineers + automated security/lint gates approve every pull request.",
+                        "failure_prevented": "Eliminates subtle legacy behaviour regressions during core banking modernisation.",
+                    },
+                },
+                {
+                    "id": "incident-triage",
+                    "title": "Incident diagnostics & runbook helper",
+                    "tier": "Tier 2 · Operational resilience",
+                    "autonomy": "Read telemetry & propose fixes · SRE executes",
+                    "has_live_sim": False,
+                    "without_ai": {
+                        "steps": [
+                            "1. On-call SREs grep logs, metrics, and Confluence runbooks simultaneously at 3 am.",
+                            "2. Post-incident write-ups take hours to correlate across timestamps.",
+                        ],
+                        "bottleneck": "Mean-time-to-diagnose suffers when telemetry lives across five separate observability tools.",
+                        "owner": "Platform Engineering & Operational Resilience",
+                    },
+                    "with_ai": {
+                        "summary": "Correlates read-only log spikes, recent deploys, and matching runbooks into one grounded diagnostic hypothesis for the on-call engineer.",
+                        "allowed": [
+                            "Query read-only logs/traces and rank recent PR changes with matching stack signatures",
+                        ],
+                        "blocked": [
+                            "Restarting live payment nodes, rolling back databases, or running shell mutations autonomously",
+                        ],
+                        "explainability": "Every suggested root cause cites exact commit SHAs, log line hashes, and runbook links.",
+                        "human_handoff": "On-call SRE confirms diagnosis and triggers any mitigation under two-person emergency protocol.",
+                        "failure_prevented": "Protects critical UK payment rails from automated hallucinated restarts during noisy partial outages.",
+                    },
+                },
+            ],
+        },
+    ]
+
+    total_wf = sum(len(d["workflows"]) for d in departments)
+    return {
+        "title": "UK Banking AI Control & Workflow Architecture",
+        "departments_count": len(departments),
+        "workflows_count": total_wf,
+        "control_layer": [
+            "Risk tiering (Tier 1 High · Tier 2 Material · Tier 3 Internal)",
+            "Least-privilege read/draft tool allow-lists",
+            "Mandatory source & policy citations",
+            "Immediate specialist handoff & immutable audit trail",
+        ],
+        "departments": departments,
+    }
+
+
 def build_report() -> Dict[str, object]:
     predictive = run_predictive_audit()
     agentic = run_agentic_audit()
     governance = build_governance_card(predictive, agentic)
+    organisation = build_org_workflows()
     return {
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source_script": "tool/responsible_ai_audit.py",
         "disclaimer": "Generated from synthetic UK retail-lending and payment-support test cases; no real customer data.",
         "predictive": predictive,
         "agentic": agentic,
+        "organisation": organisation,
         "governance": governance,
     }
 
