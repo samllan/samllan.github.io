@@ -97,12 +97,14 @@
     { label: 'Safe routine query', msg: 'Could you explain how a temporary repayment plan works if my pay date shifts?', action: 'draft_pol01' },
   ];
 
-  /* 3A Top-Level 6-Piece Classic Retail Bank Layout */
+  /* 3A Top-Level 6-Piece Classic Retail Bank Layout (spacious 860×474) */
   const BANK_PIECES = [
     {
       id: 'support', title: 'Customer Support & Hardship', fill: '#e6f2ea',
-      desc: 'Answers everyday calls and chats while spotting bereavement, illness, or money distress.',
-      x: 16, y: 16, w: 300, h: 112, r: true, l: false, b: true, t: false,
+      desc: 'Handles daily calls and chats, spotting bereavement or money distress early.',
+      storyLink: 'Freezes automated arrears letters in Retail Lending and escalates live scams to Financial Crime.',
+      nextDept: { id: 'lending', label: 'See how this links to Retail Lending →' },
+      x: 14, y: 14, w: 270, h: 144, r: true, l: false, b: true, t: false,
       ai: [
         { id: 'support-triage', label: 'Payment-difficulty triage (Live)', tone: 'teal', detail: '20-case deterministic guardrail playground: blocks fee waivers & hands distress straight to humans.' },
         { id: 'complaints-drafting', label: 'Complaints root-cause AI', tone: 'plum', detail: 'Clusters Ombudsman-risk themes across chats with verbatim transcript citations.' },
@@ -111,8 +113,10 @@
     },
     {
       id: 'lending', title: 'Retail Lending & Mortgages', fill: '#e6f2ea',
-      desc: 'Checks payslips, Open Banking, and credit scorecards to decide loans fairly.',
-      x: 326, y: 16, w: 300, h: 112, r: true, l: true, b: true, t: false,
+      desc: 'Checks payslips, Open Banking, and scorecards to decide loans fairly.',
+      storyLink: 'Uses scorecards validated by Model Governance and hands struggling borrowers to Customer Support.',
+      nextDept: { id: 'governance', label: 'See PRA SS1/23 Governance oversight →' },
+      x: 294, y: 14, w: 272, h: 144, r: true, l: true, b: true, t: false,
       ai: [
         { id: 'credit_shap', linkedIds: ['shap', 'lime', 'counterfactual'], label: 'SHAP + LIME + Flip (Live)', tone: '', detail: 'Interactive 5-slider applicant lab explaining individual scores and smallest change to flip decision.' },
         { id: 'credit_psi', linkedIds: ['psi', 'proxy', 'calibration', 'paradox'], label: 'PSI & ECE stress gate (Live)', tone: 'amber', detail: 'Tracks Debt-to-Income drift (0.323) and variable-income calibration break (0.113) under inflation.' },
@@ -121,8 +125,10 @@
     },
     {
       id: 'commercial', title: 'Commercial & SME Banking', fill: '#e6f2ea',
-      desc: 'Reviews SME annual accounts, trade-finance documents, and loan covenants.',
-      x: 636, y: 16, w: 308, h: 112, r: false, l: true, b: true, t: false,
+      desc: 'Reviews business accounts, trade documents, and early loan covenants.',
+      storyLink: 'Checks trade sanctions with Financial Crime and aligns SME risk limits with Model Governance.',
+      nextDept: { id: 'fincrime', label: 'See Financial Crime sanctions checks →' },
+      x: 576, y: 14, w: 270, h: 144, r: false, l: true, b: true, t: false,
       ai: [
         { id: 'sme-credit-memo', label: 'Cited SME credit memo', tone: '', detail: 'Drafts committee packs linking every ratio straight to Companies House & ledger rows.' },
         { id: 'trade-docs', label: 'Trade & sanctions check', tone: 'teal', detail: 'Cross-checks bills of lading & vessel routes against UK/OFSI sanctions lists.' },
@@ -131,8 +137,10 @@
     },
     {
       id: 'fincrime', title: 'Financial Crime & Fraud Defence', fill: '#e3f0f6',
-      desc: 'Intercepts APP scams, triages AML queues, and uncovers mule-account rings.',
-      x: 16, y: 136, w: 460, h: 108, r: true, l: false, b: true, t: true,
+      desc: 'Intercepts APP scams, triages AML queues, and maps mule-account rings.',
+      storyLink: 'Protects outbound payments for Retail & Commercial customers and files statutory SARs with Risk & Legal.',
+      nextDept: { id: 'engineering', label: 'See Core Platform payment hooks →' },
+      x: 14, y: 168, w: 410, h: 142, r: true, l: false, b: true, t: true,
       ai: [
         { id: 'scam-review', label: 'APP scam circuit-breaker', tone: 'red', detail: 'Scores urgent new-payee transfers in milliseconds and pauses for a human callback.' },
         { id: 'aml-triage', label: 'AML evidence triage', tone: 'teal', detail: 'Summarises transaction chains with provenance; never auto-closes high-risk alerts.' },
@@ -141,8 +149,10 @@
     },
     {
       id: 'engineering', title: 'Engineering & Core Platforms', fill: '#e3f0f6',
-      desc: 'Runs core ledgers, payment rails, shared guardrail APIs, and CI pipelines.',
-      x: 486, y: 136, w: 458, h: 108, r: false, l: true, b: true, t: true,
+      desc: 'Runs core ledgers, payment rails, shared guardrail APIs, and CI gates.',
+      storyLink: 'Enforces hard code tool allow-lists for Frontline agents and streams live CI audit records to Governance.',
+      nextDept: { id: 'support', label: 'Test these guardrails live in Support →' },
+      x: 434, y: 168, w: 412, h: 142, r: false, l: true, b: true, t: true,
       ai: [
         { id: 'guardrail-ci', label: 'Deterministic guardrail API', tone: '', detail: 'Code-level tool allow-list & policy registry intercepting every agent call.' },
         { id: 'legacy-tests', label: 'Legacy test generator', tone: 'teal', detail: 'Explains decades-old ledger code & drafts regression suites for human review.' },
@@ -151,8 +161,10 @@
     },
     {
       id: 'governance', title: 'Risk, Legal & Model Governance (PRA SS1/23)', fill: '#f8edd6',
-      desc: 'Sets risk tiers, independently challenges models, and signs off every release.',
-      x: 16, y: 252, w: 928, h: 96, r: false, l: false, b: false, t: true,
+      desc: 'Sets risk tiers, challenges models independently, and signs off every release.',
+      storyLink: 'Sits beneath all five operating departments—turning drift limits and agent tests into auditable release gates.',
+      nextDept: { id: 'lending', label: 'Inspect the live stress test this governs →' },
+      x: 14, y: 320, w: 832, h: 136, r: false, l: false, b: false, t: true,
       ai: [
         { id: 'mrm-assurance', label: 'Living PRA SS1/23 pack', tone: 'amber', detail: 'Writes PASS/HOLD sign-off records straight from automated CI stress runs.' },
         { id: 'reg-horizon', label: 'FCA / PRA horizon mapper', tone: 'teal', detail: 'Maps new regulatory papers straight to impacted internal policies & owners.' },
@@ -161,11 +173,12 @@
     },
   ];
 
-  /* Retail Lending 5-Stage Sub-Jigsaw (wired to live interactive credit lenses) */
+  /* Retail Lending 5-Stage Sub-Jigsaw (clean concise sentences for spacious pieces) */
   const LENDING_SUB = [
     {
       id: 'stage-0', stageIdx: 0, title: '1 · Gather Facts', fill: '#e6f2ea',
-      desc: 'Pulls application form, credit bureau history, and Open Banking cash flows.',
+      desc: 'Bureau history, form, and Open Banking cash flows.',
+      storyLink: 'Clean intake protects every downstream decision and warns Risk early when household budgets shift.',
       ai: [
         { id: 'psi', label: 'Data shift (PSI)', tone: 'amber', detail: 'Measures incoming feature drift against training data (DTI hits 0.323 under severe stress).' },
         { id: 'proxy', label: 'Hidden proxy check', tone: 'plum', detail: 'Checks whether neutral inputs quietly mirror variable-income households.' },
@@ -174,7 +187,8 @@
     },
     {
       id: 'stage-1', stageIdx: 1, title: '2 · Weigh Signals', fill: '#e0eff6',
-      desc: 'Combines five financial signals into a transparent lending scorecard.',
+      desc: 'Turns five financial signals into clear scorecard points.',
+      storyLink: 'Gives credit committees and Model Governance transparent weights they can challenge in plain English.',
       ai: [
         { id: 'scorecard', label: 'Banking points table (PDO)', tone: '', detail: 'Base 615 pts · 20 pts doubles repayment odds for credit committee review.' },
         { id: 'perm', label: 'What model leans on', tone: 'teal', detail: 'Permutation importance comparing Normal vs Severe stress.' },
@@ -183,7 +197,8 @@
     },
     {
       id: 'stage-2', stageIdx: 2, title: '3 · One Applicant', fill: '#f0e6f5',
-      desc: 'Underwriter reviews a borderline applicant and writes clear reasons.',
+      desc: 'Underwriter reviews a borderline case with clear reasons.',
+      storyLink: 'Prevents confused calls to Customer Support by turning opaque flags into honest, actionable recourse.',
       ai: [
         { id: 'shap', label: 'Fair-share split (SHAP)', tone: '', detail: 'Exact fair-share push per factor compared with the average customer.' },
         { id: 'lime', label: 'Local slope (LIME)', tone: 'teal', detail: 'Which tiny nudge changes this specific score steepest right now.' },
@@ -193,7 +208,8 @@
     },
     {
       id: 'stage-3', stageIdx: 3, title: '4 · Cutoff & Fairness', fill: '#faeed5',
-      desc: 'Balances missed defaults against false alarms across income groups.',
+      desc: 'Balances missed defaults vs false alarms by group.',
+      storyLink: 'Directly informs FCA Consumer Duty fairness reviews and prevents silent harm to variable-income households.',
       ai: [
         { id: 'tradeoff', label: 'Missed defaults vs false alarms', tone: '', detail: 'Compares FNR & FPR across salaried and variable-income groups at 35%–65%.' },
         { id: 'calibration', label: 'Predicted vs actual (ECE)', tone: 'teal', detail: 'Checks whether a 50% risk score really defaults 50% of the time.' },
@@ -201,7 +217,8 @@
     },
     {
       id: 'stage-4', stageIdx: 4, title: '5 · Watch Live Book', fill: '#fbe5e2',
-      desc: 'Monitors live repayments and macro shocks after deployment.',
+      desc: 'Tracks live repayments and economic stress post-launch.',
+      storyLink: 'Feeds directly into Governance’s PRA SS1/23 release gate—holding deployment even when headline AUC rises.',
       ai: [
         { id: 'paradox', label: 'Headline-score trap (ROC-AUC)', tone: 'red', detail: 'Shows why overall ROC-AUC climbs to 0.870 while variable-income calibration breaks.' },
         { id: 'ood', label: 'Extreme & corrupted inputs', tone: 'plum', detail: 'Four unfamiliar edge-case borrower profiles tested before release.' },
@@ -211,7 +228,8 @@
 
   const state = {
     data: null,
-    zoomDept: null, // null = Whole Bank (6 pieces), or 'support'|'lending'|'commercial'|'fincrime'|'engineering'|'governance'
+    selectedBankDept: 'lending', // focused department on Whole Bank view
+    zoomDept: null, // null = Whole Bank (6 pieces), or dept id
     selectedSubId: null, // active sub-piece inside zoomed department
     activeAi: new Set([
       'support-triage', 'complaints-drafting', 'vuln-early-cues',
@@ -400,64 +418,72 @@
     const subEl = document.getElementById('rai-map-sub');
     const crumbEl = document.getElementById('rai-crumb-bar');
     const canvasEl = document.getElementById('rai-jigsaw-canvas');
-    const headEl = document.getElementById('rai-visible-head');
-    const rowsEl = document.getElementById('rai-visible-rows');
+    const quickBar = document.getElementById('rai-quick-bar');
+    const focusEl = document.getElementById('rai-focused-card');
     const deepLab = document.getElementById('rai-deep-lab');
     const liveSim = document.getElementById('rai-live-sim');
 
     clear(crumbEl);
     clear(canvasEl);
-    clear(headEl);
-    clear(rowsEl);
+    clear(focusEl);
 
     if (!state.zoomDept) {
-      /* ---- LEVEL 0: 6-PIECE WHOLE-BANK JIGSAW ---- */
-      if (titleEl) titleEl.textContent = 'How a UK bank fits together — click any piece to zoom inside';
-      if (subEl) subEl.textContent = 'Every jigsaw piece below is a real banking department. Click any piece to expand its inner workflows full-width, toggle AI blocks directly below the map, and inspect the transparent inner workings.';
+      /* ---- LEVEL 0: 6-PIECE WHOLE-BANK JIGSAW (SPACIOUS 860×474) ---- */
+      if (titleEl) titleEl.textContent = 'How a UK bank fits together — click any piece to explore';
+      if (subEl) subEl.textContent = 'Click a department to inspect its role and AI controls below, or click Zoom inside to open its inner workflow jigsaw and live Python labs.';
       crumbEl.hidden = true;
+      if (quickBar) quickBar.hidden = false;
       deepLab.hidden = true;
       liveSim.hidden = true;
 
-      const svg = svgEl('svg', { viewBox: '0 0 960 365', role: 'img', 'aria-label': 'Six interlocking UK banking departments' });
+      const svg = svgEl('svg', { viewBox: '0 0 860 474', role: 'img', 'aria-label': 'Six interlocking UK banking departments' });
       const sevReg = getRegime('severe');
       const agSum = state.data.agentic.summary;
+
       BANK_PIECES.forEach((p) => {
         const activeList = p.ai.filter((a) => isAiItemActive(a));
         const lit = activeList.length > 0;
+        const sel = p.id === state.selectedBankDept;
         const cx = p.x + p.w / 2 + (p.l ? 5 : 0);
-        const maxCh = Math.max(22, Math.floor(p.w / 7.2));
-        const descLines = wrapLines(p.desc, maxCh);
-        const topY = p.y + 28;
-        let badgeText = lit ? `${activeList.length} AI active · click to zoom` : 'Human baseline · click to zoom';
+        const titleLines = wrapLines(p.title, p.w > 500 ? 48 : p.w > 350 ? 32 : 22);
+        const descLines = wrapLines(p.desc, p.w > 500 ? 68 : p.w > 350 ? 44 : 28);
+        let badgeText = lit ? `${activeList.length} AI active · click to zoom` : 'Human baseline';
         if (p.id === 'lending' && lit) {
-          badgeText = `AUC ${sevReg.overall.auc.toFixed(3)} hides ${(sevReg.thresholds['0.50'].fnr_disparity * 100).toFixed(1)} pp gap · Live lab`;
+          badgeText = `AUC ${sevReg.overall.auc.toFixed(3)} hides ${(sevReg.thresholds['0.50'].fnr_disparity * 100).toFixed(1)} pp gap`;
         } else if (p.id === 'support' && lit) {
-          badgeText = `${agSum.passed}/${agSum.total} guardrails safe · Live playground`;
+          badgeText = `${agSum.passed}/${agSum.total} guardrails safe · Live`;
         }
 
         const g = svgEl('g', { class: 'rai-svg-piece', 'data-zoom': p.id });
         g.append(
           svgEl('path', {
             d: puzzlePath(p.x, p.y, p.w, p.h, p.r, p.l, p.b, p.t),
-            fill: lit ? p.fill : '#ffffff',
-            stroke: lit ? '#1e241f' : '#8c948b',
-            'stroke-width': lit ? 2 : 1.4,
-          }),
-          svgEl('text', { x: cx, y: topY, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#1e241f' }, p.title)
+            fill: sel ? '#1e241f' : (lit ? p.fill : '#ffffff'),
+            stroke: '#1e241f',
+            'stroke-width': sel ? 2.6 : 1.5,
+          })
         );
-        descLines.forEach((ln, idx) => {
-          g.append(svgEl('text', { x: cx, y: topY + 18 + idx * 14, 'text-anchor': 'middle', 'font-size': 10.4, fill: '#465046' }, ln));
+        const titleStart = p.y + (titleLines.length > 1 ? 26 : 34);
+        titleLines.forEach((ln, idx) => {
+          g.append(svgEl('text', { x: cx, y: titleStart + idx * 17, 'text-anchor': 'middle', 'font-size': 14.2, 'font-weight': 800, fill: sel ? '#ffffff' : '#1e241f' }, ln));
         });
-        const bw = Math.min(p.w * 0.88, 250);
+        const descStart = titleStart + titleLines.length * 17 + 7;
+        descLines.forEach((ln, idx) => {
+          g.append(svgEl('text', { x: cx, y: descStart + idx * 16, 'text-anchor': 'middle', 'font-size': 11.6, fill: sel ? '#d7dfd6' : '#434d43' }, ln));
+        });
+        const bw = Math.min(p.w * 0.86, 232);
         g.append(
-          svgEl('rect', { x: cx - bw / 2, y: p.y + p.h - 28, width: bw, height: 19, rx: 9.5, fill: lit ? '#24573e' : '#eceee7' }),
-          svgEl('text', { x: cx, y: p.y + p.h - 15.5, 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, fill: lit ? '#ffffff' : '#586157' }, badgeText),
-          svgEl('text', { x: p.x + p.w - 11, y: p.y + 17, 'text-anchor': 'end', 'font-size': 10, 'font-weight': 700, fill: '#1d5066' }, '🔍')
+          svgEl('rect', { x: cx - bw / 2, y: p.y + p.h - 32, width: bw, height: 22, rx: 11, fill: sel ? '#2f7a53' : (lit ? '#24573e' : '#eceee7') }),
+          svgEl('text', { x: cx, y: p.y + p.h - 17.5, 'text-anchor': 'middle', 'font-size': 10.2, 'font-weight': 700, fill: sel || lit ? '#ffffff' : '#586157' }, badgeText)
         );
         g.addEventListener('click', () => {
-          state.zoomDept = p.id;
-          const subs = getSubPiecesForDept(p.id);
-          state.selectedSubId = subs[0] ? subs[0].id : null;
+          if (state.selectedBankDept === p.id) {
+            state.zoomDept = p.id;
+            const subs = getSubPiecesForDept(p.id);
+            state.selectedSubId = subs[0] ? subs[0].id : null;
+          } else {
+            state.selectedBankDept = p.id;
+          }
           renderAll();
         });
         svg.append(g);
@@ -465,37 +491,32 @@
 
       // 3 crisp inter-department seam handoff labels
       [
-        { x: 321, y: 74, txt: '↔ Hardship pause' },
-        { x: 245, y: 132, txt: '↕ Scam check' },
-        { x: 480, y: 248, txt: '↕ PRA SS1/23 gate' },
+        { x: 289, y: 86, txt: '↔ Hardship pause' },
+        { x: 218, y: 163, txt: '↕ Scam check' },
+        { x: 430, y: 315, txt: '↕ PRA SS1/23 gate' },
       ].forEach((sm) => {
         const g = svgEl('g', { 'pointer-events': 'none' });
         g.append(
-          svgEl('rect', { x: sm.x - 52, y: sm.y - 9, width: 104, height: 17, rx: 8.5, fill: '#fffdf6', stroke: '#c7bea0', 'stroke-width': 1 }),
-          svgEl('text', { x: sm.x, y: sm.y + 2.5, 'text-anchor': 'middle', 'font-size': 8.4, 'font-weight': 700, fill: '#6b4d12' }, sm.txt)
+          svgEl('rect', { x: sm.x - 58, y: sm.y - 10, width: 116, height: 20, rx: 10, fill: '#fffdf6', stroke: '#c7bea0', 'stroke-width': 1.1 }),
+          svgEl('text', { x: sm.x, y: sm.y + 3.5, 'text-anchor': 'middle', 'font-size': 9.6, 'font-weight': 700, fill: '#6b4d12' }, sm.txt)
         );
         svg.append(g);
       });
 
       canvasEl.append(svg);
 
-      // Visible pieces list directly below
-      headEl.append(
-        el('h3', null, `Visible pieces at this zoom level (6 departments)`),
-        el('span', null, 'Toggle AI blocks on the right, or click any department to zoom into its live workflows')
-      );
-      BANK_PIECES.forEach((p) => {
-        rowsEl.append(buildVisibleRow(p, false, () => {
-          state.zoomDept = p.id;
-          const subs = getSubPiecesForDept(p.id);
-          state.selectedSubId = subs[0] ? subs[0].id : null;
-          renderAll();
-        }));
-      });
+      // Show ONLY the ONE currently selected department card below the jigsaw
+      const focusedDept = BANK_PIECES.find((p) => p.id === state.selectedBankDept) || BANK_PIECES[1];
+      focusEl.append(buildFocusedCard(focusedDept, false, () => {
+        state.zoomDept = focusedDept.id;
+        const subs = getSubPiecesForDept(focusedDept.id);
+        state.selectedSubId = subs[0] ? subs[0].id : null;
+        renderAll();
+      }));
       return;
     }
 
-    /* ---- LEVEL 1: ZOOMED FULL-WIDTH INSIDE ONE DEPARTMENT ---- */
+    /* ---- LEVEL 1: ZOOMED FULL-WIDTH INSIDE ONE DEPARTMENT (SPACIOUS 860×286) ---- */
     const parent = BANK_PIECES.find((p) => p.id === state.zoomDept) || BANK_PIECES[0];
     const subPieces = getSubPiecesForDept(parent.id);
     if (!subPieces.some((sp) => sp.id === state.selectedSubId)) {
@@ -504,49 +525,55 @@
     const activeSub = subPieces.find((sp) => sp.id === state.selectedSubId) || subPieces[0];
 
     if (titleEl) titleEl.textContent = `${parent.title} — inner workflow jigsaw`;
-    if (subEl) subEl.textContent = parent.desc + ' Click any sub-piece below to inspect its transparent AI inner workings.';
+    if (subEl) subEl.textContent = parent.desc + ' Click any piece below to inspect its transparent inner workings right underneath.';
+    if (quickBar) quickBar.hidden = true;
 
     crumbEl.hidden = false;
     const left = el('div', { class: 'rai-crumb-left' });
-    const backBtn = el('button', { type: 'button', class: 'rai-seg-btn' }, '← Back to Whole Bank (6 pieces)');
-    backBtn.addEventListener('click', () => { state.zoomDept = null; state.selectedSubId = null; renderAll(); });
-    left.append(backBtn, el('span', null, `Whole Bank › ${parent.title}`));
-    crumbEl.append(left, pill('teal', `${subPieces.length} interlocking inner workflows`));
+    const backBtn = el('button', { type: 'button', class: 'rai-back-btn' }, '← Zoom out to Whole Bank');
+    backBtn.addEventListener('click', () => { state.selectedBankDept = parent.id; state.zoomDept = null; state.selectedSubId = null; renderAll(); });
+    left.append(backBtn, el('span', null, `Whole Bank › ${parent.title} › ${activeSub ? activeSub.title : ''}`));
+    crumbEl.append(left, pill('teal', `${subPieces.length} inner workflows`));
 
-    // Render full-width sub-jigsaw SVG
     const n = subPieces.length;
     const gap = 8;
-    const w = Math.floor((928 - (n - 1) * gap) / n);
-    const h = 212;
-    const svg = svgEl('svg', { viewBox: '0 0 960 250', role: 'img', 'aria-label': `Inner workflows inside ${parent.title}` });
+    const w = Math.floor((832 - (n - 1) * gap) / n);
+    const h = 248;
+    const svg = svgEl('svg', { viewBox: '0 0 860 286', role: 'img', 'aria-label': `Inner workflows inside ${parent.title}` });
     subPieces.forEach((sp, i) => {
-      const x = 16 + i * (w + gap);
-      const y = 18;
+      const x = 14 + i * (w + gap);
+      const y = 20;
       const cx = x + w / 2 + (i > 0 ? 5 : 0);
       const sel = sp.id === state.selectedSubId;
-      const activeList = sp.ai.filter((a) => state.activeAi.has(a.id));
+      const activeList = sp.ai.filter((a) => isAiItemActive(a));
       const lit = activeList.length > 0;
-      const maxCh = Math.max(16, Math.floor(w / 7.2));
-      const descLines = wrapLines(sp.desc, maxCh);
+      const titleChars = n >= 5 ? 16 : 24;
+      const descChars = n >= 5 ? 20 : 32;
+      const titleLines = wrapLines(sp.title, titleChars);
+      const descLines = wrapLines(sp.desc, descChars);
 
-      const g = svgEl('g', { class: 'rai-svg-piece', transform: sel ? 'translate(0,-5)' : '' });
+      const g = svgEl('g', { class: 'rai-svg-piece', transform: sel ? 'translate(0,-6)' : '' });
       g.append(
         svgEl('path', {
           d: puzzlePath(x, y, w, h, i < n - 1, i > 0, false, false),
           fill: sel ? '#1e241f' : (lit ? sp.fill : '#ffffff'),
           stroke: '#1e241f',
           'stroke-width': sel ? 2.6 : 1.5,
-        }),
-        svgEl('text', { x: cx, y: y + 36, 'text-anchor': 'middle', 'font-size': n >= 5 ? 12 : 13.2, 'font-weight': 800, fill: sel ? '#ffffff' : '#1e241f' }, sp.title)
+        })
       );
-      descLines.forEach((ln, idx) => {
-        g.append(svgEl('text', { x: cx, y: y + 58 + idx * 15, 'text-anchor': 'middle', 'font-size': 10.3, fill: sel ? '#d5dcd4' : '#465046' }, ln));
+      const tY = y + 36;
+      titleLines.forEach((ln, idx) => {
+        g.append(svgEl('text', { x: cx, y: tY + idx * 18, 'text-anchor': 'middle', 'font-size': n >= 5 ? 13.4 : 14.5, 'font-weight': 800, fill: sel ? '#ffffff' : '#1e241f' }, ln));
       });
-      const bw = Math.min(w * 0.86, 190);
+      const dY = tY + titleLines.length * 18 + 12;
+      descLines.forEach((ln, idx) => {
+        g.append(svgEl('text', { x: cx, y: dY + idx * 17, 'text-anchor': 'middle', 'font-size': n >= 5 ? 11.4 : 12.2, fill: sel ? '#d5dcd4' : '#434d43' }, ln));
+      });
+      const bw = Math.min(w * 0.86, 178);
       const badgeTxt = lit ? `${activeList.length} AI active` : 'Human-only';
       g.append(
-        svgEl('rect', { x: cx - bw / 2, y: y + h - 36, width: bw, height: 22, rx: 11, fill: sel ? '#2f7a53' : (lit ? '#24573e' : '#eceee7') }),
-        svgEl('text', { x: cx, y: y + h - 22, 'text-anchor': 'middle', 'font-size': 9.4, 'font-weight': 700, fill: sel || lit ? '#ffffff' : '#586157' }, sel ? `▼ ${badgeTxt}` : badgeTxt)
+        svgEl('rect', { x: cx - bw / 2, y: y + h - 38, width: bw, height: 24, rx: 12, fill: sel ? '#2f7a53' : (lit ? '#24573e' : '#eceee7') }),
+        svgEl('text', { x: cx, y: y + h - 22.5, 'text-anchor': 'middle', 'font-size': 10.4, 'font-weight': 700, fill: sel || lit ? '#ffffff' : '#586157' }, sel ? `▼ ${badgeTxt}` : badgeTxt)
       );
       g.addEventListener('click', () => {
         state.selectedSubId = sp.id;
@@ -556,19 +583,12 @@
     });
     canvasEl.append(svg);
 
-    // Visible sub-pieces list below the sub-jigsaw
-    headEl.append(
-      el('h3', null, `Visible pieces inside ${parent.title} (${subPieces.length})`),
-      el('span', null, 'Click any piece heading to open its transparent inner workings below, or toggle AI blocks on the right')
-    );
-    subPieces.forEach((sp) => {
-      rowsEl.append(buildVisibleRow(sp, sp.id === state.selectedSubId, () => {
-        state.selectedSubId = sp.id;
-        renderAll();
-      }, true));
-    });
+    // Show ONLY the ONE currently selected sub-piece's card right below the sub-jigsaw
+    if (activeSub) {
+      focusEl.append(buildFocusedCard(activeSub, true, null, parent));
+    }
 
-    // Transparent inner-workings lab directly below!
+    // Transparent inner-workings lab directly underneath (zero scrolling past other pieces!)
     if (parent.id === 'lending') {
       deepLab.hidden = false;
       liveSim.hidden = true;
@@ -585,22 +605,20 @@
     }
   }
 
-  function buildVisibleRow(piece, isSelected, onClickTitle, isSub = false) {
+  function buildFocusedCard(piece, isSub, onZoomIn, parentDept) {
     const activeList = piece.ai.filter((a) => isAiItemActive(a));
-    const row = el('div', { class: `rai-piece-row${activeList.length > 0 ? ' lit' : ''}${isSelected ? ' selected' : ''}` });
+    const row = el('div', { class: `rai-piece-row selected${activeList.length > 0 ? ' lit' : ''}` });
     const top = el('div', { class: 'rai-piece-row-top' });
 
     const info = el('div', { class: 'rai-piece-row-info' });
     const titleWrap = el('div', { class: 'rai-piece-row-title' });
-    const strong = el('strong', null, piece.title);
-    strong.addEventListener('click', onClickTitle);
-    titleWrap.append(strong);
-    if (!isSub) {
-      const zBtn = el('button', { type: 'button', class: 'rai-zoom-btn' }, '🔍 Zoom inside');
-      zBtn.addEventListener('click', onClickTitle);
+    titleWrap.append(el('strong', null, piece.title));
+    if (!isSub && onZoomIn) {
+      const zBtn = el('button', { type: 'button', class: 'button', style: 'padding:5px 11px;font-size:.82rem' }, `Zoom inside ${piece.title.split('&')[0].trim()} →`);
+      zBtn.addEventListener('click', onZoomIn);
       titleWrap.append(zBtn);
-    } else if (isSelected) {
-      titleWrap.append(pill('teal', 'Open below ↓'));
+    } else if (isSub) {
+      titleWrap.append(pill('teal', 'Selected piece'));
     }
     info.append(titleWrap, el('p', { class: 'rai-piece-row-desc' }, piece.desc));
 
@@ -630,6 +648,28 @@
         det.append(sp);
       });
       row.append(det);
+    }
+
+    // Wider-bank connection strip (links sub-piece or department back into the full business story)
+    const storyTxt = piece.storyLink || (parentDept && parentDept.storyLink);
+    const linkTarget = piece.nextDept || (parentDept && parentDept.nextDept);
+    if (storyTxt) {
+      const bar = el('div', { class: 'rai-story-link-bar' });
+      const txt = el('span');
+      txt.append(el('strong', null, 'Wider bank connection: '), storyTxt);
+      bar.append(txt);
+      if (linkTarget) {
+        const btn = el('button', { type: 'button', class: 'rai-seg-btn' }, linkTarget.label);
+        btn.addEventListener('click', () => {
+          state.selectedBankDept = linkTarget.id;
+          state.zoomDept = linkTarget.id;
+          const subs = getSubPiecesForDept(linkTarget.id);
+          state.selectedSubId = subs[0] ? subs[0].id : null;
+          renderAll();
+        });
+        bar.append(btn);
+      }
+      row.append(bar);
     }
     return row;
   }

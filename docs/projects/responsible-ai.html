@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Credit risk &amp; banking AI agents — Samuel Llanwarne</title><meta name="description" content="Interactive credit lending workflow and six-department bank map showing traditional logic first, then explainable AI and guardrails.">
-<link rel="stylesheet" href="../style.css?v=53e3f51b03"><link rel="stylesheet" href="../responsible-ai.css?v=0081cd2e9c"></head><body><a class="skip" href="#main">Skip to content</a>
+<link rel="stylesheet" href="../style.css?v=53e3f51b03"><link rel="stylesheet" href="../responsible-ai.css?v=f8d8417b90"></head><body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project">
 <a class="back" href="../index.html#work">← All work</a>
 <div class="project-intro">
@@ -24,20 +24,23 @@
 
   <div class="rai-panel-head">
     <div>
-      <h2 id="rai-map-title">How a UK bank fits together — click any piece to zoom inside</h2>
-      <p id="rai-map-sub">Every jigsaw piece below is a real banking department. Click any piece to expand its inner workflows full-width, toggle individual AI blocks below the map, and inspect the live transparent inner workings.</p>
-    </div>
-    <div class="rai-quick-jumps">
-      <button type="button" class="rai-seg-btn" id="rai-jump-lending">See how AUC 0.870 hides a 22.1 pp gap →</button>
-      <button type="button" class="rai-seg-btn" id="rai-jump-support">Try breaking 4 agent guardrails →</button>
+      <h2 id="rai-map-title">How a UK bank fits together — click any piece to explore</h2>
+      <p id="rai-map-sub">Click any department piece to see its role and AI controls below, or zoom inside to explore its inner workflows and live Python labs.</p>
     </div>
   </div>
 
   <div id="rai-crumb-bar" class="rai-crumb-bar" hidden></div>
   <div id="rai-jigsaw-canvas" class="rai-jigsaw-canvas" aria-label="Interactive interlocking banking jigsaw"></div>
 
-  <div id="rai-visible-head" class="rai-visible-head"></div>
-  <div id="rai-visible-rows" class="rai-visible-rows"></div>
+  <div id="rai-quick-bar" class="rai-quick-bar">
+    <span>Jump straight to a live interactive lab:</span>
+    <div class="rai-quick-jumps">
+      <button type="button" class="rai-seg-btn" id="rai-jump-lending">Credit stress test (how a rising score hides risk) →</button>
+      <button type="button" class="rai-seg-btn" id="rai-jump-support">Support guardrails (try breaking 4 safety rules) →</button>
+    </div>
+  </div>
+
+  <div id="rai-focused-card" class="rai-focused-card" aria-live="polite"></div>
 
   <section id="rai-deep-lab" class="rai-deep-lab" hidden aria-live="polite">
     <div id="rai-deep-head" class="rai-deep-head"></div>
@@ -139,4 +142,4 @@
 </div>
 
 <section class="project-resources"><h2>Code &amp; further reading</h2><ul><li><a href="https://github.com/samllan/samllan.github.io/blob/main/tool/responsible_ai_audit.py">Audit engine (Python)</a></li><li><a href="https://github.com/samllan/samllan.github.io/blob/main/tool/test_responsible_ai.py">Automated guardrail tests</a></li></ul></section>
-</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../responsible-ai.js?v=e80584b99c" defer></script></body></html>
+</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../responsible-ai.js?v=132932dc5e" defer></script></body></html>

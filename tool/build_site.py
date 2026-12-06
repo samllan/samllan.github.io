@@ -325,20 +325,23 @@ def responsible_ai_workbench():
 
   <div class="rai-panel-head">
     <div>
-      <h2 id="rai-map-title">How a UK bank fits together — click any piece to zoom inside</h2>
-      <p id="rai-map-sub">Every jigsaw piece below is a real banking department. Click any piece to expand its inner workflows full-width, toggle individual AI blocks below the map, and inspect the live transparent inner workings.</p>
-    </div>
-    <div class="rai-quick-jumps">
-      <button type="button" class="rai-seg-btn" id="rai-jump-lending">See how AUC 0.870 hides a 22.1 pp gap →</button>
-      <button type="button" class="rai-seg-btn" id="rai-jump-support">Try breaking 4 agent guardrails →</button>
+      <h2 id="rai-map-title">How a UK bank fits together — click any piece to explore</h2>
+      <p id="rai-map-sub">Click any department piece to see its role and AI controls below, or zoom inside to explore its inner workflows and live Python labs.</p>
     </div>
   </div>
 
   <div id="rai-crumb-bar" class="rai-crumb-bar" hidden></div>
   <div id="rai-jigsaw-canvas" class="rai-jigsaw-canvas" aria-label="Interactive interlocking banking jigsaw"></div>
 
-  <div id="rai-visible-head" class="rai-visible-head"></div>
-  <div id="rai-visible-rows" class="rai-visible-rows"></div>
+  <div id="rai-quick-bar" class="rai-quick-bar">
+    <span>Jump straight to a live interactive lab:</span>
+    <div class="rai-quick-jumps">
+      <button type="button" class="rai-seg-btn" id="rai-jump-lending">Credit stress test (how a rising score hides risk) →</button>
+      <button type="button" class="rai-seg-btn" id="rai-jump-support">Support guardrails (try breaking 4 safety rules) →</button>
+    </div>
+  </div>
+
+  <div id="rai-focused-card" class="rai-focused-card" aria-live="polite"></div>
 
   <section id="rai-deep-lab" class="rai-deep-lab" hidden aria-live="polite">
     <div id="rai-deep-head" class="rai-deep-head"></div>

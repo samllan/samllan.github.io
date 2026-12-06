@@ -988,3 +988,25 @@ button.rai-term:hover, button.rai-term:focus-visible {
 @media (max-width: 720px) {
   .rai-mini-proof-grid { grid-template-columns: 1fr; }
 }
+
+/* Clean below-jigsaw quick-jump strip, prominent back bar & single focused card */
+.rai-quick-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+  margin: -4px 0 16px; padding: 9px 12px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  font-size: .82rem; color: var(--muted);
+}
+.rai-back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 13px; border-radius: 5px;
+  border: 1.5px solid var(--ink); background: var(--ink); color: #fff;
+  font-size: .84rem; font-weight: 650; cursor: pointer;
+}
+.rai-back-btn:hover { background: #313b33; color: #fff; }
+.rai-focused-card { margin-bottom: 16px; }
+.rai-story-link-bar {
+  margin-top: 10px; padding-top: 9px; border-top: 1px dashed #cfd6cc;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: .82rem; color: var(--muted);
+}
+.rai-story-link-bar strong { color: var(--rai-teal); }
