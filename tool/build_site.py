@@ -324,17 +324,20 @@ def responsible_ai_workbench():
     <button type="button" class="tab-btn" role="tab" data-main-tab="org" aria-selected="false">2 · AI agents across the bank</button>
   </div>
 
-  <!-- TAB 1: CREDIT LENDING JIGSAW + MULTI-LENS EXPLAINABILITY -->
+  <!-- TAB 1: CREDIT LENDING JIGSAW + PER-JUNCTURE AI LENSES -->
   <div data-tab-panel="credit">
     <div class="rai-panel-head">
       <div>
-        <h2>How a bank lends money — and where explainability shines a light</h2>
-        <p>Start with the five-stage lending workflow <strong>without AI</strong>, then switch <strong>AI &amp; explainability overlays ON</strong> to toggle multiple inspection methods at every stage.</p>
+        <h2>How a bank lends money — click any stage to apply AI &amp; explainability</h2>
+        <p>Every piece below is a real step in retail lending. Select any stage to see how it works without AI, then apply or remove individual explainability lenses and guardrails directly on that step.</p>
       </div>
-      <div id="rai-credit-mode-bar" class="rai-mode-bar"></div>
+      <div id="rai-credit-status-bar" class="rai-status-bar"></div>
     </div>
 
-    <div id="rai-credit-jigsaw" class="rai-jigsaw-flow" role="tablist" aria-label="Five stages of retail credit lending"></div>
+    <div class="rai-jigsaw-wrap">
+      <div id="rai-credit-jigsaw" class="rai-jigsaw-flow" role="tablist" aria-label="Five stages of retail credit lending"></div>
+      <div class="rai-feedback-loop" aria-hidden="true"><span>↺ Live repayments, arrears &amp; economic shifts feed back into Stage 1 data &amp; Stage 2 scorecard weights</span></div>
+    </div>
 
     <div id="rai-stage-workspace" class="rai-stage-workspace">
       <section id="rai-traditional-box" class="rai-traditional-box" aria-label="How the bank works here without AI"></section>
@@ -351,14 +354,14 @@ def responsible_ai_workbench():
     </div>
   </div>
 
-  <!-- TAB 2: SIX-DEPARTMENT BANK JIGSAW + 18 BOUNDED AI WORKFLOWS + LIVE 20-CASE SIM -->
+  <!-- TAB 2: WHOLE-BANK INTERLOCKING JIGSAW + 18 APPLY-ABLE AI WORKFLOWS -->
   <div data-tab-panel="org" hidden>
     <div class="rai-panel-head">
       <div>
-        <h2>How a whole bank fits together — and where bounded AI agents help safely</h2>
-        <p>See how six banking departments connect <strong>without AI</strong>, then switch <strong>AI agents &amp; guardrails ON</strong> to inspect eighteen real workflows and test live code guardrails.</p>
+        <h2>How a whole bank fits together — click any department to apply bounded AI</h2>
+        <p>Explore how six banking departments connect in everyday operations, then click any department to apply individual AI agents, explainability hooks, and hard code guardrails to its workflows.</p>
       </div>
-      <div id="rai-org-mode-bar" class="rai-mode-bar"></div>
+      <div id="rai-org-status-bar" class="rai-status-bar"></div>
     </div>
 
     <div id="rai-bank-jigsaw" class="rai-bank-jigsaw" aria-label="Interlocking banking organisation map"></div>

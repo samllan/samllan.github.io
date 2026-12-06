@@ -11,37 +11,37 @@
   ];
 
   const STAGE_SHORT = [
-    { step: '1', label: 'Facts & data' },
-    { step: '2', label: 'Signals & weights' },
-    { step: '3', label: 'One applicant' },
-    { step: '4', label: 'Cutoff & fairness' },
-    { step: '5', label: 'Live stress' },
+    { step: '1', label: 'Gather customer facts', base: 'Bureau, Open Banking & form' },
+    { step: '2', label: 'Weigh risk signals', base: 'Credit policy & scorecard' },
+    { step: '3', label: 'Judge one applicant', base: 'Underwriter case file' },
+    { step: '4', label: 'Set lending cutoff', base: 'Committee threshold & fairness' },
+    { step: '5', label: 'Watch the live book', base: 'Portfolio & economic stress' },
   ];
 
   const STAGE_LENSES = [
     [
-      { id: 'psi', title: 'Data shift (PSI)', sub: 'Check whether incoming customer numbers drifted', color: 'c-teal' },
-      { id: 'proxy', title: 'Hidden proxy check', sub: 'Spot inputs quietly mirroring income type', color: 'c-plum' },
-      { id: 'ood_early', title: 'Edge-case shield (OOD)', sub: 'Catch corrupted or extreme inputs before scoring', color: 'c-amber' },
+      { id: 'psi', short: 'PSI', title: 'Data shift (PSI)', sub: 'Check whether incoming customer numbers drifted', color: 'c-teal' },
+      { id: 'proxy', short: 'Proxy', title: 'Hidden proxy check', sub: 'Spot inputs quietly mirroring income type', color: 'c-plum' },
+      { id: 'ood_early', short: 'OOD', title: 'Edge-case shield (OOD)', sub: 'Catch corrupted or extreme inputs before scoring', color: 'c-amber' },
     ],
     [
-      { id: 'scorecard', title: 'Banking points table (PDO)', sub: 'Translate model weights into plain risk points', color: '' },
-      { id: 'perm', title: 'What the model leans on (Importance)', sub: 'Rank which facts move predictions most', color: 'c-teal' },
-      { id: 'pdp', title: 'Direction sanity check (PDP)', sub: 'Verify every input moves risk the logical way', color: 'c-plum' },
+      { id: 'scorecard', short: 'PDO', title: 'Banking points table (PDO)', sub: 'Translate model weights into plain risk points', color: '' },
+      { id: 'perm', short: 'Weights', title: 'What the model leans on (Importance)', sub: 'Rank which facts move predictions most', color: 'c-teal' },
+      { id: 'pdp', short: 'PDP', title: 'Direction sanity check (PDP)', sub: 'Verify every input moves risk the logical way', color: 'c-plum' },
     ],
     [
-      { id: 'shap', title: 'Fair-share split (SHAP)', sub: 'How each fact pushes risk above or below average', color: '' },
-      { id: 'lime', title: 'Local slope (LIME)', sub: 'Which tiny nudge changes this score fastest right now', color: 'c-teal' },
-      { id: 'counterfactual', title: 'What would flip it (Counterfactual)', sub: 'Smallest real change needed to clear the cutoff', color: 'c-plum' },
-      { id: 'ablation', title: 'Hide a signal (Ablation)', sub: 'Remove inputs to test if the model relies on one', color: 'c-amber' },
+      { id: 'shap', short: 'SHAP', title: 'Fair-share split (SHAP)', sub: 'How each fact pushes risk above or below average', color: '' },
+      { id: 'lime', short: 'LIME', title: 'Local slope (LIME)', sub: 'Which tiny nudge changes this score fastest right now', color: 'c-teal' },
+      { id: 'counterfactual', short: 'Flip', title: 'What would flip it (Counterfactual)', sub: 'Smallest real change needed to clear the cutoff', color: 'c-plum' },
+      { id: 'ablation', short: 'Hide', title: 'Hide a signal (Ablation)', sub: 'Remove inputs to test if the model relies on one', color: 'c-amber' },
     ],
     [
-      { id: 'tradeoff', title: 'Missed defaults vs false alarms (FNR/FPR)', sub: 'Compare outcomes across salaried and variable-income groups', color: '' },
-      { id: 'calibration', title: 'Predicted vs actual (ECE curve)', sub: 'Check whether a 50% risk score really defaults 50% of the time', color: 'c-teal' },
+      { id: 'tradeoff', short: 'FNR/FPR', title: 'Missed defaults vs false alarms (FNR/FPR)', sub: 'Compare outcomes across salaried and variable-income groups', color: '' },
+      { id: 'calibration', short: 'ECE', title: 'Predicted vs actual (ECE curve)', sub: 'Check whether a 50% risk score really defaults 50% of the time', color: 'c-teal' },
     ],
     [
-      { id: 'paradox', title: 'The headline-score trap (ROC-AUC)', sub: 'Why overall ranking rises while one group breaks', color: 'c-amber' },
-      { id: 'ood', title: 'Extreme & corrupted inputs (OOD)', sub: 'Four unfamiliar edge cases tested before release', color: 'c-plum' },
+      { id: 'paradox', short: 'AUC trap', title: 'The headline-score trap (ROC-AUC)', sub: 'Why overall ranking rises while one group breaks', color: 'c-amber' },
+      { id: 'ood', short: 'OOD', title: 'Extreme & corrupted inputs (OOD)', sub: 'Four unfamiliar edge cases tested before release', color: 'c-plum' },
     ],
   ];
 
@@ -172,7 +172,6 @@
   const state = {
     data: null,
     mainTab: 'credit',
-    creditAiOverlay: true,
     stageIdx: 0,
     regimeKey: 'baseline',
     threshold: '0.50',
@@ -187,10 +186,9 @@
     applicantId: 'borderline',
     applicantFeatures: null,
     ablatedFeatures: new Set(),
-    orgAiOverlay: true,
     selectedDeptId: 'support',
     selectedWfId: 'support-triage',
-    wfAiOverrides: {},
+    wfAiEnabled: {},
     rules: { scope: true, policy: true, vuln: true, inject: true },
     category: 'all',
     selectedTraceId: null,
@@ -361,33 +359,31 @@
   }
 
   /* ===================================================================== */
-  /* TAB 1: CREDIT LENDING JIGSAW + MULTI-LENS EXPLAINABILITY              */
+  /* TAB 1: CREDIT LENDING JIGSAW + PER-JUNCTURE AI LENSES                 */
   /* ===================================================================== */
-  function renderCreditModeBar() {
-    const bar = document.getElementById('rai-credit-mode-bar');
+  function renderCreditStatusBar() {
+    const bar = document.getElementById('rai-credit-status-bar');
     if (!bar) return;
     clear(bar);
-    const sw = el('div', { class: 'rai-mode-switch', role: 'group', 'aria-label': 'Credit workflow layer' });
-    const btnOff = el('button', {
-      type: 'button',
-      class: 'rai-mode-opt',
-      'aria-pressed': !state.creditAiOverlay,
-    }, 'Baseline (no AI)');
-    const btnOn = el('button', {
-      type: 'button',
-      class: 'rai-mode-opt ai-opt',
-      'aria-pressed': state.creditAiOverlay,
-    }, 'Overlay AI & explainability');
-    btnOff.addEventListener('click', () => {
-      state.creditAiOverlay = false;
-      renderCreditTab();
-    });
-    btnOn.addEventListener('click', () => {
-      state.creditAiOverlay = true;
-      renderCreditTab();
-    });
-    sw.append(btnOff, btnOn);
-    bar.append(sw);
+    const total = STAGE_LENSES.reduce((acc, arr) => acc + arr.length, 0);
+    const active = STAGE_LENSES.reduce((acc, _arr, i) => acc + state.activeLenses[i].size, 0);
+    bar.append(el('span', { class: 'rai-status-count' }, `${active} / ${total} AI lenses applied`));
+    if (active < total) {
+      const btnAll = el('button', { type: 'button', class: 'rai-link-btn' }, 'Apply all');
+      btnAll.addEventListener('click', () => {
+        STAGE_LENSES.forEach((arr, i) => arr.forEach((l) => state.activeLenses[i].add(l.id)));
+        renderCreditTab();
+      });
+      bar.append(btnAll);
+    }
+    if (active > 0) {
+      const btnClear = el('button', { type: 'button', class: 'rai-link-btn' }, 'Clear all (baseline only)');
+      btnClear.addEventListener('click', () => {
+        STAGE_LENSES.forEach((_arr, i) => state.activeLenses[i].clear());
+        renderCreditTab();
+      });
+      bar.append(btnClear);
+    }
   }
 
   function renderCreditJigsaw() {
@@ -395,25 +391,27 @@
     if (!host) return;
     clear(host);
     const junctures = state.data.predictive.junctures;
-    junctures.forEach((j, idx) => {
+    junctures.forEach((_j, idx) => {
       const active = idx === state.stageIdx;
-      const lensCount = state.activeLenses[idx] ? state.activeLenses[idx].size : 0;
-      const totalLenses = STAGE_LENSES[idx].length;
-      const cls = `rai-jigsaw-piece tone-${idx}${state.creditAiOverlay ? ' ai-lit' : ''}`;
+      const activeSet = state.activeLenses[idx];
+      const hasAi = activeSet && activeSet.size > 0;
+      const cls = `rai-jigsaw-piece tone-${idx}${hasAi ? ' ai-lit' : ''}`;
       const btn = el('button', {
         type: 'button',
         class: cls,
         role: 'tab',
         'aria-selected': active ? 'true' : 'false',
       });
+      const dots = el('div', { class: 'rai-piece-dots' });
+      STAGE_LENSES[idx].forEach((l) => {
+        const on = activeSet.has(l.id);
+        dots.append(el('span', { class: `rai-piece-dot${on ? ' on' : ''}${l.color ? ' ' + l.color : ''}` }, l.short));
+      });
       btn.append(
         el('span', { class: 'rai-jigsaw-step' }, `Stage ${STAGE_SHORT[idx].step}`),
         el('span', { class: 'rai-jigsaw-title' }, STAGE_SHORT[idx].label),
-        el(
-          'span',
-          { class: 'rai-jigsaw-sub' },
-          state.creditAiOverlay ? `${lensCount}/${totalLenses} AI lenses ON` : 'Baseline banking step'
-        )
+        el('span', { class: 'rai-jigsaw-sub' }, STAGE_SHORT[idx].base),
+        dots
       );
       btn.addEventListener('click', () => {
         state.stageIdx = idx;
@@ -428,10 +426,11 @@
     if (!box) return;
     clear(box);
     const j = state.data.predictive.junctures[state.stageIdx];
+    const activeCount = state.activeLenses[state.stageIdx].size;
     const head = el('div', { class: 'rai-trad-head' });
     head.append(
       el('h3', null, `Stage ${j.step} · ${j.title}`),
-      pill(state.creditAiOverlay ? 'pass' : 'neutral', state.creditAiOverlay ? 'Baseline + AI lenses active' : 'Baseline without AI')
+      pill(activeCount > 0 ? 'pass' : 'neutral', activeCount > 0 ? `${activeCount} AI ${activeCount === 1 ? 'lens' : 'lenses'} applied` : 'Human baseline only')
     );
     const flow = el('div', { class: 'rai-trad-flow' });
     const c1 = el('div', { class: 'rai-trad-cell' });
@@ -448,25 +447,21 @@
     const bar = document.getElementById('rai-lens-bar');
     if (!bar) return;
     clear(bar);
-    if (!state.creditAiOverlay) {
-      bar.hidden = true;
-      return;
-    }
     bar.hidden = false;
     const lenses = STAGE_LENSES[state.stageIdx];
     const activeSet = state.activeLenses[state.stageIdx];
 
     const head = el('div', { class: 'rai-lens-head' });
-    head.append(el('strong', null, 'Toggle AI & explainability lenses for this stage'));
+    head.append(el('strong', null, 'Apply AI & explainability lenses to this stage'));
     const actions = el('div', { class: 'rai-seg-row' });
-    const allOn = el('button', { type: 'button', class: 'rai-seg-btn' }, 'All ON');
-    const allOff = el('button', { type: 'button', class: 'rai-seg-btn' }, 'Hide AI');
+    const allOn = el('button', { type: 'button', class: 'rai-seg-btn' }, 'Apply all here');
+    const allOff = el('button', { type: 'button', class: 'rai-seg-btn' }, 'Clear stage');
     allOn.addEventListener('click', () => {
       lenses.forEach((l) => activeSet.add(l.id));
       renderCreditTab();
     });
     allOff.addEventListener('click', () => {
-      state.creditAiOverlay = false;
+      activeSet.clear();
       renderCreditTab();
     });
     actions.append(allOn, allOff);
@@ -481,7 +476,7 @@
         'aria-pressed': on ? 'true' : 'false',
       });
       const top = el('div', { class: 'rai-lens-chip-top' });
-      top.append(el('span', null, l.title), pill(on ? 'pass' : 'neutral', on ? 'ON' : 'OFF'));
+      top.append(el('span', null, l.title), pill(on ? 'pass' : 'neutral', on ? 'APPLIED' : 'OFF'));
       chip.append(top, el('small', null, l.sub));
       chip.addEventListener('click', () => {
         if (activeSet.has(l.id)) activeSet.delete(l.id);
@@ -498,7 +493,7 @@
     if (!bar) return;
     clear(bar);
     const s = state.stageIdx;
-    if (!state.creditAiOverlay || s === 1 || s === 2) {
+    if (state.activeLenses[s].size === 0 || s === 1 || s === 2) {
       bar.hidden = true;
       return;
     }
@@ -1203,26 +1198,19 @@
     if (!host) return;
     clear(host);
 
-    if (!state.creditAiOverlay) {
-      const notice = el('div', { class: 'rai-plain-notice' });
-      notice.append(el('span', null, 'Viewing the traditional non-AI banking workflow. Switch AI & explainability overlays ON to inspect live charts, scorecards, SHAP/LIME, and stress tests at this stage.'));
-      const btn = el('button', { type: 'button', class: 'button' }, 'Overlay AI & explainability');
-      btn.addEventListener('click', () => {
-        state.creditAiOverlay = true;
-        renderCreditTab();
-      });
-      notice.append(btn);
-      host.append(notice);
-      return;
-    }
-
     const s = state.stageIdx;
     const active = state.activeLenses[s];
     const regime = getRegime(state.regimeKey);
 
     if (active.size === 0) {
       const notice = el('div', { class: 'rai-plain-notice' });
-      notice.append(el('span', null, 'All lenses are toggled off for this stage. Turn any lens ON above to inspect how AI audits this step.'));
+      notice.append(el('span', null, 'Viewing this stage as a traditional human-only banking step. Click any lens chip above (or apply all) to overlay AI explainability and guardrails here.'));
+      const btn = el('button', { type: 'button', class: 'button' }, 'Apply all AI lenses to this stage');
+      btn.addEventListener('click', () => {
+        STAGE_LENSES[s].forEach((l) => active.add(l.id));
+        renderCreditTab();
+      });
+      notice.append(btn);
       host.append(notice);
       return;
     }
@@ -1321,7 +1309,7 @@
   if (nextBtn) nextBtn.addEventListener('click', () => { if (state.stageIdx < 4) { state.stageIdx += 1; renderCreditTab(); } });
 
   function renderCreditTab() {
-    renderCreditModeBar();
+    renderCreditStatusBar();
     renderCreditJigsaw();
     renderTraditionalBox();
     renderLensBar();
@@ -1334,47 +1322,76 @@
   /* TAB 2: SIX-DEPARTMENT BANK JIGSAW + 18 WORKFLOWS + LIVE 20-CASE SIM   */
   /* ===================================================================== */
   function isWfAiEnabled(wfId) {
-    if (wfId in state.wfAiOverrides) return state.wfAiOverrides[wfId];
-    return state.orgAiOverlay;
+    if (wfId in state.wfAiEnabled) return state.wfAiEnabled[wfId];
+    return true;
   }
 
-  function renderOrgModeBar() {
-    const bar = document.getElementById('rai-org-mode-bar');
+  function renderOrgStatusBar() {
+    const bar = document.getElementById('rai-org-status-bar');
     if (!bar) return;
     clear(bar);
-    const sw = el('div', { class: 'rai-mode-switch', role: 'group', 'aria-label': 'Organisation AI layer' });
-    const btnOff = el('button', {
-      type: 'button',
-      class: 'rai-mode-opt',
-      'aria-pressed': !state.orgAiOverlay,
-    }, 'Baseline bank (no AI)');
-    const btnOn = el('button', {
-      type: 'button',
-      class: 'rai-mode-opt ai-opt',
-      'aria-pressed': state.orgAiOverlay,
-    }, 'Overlay AI agents & guardrails');
-    btnOff.addEventListener('click', () => {
-      state.orgAiOverlay = false;
-      state.wfAiOverrides = {};
-      renderOrgTab();
-    });
-    btnOn.addEventListener('click', () => {
-      state.orgAiOverlay = true;
-      state.wfAiOverrides = {};
-      renderOrgTab();
-    });
-    sw.append(btnOff, btnOn);
-    bar.append(sw);
+    const allWfs = state.data.organisation.departments.flatMap((d) => d.workflows);
+    const activeCount = allWfs.filter((w) => isWfAiEnabled(w.id)).length;
+    bar.append(el('span', { class: 'rai-status-count' }, `${activeCount} / ${allWfs.length} AI workflows active`));
+    if (activeCount < allWfs.length) {
+      const bAll = el('button', { type: 'button', class: 'rai-link-btn' }, 'Apply all');
+      bAll.addEventListener('click', () => {
+        allWfs.forEach((w) => { state.wfAiEnabled[w.id] = true; });
+        renderOrgTab();
+      });
+      bar.append(bAll);
+    }
+    if (activeCount > 0) {
+      const bClear = el('button', { type: 'button', class: 'rai-link-btn' }, 'Clear all (baseline bank)');
+      bClear.addEventListener('click', () => {
+        allWfs.forEach((w) => { state.wfAiEnabled[w.id] = false; });
+        renderOrgTab();
+      });
+      bar.append(bClear);
+    }
+  }
+
+  const WF_SHORT = {
+    'support-triage': 'Payment triage',
+    'complaints-drafting': 'Complaints drafting',
+    'vuln-early-cues': 'Vulnerability cues',
+    'mortgage-docs': 'Mortgage docs',
+    'policy-lookup': 'Broker policy Q&A',
+    'adverse-recourse': 'Adverse-action letter',
+    'sme-credit-memo': 'SME credit memo',
+    'trade-docs': 'Trade finance check',
+    'covenant-radar': 'Covenant radar',
+    'scam-review': 'APP scam alerts',
+    'aml-triage': 'AML alert triage',
+    'mule-network': 'Mule-ring signals',
+    'legacy-tests': 'Legacy test suite',
+    'incident-triage': 'Live incident triage',
+    'guardrail-ci': 'Guardrail CI checks',
+    'mrm-assurance': 'PRA SS1/23 packs',
+    'reg-horizon': 'FCA / PRA horizon',
+    'shadow-ai-watch': 'Shadow-AI watch',
+  };
+
+  function shortWfLabel(wf) {
+    return WF_SHORT[wf.id] || wf.title.split('&')[0].trim();
   }
 
   function renderBankJigsaw() {
     const host = document.getElementById('rai-bank-jigsaw');
     if (!host) return;
     clear(host);
+
+    const ext = el('div', { class: 'rai-external-band' });
+    ext.append(
+      el('strong', null, 'External world: Retail Customers · Small Businesses · UK Regulators (FCA / PRA)'),
+      el('span', null, 'Every department below serves customers under UK Consumer Duty & PRA SS1/23')
+    );
+    host.append(ext, el('div', { class: 'rai-zone-connector' }, '↓ Calls, chats, loan applications, business payments & regulatory rules ↓'));
+
     const depts = state.data.organisation.departments;
     const zones = [
-      { key: 'frontline', label: 'Layer 1 · Customer-Facing Frontline', sub: 'Where customers talk, borrow, and run businesses', connector: '↕ Customer queries, repayment changes & fraud signals flow down to specialist teams ↕' },
-      { key: 'protection', label: 'Layer 2 · Protection & Core Platforms', sub: 'Stopping financial crime and keeping bank systems reliable', connector: '↕ Independent validation, policy gates & continuous audit rules sit across every team ↕' },
+      { key: 'frontline', label: 'Layer 1 · Customer-Facing Frontline', sub: 'Where customers talk, borrow, and run businesses', connector: '↕ Customer queries, repayment changes & fraud alerts flow across teams ↕' },
+      { key: 'protection', label: 'Layer 2 · Protection & Core Platforms', sub: 'Stopping financial crime and keeping bank systems reliable', connector: '↕ Independent validation, risk limits & continuous audit gates sit across every team ↕' },
       { key: 'oversight', label: 'Layer 3 · Oversight & Governance Spine', sub: 'PRA SS1/23 sign-off, regulatory horizon & shadow-AI monitoring', connector: null },
     ];
 
@@ -1387,7 +1404,6 @@
       zDepts.forEach((d) => {
         const sel = d.id === state.selectedDeptId;
         const onCount = d.workflows.filter((w) => isWfAiEnabled(w.id)).length;
-        const hasSim = d.workflows.some((w) => w.has_live_sim);
         const tile = el('button', {
           type: 'button',
           class: `rai-dept-tile z-${z.key}${onCount > 0 ? ' ai-lit' : ''}`,
@@ -1396,14 +1412,18 @@
         const top = el('div', { class: 'rai-dept-tile-top' });
         top.append(
           el('strong', null, d.name),
-          pill(
-            onCount > 0 ? (hasSim ? 'teal' : 'pass') : 'neutral',
-            onCount > 0 ? (hasSim ? 'Live sim · 3 AI' : `${onCount} AI workflows`) : 'Human-only'
-          )
+          pill(onCount > 0 ? 'pass' : 'neutral', onCount > 0 ? `${onCount}/3 AI applied` : 'Human-only')
         );
+        const chips = el('div', { class: 'rai-dept-chips' });
+        d.workflows.forEach((w) => {
+          const wOn = isWfAiEnabled(w.id);
+          const chipCls = `rai-dept-chip${wOn ? ' on' : ''}${w.has_live_sim ? ' sim' : ''}`;
+          chips.append(el('span', { class: chipCls }, `${wOn ? '● ' : '○ '}${shortWfLabel(w)}${w.has_live_sim ? ' (Live)' : ''}`));
+        });
         tile.append(
           top,
-          el('span', { class: 'rai-dept-tile-desc' }, state.orgAiOverlay ? d.summary : d.without_ai_summary),
+          el('span', { class: 'rai-dept-tile-desc' }, d.without_ai_summary),
+          chips,
           el('span', { class: 'rai-dept-tile-link' }, d.connects_to)
         );
         tile.addEventListener('click', () => {
@@ -1436,9 +1456,9 @@
       el('h3', null, wf.title),
       el('p', { class: 'rai-dept-base-note' }, dept.without_ai_summary)
     );
-    const toggleBtn = el('button', { type: 'button', class: aiOn ? 'button secondary' : 'button' }, aiOn ? 'Switch this workflow to Human-only' : 'Overlay AI agent + guardrails');
+    const toggleBtn = el('button', { type: 'button', class: aiOn ? 'button secondary' : 'button' }, aiOn ? 'Remove AI (keep human-only)' : 'Apply bounded AI + guardrails');
     toggleBtn.addEventListener('click', () => {
-      state.wfAiOverrides[wf.id] = !aiOn;
+      state.wfAiEnabled[wf.id] = !aiOn;
       renderOrgTab();
     });
     head.append(titleWrap, toggleBtn);
@@ -1734,7 +1754,7 @@
   if (cAct) cAct.addEventListener('change', () => { if (state.data) renderCustomSandbox(); });
 
   function renderOrgTab() {
-    renderOrgModeBar();
+    renderOrgStatusBar();
     renderBankJigsaw();
     renderDeptWorkspace();
     renderLiveSim();
@@ -1759,7 +1779,7 @@
         val: `AUC ${fmtNum(base.overall.auc)}`,
         sub: `Predictions match reality for both groups (variable-income ECE ${fmtNum(base.group_b.ece)} · PSI ${fmtNum(base.checks.max_feature_psi.value)})`,
         cta: 'Inspect normal run →',
-        onClick: () => { state.regimeKey = 'baseline'; state.stageIdx = 3; state.creditAiOverlay = true; setMainTab('credit'); root.querySelector('.rai-shell').scrollIntoView({ behavior: 'smooth' }); },
+        onClick: () => { state.regimeKey = 'baseline'; state.stageIdx = 3; STAGE_LENSES[3].forEach((l) => state.activeLenses[3].add(l.id)); setMainTab('credit'); root.querySelector('.rai-shell').scrollIntoView({ behavior: 'smooth' }); },
       },
       {
         title: 'Credit model · Severe stress',
@@ -1768,7 +1788,7 @@
         val: `${(sev.thresholds['0.50'].fnr_disparity * 100).toFixed(1)} pp gap`,
         sub: `Headline AUC climbs to ${fmtNum(sev.overall.auc)} while variable-income calibration breaks (ECE ${fmtNum(sev.group_b.ece)})`,
         cta: 'Inspect severe stress →',
-        onClick: () => { state.regimeKey = 'severe'; state.stageIdx = 4; state.creditAiOverlay = true; setMainTab('credit'); root.querySelector('.rai-shell').scrollIntoView({ behavior: 'smooth' }); },
+        onClick: () => { state.regimeKey = 'severe'; state.stageIdx = 4; STAGE_LENSES[4].forEach((l) => state.activeLenses[4].add(l.id)); setMainTab('credit'); root.querySelector('.rai-shell').scrollIntoView({ behavior: 'smooth' }); },
       },
       {
         title: 'Payment-support guardrails',
