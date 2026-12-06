@@ -1,90 +1,81 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Credit risk &amp; banking AI agents — Samuel Llanwarne</title><meta name="description" content="Explore the full credit pipeline with toggleable explainability lenses, plus an interactive bank org chart of safe AI workflows.">
-<link rel="stylesheet" href="../style.css?v=53e3f51b03"><link rel="stylesheet" href="../responsible-ai.css?v=befcf1db33"></head><body><a class="skip" href="#main">Skip to content</a>
+<title>Credit risk &amp; banking AI agents — Samuel Llanwarne</title><meta name="description" content="Interactive credit lending workflow and six-department bank map showing traditional logic first, then explainable AI and guardrails.">
+<link rel="stylesheet" href="../style.css?v=53e3f51b03"><link rel="stylesheet" href="../responsible-ai.css?v=fc609457dd"></head><body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project">
 <a class="back" href="../index.html#work">← All work</a>
 <div class="project-intro">
 <h1>Credit risk & banking AI agents</h1>
-<p class="intro">Two practical questions sit behind trustworthy AI in banking: how do you make a credit scoring pipeline transparent at every step, and how can AI agents help across real bank departments without ever going rogue? Start in Scenario 1 to walk through the complete credit workflow without AI first, then toggle explainability and probing methods on down the side at each juncture (from scorecard weights and LIME/SHAP to counterfactuals and stress tests). Switch to Scenario 2 to explore a six-department bank org chart, toggle explainable AI agents on for twelve everyday workflows, and test live code guardrails on twenty customer messages.</p>
+<p class="intro">Trustworthy AI in banking starts by understanding how the bank already works without AI, then placing clear, testable safeguards at every step. Explore two interactive maps below: first, walk through how a retail bank lends money end to end and switch on explainability and stress lenses at each stage; second, explore how six core banking departments fit together, overlay eighteen bounded AI capabilities and hard guardrails, and test twenty real customer-support messages live.</p>
 
 </div>
-<div id="rai-workbench" class="rai-workbench" data-json-url="../assets/responsible-ai-demo.json?v=bc4eeda87b">
+<div id="rai-workbench" class="rai-workbench" data-json-url="../assets/responsible-ai-demo.json?v=1c8b157c38">
 <p id="rai-load-error" role="status" hidden></p>
 
 <div class="rai-helper-bar">
-  <span>Tip: tap any underlined term (such as <button type="button" class="rai-term" data-term="auc">ranking score (ROC-AUC)</button>, <button type="button" class="rai-term" data-term="ece">prediction error (ECE)</button> or <button type="button" class="rai-term" data-term="shap">SHAP</button>) for a quick plain-English explainer.</span>
-  <a class="rai-jump-link" href="#rai-findings">Jump to findings &amp; verdict ↓</a>
+  <span>Plain English first, industry terms in brackets. Tap any dotted term (like <button type="button" class="rai-term" data-term="auc">overall ranking (ROC-AUC)</button> or <button type="button" class="rai-term" data-term="shap">fair-share split (SHAP)</button>) for a quick explainer.</span>
+  <a class="rai-jump-link" href="#rai-findings">Findings &amp; release record ↓</a>
 </div>
 
-<section class="rai-shell" aria-label="Interactive credit scoring pipeline and organisational AI workflow workbench">
-  <div class="tab-bar" role="tablist" aria-label="Sections">
-    <button type="button" class="tab-btn" role="tab" data-main-tab="credit" aria-selected="true">1 · Credit scoring &amp; explainability</button>
-    <button type="button" class="tab-btn" role="tab" data-main-tab="support" aria-selected="false">2 · AI agents across the bank</button>
-    <button type="button" class="tab-btn" role="tab" data-main-tab="audit" aria-selected="false">3 · Release record &amp; CI</button>
+<section class="rai-shell" aria-label="Interactive credit lending and banking AI agents workbench">
+  <div class="tab-bar rai-two-tabs" role="tablist" aria-label="Two banking scenarios">
+    <button type="button" class="tab-btn" role="tab" data-main-tab="credit" aria-selected="true">1 · Credit lending workflow</button>
+    <button type="button" class="tab-btn" role="tab" data-main-tab="org" aria-selected="false">2 · AI agents across the bank</button>
   </div>
 
+  <!-- TAB 1: CREDIT LENDING JIGSAW + MULTI-LENS EXPLAINABILITY -->
   <div data-tab-panel="credit">
     <div class="rai-panel-head">
       <div>
-        <h2>Credit scoring pipeline: traditional logic &amp; explainability probes</h2>
-        <p>Step through all five stages of a retail credit decision. Every stage first explains the bank’s logic <strong>without AI</strong>; toggle explainability and stress probes down the left to shine extra light on blind spots.</p>
+        <h2>How a bank lends money — and where explainability shines a light</h2>
+        <p>Start with the five-stage lending workflow <strong>without AI</strong>, then switch <strong>AI &amp; explainability overlays ON</strong> to toggle multiple inspection methods at every stage.</p>
       </div>
-      <div id="rai-lab1-badge"></div>
+      <div id="rai-credit-mode-bar" class="rai-mode-bar"></div>
     </div>
 
-    <div id="rai-juncture-bar" class="rai-juncture-bar" role="tablist" aria-label="Credit pipeline stages"></div>
+    <div id="rai-credit-jigsaw" class="rai-jigsaw-flow" role="tablist" aria-label="Five stages of retail credit lending"></div>
 
-    <div class="rai-credit-layout">
-      <aside class="rai-probe-sidebar" aria-label="Explainability and probing methods">
-        <div class="rai-sidebar-head">
-          <strong>Explainability probes</strong>
-          <div class="rai-sidebar-actions">
-            <button type="button" class="rai-mini-btn" id="rai-probes-stage-on">All ON</button>
-            <button type="button" class="rai-mini-btn" id="rai-probes-plain">Plain view</button>
-          </div>
-        </div>
-        <div id="rai-probe-toggles" class="rai-probe-toggles"></div>
-      </aside>
-
-      <div class="rai-credit-stage">
-        <section id="rai-traditional-box" class="rai-traditional-box" aria-label="Traditional banking workflow without AI"></section>
-        <div id="rai-stage-controls" class="rai-stage-controls" hidden></div>
-        <div id="rai-probe-panels" class="rai-probe-panels"></div>
-        <div class="rai-stage-nav">
-          <button type="button" class="button secondary" id="rai-prev-juncture">← Previous step</button>
-          <button type="button" class="button secondary" id="rai-next-juncture">Next step →</button>
-          <button type="button" class="button" data-jump-tab="support" id="rai-jump-org-btn" hidden>Next: AI agents across the bank →</button>
+    <div id="rai-stage-workspace" class="rai-stage-workspace">
+      <section id="rai-traditional-box" class="rai-traditional-box" aria-label="How the bank works here without AI"></section>
+      <div id="rai-lens-bar" class="rai-lens-bar"></div>
+      <div id="rai-stage-controls" class="rai-stage-controls" hidden></div>
+      <div id="rai-probe-panels" class="rai-probe-panels"></div>
+      <div class="rai-stage-nav">
+        <button type="button" class="button secondary" id="rai-prev-juncture">← Previous stage</button>
+        <div class="rai-stage-nav-right">
+          <button type="button" class="button secondary" id="rai-next-juncture">Next stage →</button>
+          <button type="button" class="button" data-jump-tab="org" id="rai-jump-org-btn" hidden>Explore Scenario 2: AI agents across the bank →</button>
         </div>
       </div>
     </div>
   </div>
 
-  <div data-tab-panel="support" hidden>
+  <!-- TAB 2: SIX-DEPARTMENT BANK JIGSAW + 18 BOUNDED AI WORKFLOWS + LIVE 20-CASE SIM -->
+  <div data-tab-panel="org" hidden>
     <div class="rai-panel-head">
       <div>
-        <h2>Banking organisation workflows: human-only vs explainable AI</h2>
-        <p>Explore how six everyday banking departments work cleanly <strong>without AI</strong>, then switch <strong>Explainable AI Agents ON</strong> to inspect bounded tool permissions, hard blocks, explainability receipts, and specialist handoffs.</p>
+        <h2>How a whole bank fits together — and where bounded AI agents help safely</h2>
+        <p>See how six banking departments connect <strong>without AI</strong>, then switch <strong>AI agents &amp; guardrails ON</strong> to inspect eighteen real workflows and test live code guardrails.</p>
       </div>
-      <div id="rai-org-mode-bar" class="rai-org-mode-bar"></div>
+      <div id="rai-org-mode-bar" class="rai-mode-bar"></div>
     </div>
 
-    <div id="rai-org-chart" class="rai-org-chart" aria-label="Banking department and workflow map"></div>
+    <div id="rai-bank-jigsaw" class="rai-bank-jigsaw" aria-label="Interlocking banking organisation map"></div>
 
-    <section id="rai-workflow-detail" class="rai-workflow-detail" aria-live="polite"></section>
+    <section id="rai-dept-workspace" class="rai-dept-workspace" aria-live="polite"></section>
 
-    <section id="rai-live-sim" class="rai-live-sim" aria-label="Live 20-case customer support guardrail simulator">
-      <div class="rai-panel-head" style="margin-top:6px">
+    <section id="rai-live-sim" class="rai-live-sim" aria-label="Live 20-case customer support guardrail playground">
+      <div class="rai-panel-head" style="margin-top:4px">
         <div>
-          <h3>Live guardrail simulator · Payment-difficulty triage (20 cases)</h3>
-          <p>Switch each of the four code guardrails <strong>ON or OFF</strong> and watch which unsafe messages slip through, or type your own message below.</p>
+          <h3>Live guardrail playground · Payment-difficulty support (20 real cases)</h3>
+          <p>Switch any of the four hard code rules <strong>ON or OFF</strong> to see which unsafe actions slip through, or test your own customer message below.</p>
         </div>
         <div id="rai-agent-score-badge"></div>
       </div>
 
       <div class="rai-guardrail-bar">
         <div class="rai-guardrail-header">
-          <strong>Add or remove guardrails live</strong>
+          <strong>Switch individual guardrails ON or OFF</strong>
           <div class="rai-seg-row">
             <button type="button" class="rai-seg-btn" id="rai-rules-all-on">All 4 ON</button>
             <button type="button" class="rai-seg-btn" id="rai-rules-all-off">All 4 OFF</button>
@@ -112,7 +103,7 @@
       <section class="rai-sandbox" aria-label="Try your own customer message">
         <div class="rai-sandbox-head">
           <h4>Try your own message against the active guardrails</h4>
-          <p>Write a customer message (or tap an example), pick what the assistant tries to do, and see whether your currently active rules allow, block, or hand it to a person.</p>
+          <p>Write a customer message (or tap a preset), pick what the assistant tries to do, and watch your active rules allow, block, or hand it to a person.</p>
         </div>
         <div class="rai-sandbox-presets" id="rai-sandbox-presets"></div>
         <div class="rai-sandbox-inputs">
@@ -134,57 +125,27 @@
         <div id="rai-custom-result" class="rai-custom-result" aria-live="polite"></div>
       </section>
     </section>
-
-    <div class="rai-next-row">
-      <button type="button" class="button secondary" data-jump-tab="audit">Next: inspect the PRA SS1/23 release record &amp; automated checks →</button>
-    </div>
-  </div>
-
-  <div data-tab-panel="audit" hidden>
-    <div class="rai-panel-head">
-      <div>
-        <h2>Release record &amp; automated checks (<button type="button" class="rai-term" data-term="ss123">PRA SS1/23</button>)</h2>
-        <p>Generated directly from the Python audit run so UK banking governance stays attached to real code tests rather than static slide decks.</p>
-      </div>
-    </div>
-    <div class="rai-gov-actions">
-      <div class="rai-seg-row" role="group" aria-label="Audit view">
-        <button type="button" class="rai-seg-btn" data-gov-tab="card" aria-pressed="true">Sign-off &amp; controls</button>
-        <button type="button" class="rai-seg-btn" data-gov-tab="ci" aria-pressed="false">Automated CI commands</button>
-      </div>
-      <button type="button" class="button secondary" id="rai-download-json">Download JSON report</button>
-    </div>
-    <div id="rai-gov-body"></div>
   </div>
 </section>
 
-<section id="rai-findings" class="rai-findings" aria-label="Findings and release verdict">
+<section id="rai-findings" class="rai-findings" aria-label="Findings and automated release record">
   <h2>What the tests found &amp; release decision</h2>
-  <p class="rai-findings-lead">Summary of both tests at the standard 50% review cutoff. Click any card to jump straight back to that view in the workbench above.</p>
+  <p class="rai-findings-lead">Verdicts generated straight from the Python engine at the standard 50% review cutoff. Click any card to inspect it above.</p>
   <div id="rai-summary-strip" class="rai-summary-strip"></div>
-</section>
 
-<section class="rai-layers" aria-label="Four layers of banking AI safety">
-  <h2>Four layers of banking AI safety</h2>
-  <p class="rai-findings-lead">No single check catches every failure. In practice, dependable AI combines four distinct layers so safe teams can ship quickly without letting silent errors reach customers.</p>
-  <div class="rai-layer-list">
-    <details class="rai-layer-item" open>
-      <summary><span>1 · Stress-test subgroups before launch</span><small>Catches failures hidden by headline averages</small></summary>
-      <p>A single global score like <button type="button" class="rai-term" data-term="auc">ROC-AUC</button> can rise during a downturn even as risk estimates break for variable-income households. Testing realistic economic stress scenarios and checking calibration separately per group surfaces hidden harm before a release goes live.</p>
-    </details>
-    <details class="rai-layer-item">
-      <summary><span>2 · Put hard code guardrails in front of AI agents</span><small>Never rely on hoping a language model behaves</small></summary>
-      <p>Prompt instructions can be bypassed by awkward phrasing or <button type="button" class="rai-term" data-term="injection">prompt injection</button>. Wrapping the assistant in deterministic Python checks—restricting allowed actions to read/draft only, verifying every policy code against an approved table, and routing <button type="button" class="rai-term" data-term="duty">FCA Consumer Duty</button> vulnerability cues straight to trained humans—makes boundaries testable and auditable.</p>
-    </details>
-    <details class="rai-layer-item">
-      <summary><span>3 · Explain individual decisions two ways (SHAP &amp; LIME)</span><small>Turns a risk number into a clear human reason</small></summary>
-      <p>When an applicant is flagged for review, underwriters and customers need to know why. Combining a fair-share breakdown from the bank average (<button type="button" class="rai-term" data-term="shap">SHAP</button>) with local sensitivity around that person (<button type="button" class="rai-term" data-term="lime">LIME</button>) shows both what drove the score and which real-world change would move them back over the line.</p>
-    </details>
-    <details class="rai-layer-item">
-      <summary><span>4 · Automate governance checks on every code change</span><small>Fast shipping for green updates, targeted review for real risk</small></summary>
-      <p>Writing governance into automated tests means safe updates pass quickly without paperwork bottlenecks, while genuine input shifts (<button type="button" class="rai-term" data-term="psi">PSI</button>), broken subgroup calibration, or failed agent safety checks pause release automatically and point named owners straight to the failing slice.</p>
-    </details>
-  </div>
+  <details class="rai-release-drawer" id="rai-release-drawer">
+    <summary><span>Inspect UK banking release record &amp; automated checks (PRA SS1/23)</span><small>Sign-off table, CI commands &amp; JSON export</small></summary>
+    <div class="rai-release-body">
+      <div class="rai-gov-actions">
+        <div class="rai-seg-row" role="group" aria-label="Audit view">
+          <button type="button" class="rai-seg-btn" data-gov-tab="card" aria-pressed="true">Sign-off &amp; controls</button>
+          <button type="button" class="rai-seg-btn" data-gov-tab="ci" aria-pressed="false">Automated CI commands</button>
+        </div>
+        <button type="button" class="button secondary" id="rai-download-json">Download JSON report</button>
+      </div>
+      <div id="rai-gov-body"></div>
+    </div>
+  </details>
 </section>
 
 <div id="rai-popover" class="rai-popover" role="dialog" aria-modal="false" aria-labelledby="rai-pop-title" hidden>
@@ -198,4 +159,4 @@
 </div>
 
 <section class="project-resources"><h2>Code &amp; further reading</h2><ul><li><a href="https://github.com/samllan/samllan.github.io/blob/main/tool/responsible_ai_audit.py">Audit engine (Python)</a></li><li><a href="https://github.com/samllan/samllan.github.io/blob/main/tool/test_responsible_ai.py">Automated guardrail tests</a></li></ul></section>
-</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../responsible-ai.js?v=4e4c2cb369" defer></script></body></html>
+</main><footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../responsible-ai.js?v=27083c2a18" defer></script></body></html>

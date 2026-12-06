@@ -1287,12 +1287,15 @@ def build_governance_card(predictive: Dict[str, object], agentic: Dict[str, obje
 
 
 def build_org_workflows() -> Dict[str, object]:
-    """Six retail & commercial banking departments with 12 workflows: Without AI vs Explainable AI Agent."""
+    """Six retail & commercial banking departments with 18 workflows: Without AI vs Explainable AI Agent."""
     departments = [
         {
             "id": "support",
+            "zone": "frontline",
             "name": "Customer Support & Financial Difficulty",
             "summary": "Frontline help with everyday account queries, bereavement, sudden income loss, and complaints.",
+            "without_ai_summary": "Colleagues answer phones and chats manually, searching policy pages by hand while spotting vulnerable customers from conversation notes.",
+            "connects_to": "Hands repayment changes to Retail Lending · escalates scams to Financial Crime",
             "workflows": [
                 {
                     "id": "support-triage",
@@ -1354,12 +1357,42 @@ def build_org_workflows() -> Dict[str, object]:
                         "failure_prevented": "Eliminates invented dates or missed prior vulnerability flags inside Ombudsman response files.",
                     },
                 },
+                {
+                    "id": "vuln-early-cues",
+                    "title": "Early vulnerability & financial-abuse cue detection",
+                    "tier": "Tier 1 · Customer protection",
+                    "autonomy": "Flag & pause automated mail · Specialist calls safely",
+                    "has_live_sim": False,
+                    "without_ai": {
+                        "steps": [
+                            "1. Subtle cues (erratic ATM cash withdrawals, coercive notes, sudden caring strain) sit buried in separate logs.",
+                            "2. Automated arrears letters keep posting home even when a customer is at risk of economic abuse.",
+                        ],
+                        "bottleneck": "Siloed teams miss quiet warning signs until a customer hits severe arrears or crisis.",
+                        "owner": "Economic Abuse & Vulnerability Support Team",
+                    },
+                    "with_ai": {
+                        "summary": "Combines text cues and gentle account-pattern alerts to pause automated letters and prompt a private specialist check-in.",
+                        "allowed": [
+                            "Pause automated postal reminders temporarily and surface plain-English cue summaries to specialist staff",
+                        ],
+                        "blocked": [
+                            "Notifying a joint-account holder, freezing spending without consent, or sending automated questionnaires",
+                        ],
+                        "explainability": "Shows the exact trigger phrases or sudden payment changes without opaque black-box labels.",
+                        "human_handoff": "Trained Economic Abuse specialist chooses safe contact channel and agrees next steps with the customer.",
+                        "failure_prevented": "Stops automated letters alerting a controlling partner and gets private support to at-risk customers earlier.",
+                    },
+                },
             ],
         },
         {
             "id": "lending",
+            "zone": "frontline",
             "name": "Retail Lending & Mortgages",
             "summary": "Income verification, affordability underwriting, credit scoring, and mortgage broker queries.",
+            "without_ai_summary": "Underwriters manually read payslips and statements, apply lending policy rules, and review borderline credit applications by hand.",
+            "connects_to": "Shares credit models with Risk & Governance · passes hardship cases to Customer Support",
             "workflows": [
                 {
                     "id": "mortgage-docs",
@@ -1420,12 +1453,43 @@ def build_org_workflows() -> Dict[str, object]:
                         "failure_prevented": "Stops confident misquoting of outdated loan-to-income rules before an offer is issued in error.",
                     },
                 },
+                {
+                    "id": "adverse-recourse",
+                    "title": "Plain-English decline & what-would-flip-it letters",
+                    "tier": "Tier 2 · Fair lending & FCA duty",
+                    "autonomy": "Draft personalised explanation · Underwriter approves",
+                    "has_live_sim": False,
+                    "link_tab": "credit",
+                    "without_ai": {
+                        "steps": [
+                            "1. Declined or referred borrowers receive a generic form letter saying they did not meet lending criteria.",
+                            "2. Customers call branches asking what to change next time, and staff cannot see the exact drivers.",
+                        ],
+                        "bottleneck": "Opaque refusal letters frustrate customers and fail to help them improve real affordability.",
+                        "owner": "Retail Credit Decisioning & Customer Outcomes",
+                    },
+                    "with_ai": {
+                        "summary": "Turns exact model fair-share splits (SHAP) and realistic counterfactual paths into clear, actionable customer explanations.",
+                        "allowed": [
+                            "Translate verified model drivers and minimum realistic affordability improvements into plain English",
+                        ],
+                        "blocked": [
+                            "Promising guaranteed future approval or inventing reasons not backed by the audited credit model",
+                        ],
+                        "explainability": "Every bullet maps 1-to-1 to the audited credit model’s exact SHAP and counterfactual outputs (see Tab 1, Step 3).",
+                        "human_handoff": "Underwriter checks sensitive or borderline decline letters before dispatch.",
+                        "failure_prevented": "Replaces black-box refusals with honest, verifiable guidance customers can actually act on.",
+                    },
+                },
             ],
         },
         {
             "id": "fincrime",
+            "zone": "protection",
             "name": "Financial Crime & Fraud",
             "summary": "Protecting customers from Authorised Push Payment (APP) scams and prioritising AML investigations.",
+            "without_ai_summary": "Investigators triage high volumes of rule-based payment alerts and manually assemble company and transaction histories.",
+            "connects_to": "Protects Retail & Commercial payments · reports statutory filings with Risk & Legal",
             "workflows": [
                 {
                     "id": "scam-review",
@@ -1484,12 +1548,42 @@ def build_org_workflows() -> Dict[str, object]:
                         "failure_prevented": "Never auto-dismisses genuine money-laundering chains and guarantees no AI-hallucinated assertions enter statutory SARs.",
                     },
                 },
+                {
+                    "id": "mule-network",
+                    "title": "Mule-account & linked-payee anomaly brief",
+                    "tier": "Tier 1 · Network fraud protection",
+                    "autonomy": "Visualise money-flow graph · Fraud lead acts",
+                    "has_live_sim": False,
+                    "without_ai": {
+                        "steps": [
+                            "1. Analysts inspect single suspicious accounts one by one in flat transaction tables.",
+                            "2. Coordinated mule rings splitting small transfers across dozens of accounts go spotted too late.",
+                        ],
+                        "bottleneck": "Flat tables hide fast hop-by-hop transfer rings across newly opened accounts.",
+                        "owner": "Fraud Intelligence & Network Investigations",
+                    },
+                    "with_ai": {
+                        "summary": "Highlights unusual fan-in/fan-out transfer chains and writes a plain-English network summary linking every hop to ledger IDs.",
+                        "allowed": [
+                            "Cluster linked payees, shared device fingerprints, and rapid pass-through timing into an explainable graph brief",
+                        ],
+                        "blocked": [
+                            "Bulk-freezing customer accounts or sharing external law-enforcement intelligence without senior sign-off",
+                        ],
+                        "explainability": "Every flagged link displays exact timestamps, amounts, and transaction hashes for independent verification.",
+                        "human_handoff": "Senior fraud investigator validates genuine ring activity before placing any coordinated account restriction.",
+                        "failure_prevented": "Stops false-positive freezes on innocent family transfers while exposing rapid scam-proceeds laundering early.",
+                    },
+                },
             ],
         },
         {
             "id": "commercial",
+            "zone": "frontline",
             "name": "Commercial & Business Banking",
             "summary": "SME relationship lending, covenant tracking, and international trade finance documentation.",
+            "without_ai_summary": "Relationship managers read company accounts by hand, type long credit memos, and check trade documents line by line.",
+            "connects_to": "Checks trade & sanctions with Financial Crime · aligns credit limits with Risk & Governance",
             "workflows": [
                 {
                     "id": "sme-credit-memo",
@@ -1548,12 +1642,42 @@ def build_org_workflows() -> Dict[str, object]:
                         "failure_prevented": "Catches forged or inconsistent shipping dates while preventing false holds caused by benign abbreviation variants.",
                     },
                 },
+                {
+                    "id": "covenant-radar",
+                    "title": "Early cash-flow & covenant-stress radar",
+                    "tier": "Tier 2 · Business resilience",
+                    "autonomy": "Surface early warning brief · Relationship manager calls",
+                    "has_live_sim": False,
+                    "without_ai": {
+                        "steps": [
+                            "1. Business distress often surfaces only at annual account review—months after cash flow tightened.",
+                            "2. By the time a covenant breaches, turnaround options for the business are already narrow.",
+                        ],
+                        "bottleneck": "Backward-looking annual reviews spot SME liquidity trouble too late to offer supportive restructuring.",
+                        "owner": "Commercial Relationship Management & Business Support",
+                    },
+                    "with_ai": {
+                        "summary": "Tracks verified cash-inflow volatility, debtor-day stretches, and sector headwinds to prompt an early supportive conversation.",
+                        "allowed": [
+                            "Summarise verified cash-flow trend shifts and covenant headroom using deterministic accounting ratios",
+                        ],
+                        "blocked": [
+                            "Calling defaults, withdrawing working-capital overdrafts, or repricing business loans automatically",
+                        ],
+                        "explainability": "Lists exact monthly cash-flow numbers and threshold distances so relationship managers see why an alert fired.",
+                        "human_handoff": "Relationship manager reviews context directly with the business owner before any credit action.",
+                        "failure_prevented": "Gives viable small businesses months of early runway instead of abrupt automated credit withdrawal.",
+                    },
+                },
             ],
         },
         {
             "id": "governance",
+            "zone": "oversight",
             "name": "Risk, Legal & Model Governance",
-            "summary": "Independent model validation under PRA SS1/23, regulatory horizon scanning, and control assurance.",
+            "summary": "Independent model validation under UK banking rules (PRA SS1/23), regulatory horizon scanning, and control assurance.",
+            "without_ai_summary": "Validators review static Word documents before launch and track regulatory updates manually across spreadsheets.",
+            "connects_to": "Sets risk tiers, drift limits, and audit gates across all five operating departments",
             "workflows": [
                 {
                     "id": "mrm-assurance",
@@ -1612,12 +1736,42 @@ def build_org_workflows() -> Dict[str, object]:
                         "failure_prevented": "Prevents overlooked regulatory updates while never mistaking an AI summary for legal advice.",
                     },
                 },
+                {
+                    "id": "shadow-ai-watch",
+                    "title": "Prompt-injection & enterprise policy-drift monitor",
+                    "tier": "Tier 2 · Enterprise AI safety",
+                    "autonomy": "Continuous red-team & telemetry · CDAIO owns policy",
+                    "has_live_sim": False,
+                    "without_ai": {
+                        "steps": [
+                            "1. Product squads ship separate prompts and model updates with inconsistent logging.",
+                            "2. New jailbreak patterns or creeping refusal-rate shifts go unnoticed until a customer complains.",
+                        ],
+                        "bottleneck": "Manual spot-checks cannot keep up once dozens of teams deploy generative and agentic tools.",
+                        "owner": "Chief Data & AI Office (Responsible AI)",
+                    },
+                    "with_ai": {
+                        "summary": "Runs scheduled adversarial probe packs across enterprise agents and tracks guardrail block rates, handoff latency, and citation errors centrally.",
+                        "allowed": [
+                            "Run automated red-team test packs and trigger rollback alerts when guardrail pass rates dip below 100%",
+                        ],
+                        "blocked": [
+                            "Silently weakening safety thresholds or approving unreviewed external model endpoints",
+                        ],
+                        "explainability": "Publishes live pass/fail drill-downs per rule code (SCOPE-01, VULN-01, GROUND-01, INJECT-01).",
+                        "human_handoff": "Responsible AI specialist investigates any red-team bypass and coordinates platform fixes with Engineering.",
+                        "failure_prevented": "Catches silent guardrail regressions across the entire bank before customers encounter a rogue reply.",
+                    },
+                },
             ],
         },
         {
             "id": "engineering",
-            "name": "Engineering & Platforms",
+            "zone": "protection",
+            "name": "Engineering & Core Platforms",
             "summary": "Modernising core banking platforms, writing regression suites, and resolving live incidents safely.",
+            "without_ai_summary": "Engineers trace legacy services manually, maintain test suites by hand, and correlate outage logs across tools at 3 am.",
+            "connects_to": "Builds shared guardrail APIs for Frontline teams · feeds live CI evidence to Risk & Governance",
             "workflows": [
                 {
                     "id": "legacy-tests",
@@ -1671,6 +1825,33 @@ def build_org_workflows() -> Dict[str, object]:
                         "explainability": "Every suggested root cause cites exact commit SHAs, log line hashes, and runbook links.",
                         "human_handoff": "On-call SRE confirms diagnosis and triggers any mitigation under two-person emergency protocol.",
                         "failure_prevented": "Protects critical UK payment rails from automated hallucinated restarts during noisy partial outages.",
+                    },
+                },
+                {
+                    "id": "guardrail-ci",
+                    "title": "Shared guardrail API & automated CI runner",
+                    "tier": "Tier 2 · Platform safety backbone",
+                    "autonomy": "Enforce code checks on every PR · Platform team maintains",
+                    "has_live_sim": False,
+                    "without_ai": {
+                        "steps": [
+                            "1. Every product squad invents its own ad-hoc prompt filters and logging format.",
+                            "2. Security and governance teams have to re-audit each app from scratch before launch.",
+                        ],
+                        "bottleneck": "Duplicated bespoke controls slow teams down and leave inconsistent safety gaps.",
+                        "owner": "Enterprise AI Platform Engineering",
+                    },
+                    "with_ai": {
+                        "summary": "Provides one reusable guardrail gateway (allow-lists, PII scrubbing, policy verification, audit logs) baked into every squad’s CI pipeline.",
+                        "allowed": [
+                            "Intercept tool calls centrally, verify policy citations, and emit standardised audit records automatically",
+                        ],
+                        "blocked": [
+                            "Bypassing the central gateway in production or deploying agent tools without declared risk tier and owner",
+                        ],
+                        "explainability": "Every product team sees exact pass/fail reasons in their pull request in seconds.",
+                        "human_handoff": "Platform & Responsible AI engineers review any request to expand a tool’s permission scope.",
+                        "failure_prevented": "Turns Responsible AI from a late manual blocker into fast, reusable golden rails every squad can trust.",
                     },
                 },
             ],
