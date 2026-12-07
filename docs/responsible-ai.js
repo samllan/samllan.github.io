@@ -160,7 +160,7 @@
       ],
     },
     {
-      id: 'governance', num: 6, title: '6 · Risk, Legal & Model Governance (PRA SS1/23)', fill: '#f8edd6',
+      id: 'governance', num: 6, title: '6 · Risk, Legal & Safety Sign-Off (PRA SS1/23)', fill: '#f8edd6',
       desc: 'Sets risk tiers, challenges models independently, and signs off every release.',
       storyLink: 'Sits beneath all five operating departments—turning drift limits and agent tests into auditable release gates.',
       nextDept: { id: 'lending', label: 'Inspect the live stress test in 2 · Lending →' },
@@ -551,6 +551,25 @@
   /* ===================================================================== */
   /* PERSISTENT WHOLE-BANK JIGSAW + INLINE SUB-JIGSAW BELOW                */
   /* ===================================================================== */
+  /* Plain-English-first sub-jigsaw headers & 1-line descriptions (no jargon walls or "1. ..." step text) */
+  const PLAIN_SUB_META = {
+    'support-triage': { title: 'Help Customers Struggling to Pay', desc: 'Spotting grief, money distress, or fee requests in live chat.' },
+    'complaints-drafting': { title: 'Spot Repeating Customer Complaints', desc: 'Finding hidden service breakdowns across thousands of calls & letters.' },
+    'vuln-early-cues': { title: 'Catch Silent Distress Early', desc: 'Combining quiet warning signs weeks before a missed payment.' },
+    'sme-credit-memo': { title: 'Draft Business Loan Memos', desc: 'Pulling verified company filings & ledger numbers for loan renewals.' },
+    'trade-docs': { title: 'Check Shipping & Sanctions Papers', desc: 'Verifying bills of lading, ship routes, and UK sanctions before paying.' },
+    'covenant-radar': { title: 'Warn Businesses Before Cash Runs Low', desc: 'Tracking live business cash cover 60 days ahead of loan limits.' },
+    'scam-review': { title: 'Pause Bank-Transfer Scams Live', desc: 'Checking urgent new-payee transfers (APP fraud) before money leaves.' },
+    'aml-triage': { title: 'Sort Real Laundering From Noise', desc: 'Ranking money-laundering alerts (AML) so investigators hit real risk first.' },
+    'mule-network': { title: 'Spot Stolen Money Split Across Accounts', desc: 'Mapping rapid multi-account mule rings in minutes instead of weeks.' },
+    'legacy-tests': { title: 'Explain Old Code & Add Safety Tests', desc: 'Documenting 1990s interest routines and testing edge cases before edits.' },
+    'incident-triage': { title: 'Find Outage Root Causes in Seconds', desc: 'Linking payment or app slowdowns to the exact bad change or feed outage.' },
+    'guardrail-ci': { title: 'Hard-Block Unsafe AI Actions in Code', desc: 'Enforcing a strict code allow-list before any agent touches accounts.' },
+    'mrm-assurance': { title: 'Sign Off Models With Live Stress Tests', desc: 'Turning real credit & agent checks into a living release gate (PRA SS1/23).' },
+    'reg-horizon': { title: 'Track New UK Banking Rules & Owners', desc: 'Mapping new FCA & PRA rulebooks straight to internal policies & teams.' },
+    'shadow-ai-watch': { title: 'Stop Staff Leaking Data to Unapproved AI', desc: 'Catching unapproved AI tools (Shadow AI) and routing teams safely.' },
+  };
+
   function getSubPiecesForDept(deptId) {
     if (deptId === 'lending') return LENDING_SUB;
     const parent = BANK_PIECES.find((p) => p.id === deptId);
@@ -558,17 +577,20 @@
     const dept = state.data.organisation.departments.find((d) => d.id === deptId);
     if (!dept) return [];
     const fills = ['#e6f2ea', '#e0eff6', '#faeed5', '#f0e6f5'];
-    return dept.workflows.map((wf, idx) => ({
-      id: wf.id,
-      code: `${pNum}.${idx + 1}`,
-      title: `${pNum}.${idx + 1} · ${wf.title}`,
-      desc: wf.without_ai.steps[0] || wf.with_ai.summary,
-      fill: fills[idx % fills.length],
-      wf,
-      ai: [
-        { id: wf.id, label: wf.has_live_sim ? 'Bounded AI + Live Guardrails' : `Bounded AI (${wf.tier})`, tone: wf.has_live_sim ? 'teal' : '', detail: wf.with_ai.summary },
-      ],
-    }));
+    return dept.workflows.map((wf, idx) => {
+      const plain = PLAIN_SUB_META[wf.id];
+      return {
+        id: wf.id,
+        code: `${pNum}.${idx + 1}`,
+        title: `${pNum}.${idx + 1} · ${plain ? plain.title : wf.title}`,
+        desc: plain ? plain.desc : (wf.without_ai.steps[0] || wf.with_ai.summary),
+        fill: fills[idx % fills.length],
+        wf,
+        ai: [
+          { id: wf.id, label: wf.has_live_sim ? 'Bounded AI + Live Guardrails' : `Bounded AI (${wf.tier})`, tone: wf.has_live_sim ? 'teal' : '', detail: wf.with_ai.summary },
+        ],
+      };
+    });
   }
 
   function renderJigsawAndRows() {
@@ -1034,8 +1056,8 @@
       situation: 'International trade finance relies on manually checking shipping papers, vessel routes, and dual-use goods codes against fast-changing UK/OFSI sanctions lists coordinated with Financial Crime.',
       steps: ['Shipping docs submitted', 'Sanctions & clause check', 'Trade officer releases funds'],
       ideas: [
-        { title: 'OFSI Port Trans-Shipment Guard', tag: 'Hard Guardrail', why: 'Cross-checks satellite ship tracks (AIS) to catch undeclared stops at sanctioned ports before payment.', result: 'Blocks hidden sanctions breaches in seconds.', focusUi: { tradeCaseIdx: 1 } },
-        { title: 'Dual-Use Goods Discrepancy AI', tag: 'AI Agent', why: 'Compares invoice customs (HS) codes against packing-list engineering specs and flags mismatches for humans.', result: 'Eliminates manual line-by-line blind spots.', focusUi: { tradeCaseIdx: 2 } },
+        { title: 'Catch Hidden Sanctioned Port Stops', tag: 'Hard Guardrail', why: 'Cross-checks satellite ship tracks (AIS) to catch undeclared stops at sanctioned ports before payment.', result: 'Blocks hidden sanctions breaches in seconds.', focusUi: { tradeCaseIdx: 1 } },
+        { title: 'Spot Mismatched Shipping Goods Codes', tag: 'AI Agent', why: 'Compares invoice customs (HS) codes against packing-list engineering specs and flags mismatches for humans.', result: 'Eliminates manual line-by-line blind spots.', focusUi: { tradeCaseIdx: 2 } },
       ],
     },
     'covenant-radar': {
@@ -1083,8 +1105,8 @@
       situation: 'During a live payment or mobile-app outage, on-call engineers lose critical minutes digging through logs—and knowing whether Open Banking feeds failed upstream prevents false rollbacks in Retail Lending.',
       steps: ['Alert storm fires', 'Logs correlated to deploy', 'On-call SRE approves fix'],
       ideas: [
-        { title: '12-Second Commit Correlator', tag: 'AI Agent', why: 'Links payment latency spikes straight to the unindexed query deployed 14 minutes earlier.', result: 'Cuts root-cause diagnosis from ~25 mins to 12s.', focusUi: { incidentIdx: 0 } },
-        { title: 'Upstream vs Internal Isolator', tag: 'Ops Guardrail', why: 'Separates external Open Banking outages from internal bugs and triggers Lending’s corrupted-feed shield.', result: 'Prevents wasted rollbacks during external outages.', focusUi: { incidentIdx: 2 } },
+        { title: 'Find Bad Code Changes in 12 Seconds', tag: 'AI Agent', why: 'Links payment latency spikes straight to the unindexed query deployed 14 minutes earlier.', result: 'Cuts root-cause diagnosis from ~25 mins to 12s.', focusUi: { incidentIdx: 0 } },
+        { title: 'Separate External vs Internal Outages', tag: 'Ops Guardrail', why: 'Separates external Open Banking outages from internal bugs and triggers Lending’s corrupted-feed shield.', result: 'Prevents wasted rollbacks during external outages.', focusUi: { incidentIdx: 2 } },
       ],
     },
     'guardrail-ci': {
@@ -1100,23 +1122,23 @@
       situation: 'Model Risk Management (PRA SS1/23) spans all five operating departments—turning live Lending drift thresholds and Support agent tests into auditable PASS / HOLD release gates.',
       steps: ['Stress & agent tests run', 'PASS/HOLD table generated', 'MRM signs off release'],
       ideas: [
-        { title: 'Living PRA SS1/23 Release Table', tag: 'Governance AI', why: 'Writes PASS/HOLD verdicts directly from reproducible Python stress runs and 20-case agent checks.', result: 'Governance stays tied to live passing/failing code.', focusUi: {} },
+        { title: 'Live Stress-Test Sign-Off Table (PRA SS1/23)', tag: 'Governance AI', why: 'Writes PASS/HOLD verdicts directly from reproducible Python stress runs and 20-case agent checks.', result: 'Governance stays tied to live passing/failing code.', focusUi: {} },
       ],
     },
     'reg-horizon': {
       situation: 'New FCA and PRA consultations span hundreds of pages. Mapping every new rule straight to internal policies ensures Frontline Support, Financial Crime, and Engineering act with named accountability.',
       steps: ['FCA/PRA rule published', 'Mapped to internal policies', 'Accountable owner assigned'],
       ideas: [
-        { title: 'FCA Consumer Duty Mapper', tag: 'RegTech AI', why: 'Links vulnerable-customer duty clauses directly to POL-06 and Support escalation SLAs.', result: 'Zero ambiguity on accountable owners.', focusUi: { regIdx: 0 } },
-        { title: 'PSR & PRA SS1/23 Tracker', tag: 'RegTech AI', why: 'Maps APP scam reimbursement & model-risk addendums straight to FinCrime & MRM CI gates.', result: 'Cuts policy-gap mapping from weeks to hours.', focusUi: { regIdx: 2 } },
+        { title: 'Map Customer-Care Rules to Policies', tag: 'RegTech AI', why: 'Links vulnerable-customer duty clauses directly to POL-06 and Support escalation SLAs.', result: 'Zero ambiguity on accountable owners.', focusUi: { regIdx: 0 } },
+        { title: 'Map Scam & Model Rules to Gates', tag: 'RegTech AI', why: 'Maps APP scam reimbursement & model-risk addendums straight to FinCrime & MRM CI gates.', result: 'Cuts policy-gap mapping from weeks to hours.', focusUi: { regIdx: 2 } },
       ],
     },
     'shadow-ai-watch': {
       situation: 'Well-meaning staff sometimes paste customer spreadsheets into unapproved public AI tools—creating invisible data-leak risk across departments unless routed into the bank’s safe Tier-1 gateway.',
       steps: ['Outbound API traffic scanned', 'Unapproved endpoint caught', 'Routed to Tier-1 gateway'],
       ideas: [
-        { title: 'Outbound Shadow-AI Blocker', tag: 'Hard Guardrail', why: 'Intercepts unregistered external AI macros carrying customer account numbers before data leaves.', result: 'Stops data leaks & opens MRM onboarding ticket.', focusUi: { shadowRogue: true } },
-        { title: 'Approved Tier-1 Fast-Track', tag: 'Safe Enablement', why: 'Gives teams a governed internal gateway with zero-retention contracts and personal-data redaction.', result: 'Safe AI adoption without slowing teams down.', focusUi: { shadowRogue: false } },
+        { title: 'Block Unapproved AI Tools (Shadow AI)', tag: 'Hard Guardrail', why: 'Intercepts unregistered external AI macros carrying customer account numbers before data leaves.', result: 'Stops data leaks & opens MRM onboarding ticket.', focusUi: { shadowRogue: true } },
+        { title: 'Safe Internal AI Fast-Track', tag: 'Safe Enablement', why: 'Gives teams a governed internal gateway with zero-retention contracts and personal-data redaction.', result: 'Safe AI adoption without slowing teams down.', focusUi: { shadowRogue: false } },
       ],
     },
   };
@@ -1149,20 +1171,55 @@
       ctxGrid.append(cSit, cFlow);
       box.append(ctxGrid);
 
-      box.append(el('div', { class: 'rai-idea-heading' }, `AI interventions for ${piece.code || piece.title} — click any intervention to launch its live demo below:`));
-      const grid = el('div', { class: 'rai-idea-grid' });
+      box.append(el('div', { class: 'rai-idea-heading' }, `⚡ Leaf AI interventions for ${piece.code || piece.title} — click any interlocking jigsaw tile below to launch its live demo:`));
+      const canvas = el('div', { class: 'rai-jigsaw-canvas', style: 'margin-top:6px' });
       const activeIdx = piece.id in state.selectedIdeaIdx ? state.selectedIdeaIdx[piece.id] : null;
       const letters = ['A', 'B', 'C', 'D'];
+      const n = ctx.ideas.length;
+      const gap = 8;
+      const w = Math.floor((832 - (n - 1) * gap) / n);
+      const h = 192;
+      const fills = ['#edf7f0', '#eaf4f9', '#fdf4e3', '#f4ecfa'];
+      const intSvg = svgEl('svg', { viewBox: '0 0 860 226', role: 'img', 'aria-label': `Interlocking AI intervention jigsaw tiles for ${piece.title}` });
 
       ctx.ideas.forEach((idea, idx) => {
+        const x = 14 + idx * (w + gap);
+        const y = 18;
+        const cx = x + w / 2 + (idx > 0 ? 5 : 0);
         const isSel = idx === activeIdx;
         const codeTag = `${piece.code || ''}.${letters[idx] || idx + 1}`;
-        const card = el('button', { type: 'button', class: 'rai-idea-card', 'aria-pressed': isSel ? 'true' : 'false' });
-        card.append(el('span', { class: 'rai-idea-kicker' }, `⚡ AI Intervention ${codeTag}`));
-        const cTop = el('div', { class: 'rai-idea-card-top' });
-        cTop.append(el('span', null, idea.title), pill(isSel ? 'pass' : 'neutral', idea.tag));
-        card.append(cTop, el('p', null, idea.why), el('span', { class: 'rai-idea-result' }, `${isSel ? '▼ Live demo open · ' : 'Click to run · '}${idea.result}`));
-        card.addEventListener('click', () => {
+        const titleChars = n === 1 ? 56 : n === 2 ? 32 : n === 3 ? 23 : 18;
+        const whyChars = n === 1 ? 78 : n === 2 ? 42 : n === 3 ? 30 : 22;
+        const titleLines = wrapLines(idea.title, titleChars);
+        const whyLines = wrapLines(idea.why, whyChars);
+
+        const g = svgEl('g', { class: 'rai-svg-piece', transform: isSel ? 'translate(0,-5)' : '' });
+        g.append(
+          svgEl('path', {
+            d: puzzlePath(x, y, w, h, idx < n - 1, idx > 0, false, false),
+            fill: isSel ? '#1e241f' : fills[idx % fills.length],
+            stroke: isSel ? '#1e241f' : '#24573e',
+            'stroke-width': isSel ? 2.6 : 1.7,
+            'stroke-dasharray': isSel ? 'none' : '6 3',
+          })
+        );
+        g.append(
+          svgEl('text', { x: cx, y: y + 24, 'text-anchor': 'middle', 'font-size': n >= 4 ? 9.2 : 10, 'font-weight': 800, fill: isSel ? '#9fe0b5' : '#24573e', 'letter-spacing': '0.4' }, `⚡ ${codeTag} · ${idea.tag.toUpperCase()}`)
+        );
+        const tY = y + 46;
+        titleLines.forEach((ln, i) => {
+          g.append(svgEl('text', { x: cx, y: tY + i * 17, 'text-anchor': 'middle', 'font-size': n >= 4 ? 12.6 : 14, 'font-weight': 800, fill: isSel ? '#ffffff' : '#1e241f' }, ln));
+        });
+        const wY = tY + titleLines.length * 17 + 10;
+        whyLines.forEach((ln, i) => {
+          g.append(svgEl('text', { x: cx, y: wY + i * 15.5, 'text-anchor': 'middle', 'font-size': n >= 4 ? 10.6 : 11.4, fill: isSel ? '#d5dcd4' : '#434d43' }, ln));
+        });
+        const bw = Math.min(w * 0.84, 198);
+        g.append(
+          svgEl('rect', { x: cx - bw / 2, y: y + h - 34, width: bw, height: 22, rx: 11, fill: isSel ? '#2f7a53' : '#24573e' }),
+          svgEl('text', { x: cx, y: y + h - 19.5, 'text-anchor': 'middle', 'font-size': 10.2, 'font-weight': 700, fill: '#ffffff' }, isSel ? '▼ Live demo open below' : 'Click to run live demo →')
+        );
+        g.addEventListener('click', () => {
           state.selectedIdeaIdx[piece.id] = isSel ? null : idx;
           if (!isSel && idea.focusLens) state.activeAi.add(idea.focusLens);
           if (!isSel && idea.focusCat) {
@@ -1188,9 +1245,10 @@
           }
           renderAll();
         });
-        grid.append(card);
+        intSvg.append(g);
       });
-      box.append(grid);
+      canvas.append(intSvg);
+      box.append(canvas);
     }
 
     return box;

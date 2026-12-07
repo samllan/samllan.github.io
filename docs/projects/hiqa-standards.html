@@ -525,15 +525,15 @@
       leaves: [
         {
           id: 'hi_ehds',
-          title: 'EU EHDS & Data Access Readiness',
+          title: 'EU Health-Data Rules (EHDS) Readiness',
           sub: 'Learning from Finland, Denmark & Estonia',
           vis: 'hi', visCap: 'EU Peer Readiness Model',
           situation: 'Under EU EHDS law, Ireland must build a safe national gateway (HDAB) for health-data research and clear citizen opt-out rules. HIQA compares peer countries so Ireland adopts what works and avoids known traps.',
           todayFlow: ['1. Map EU EHDS legal requirements', '2. Compare Finland, Denmark & Estonia lessons', '3. Advise Dept of Health & HealthData@IE'],
           interventions: [
-            { id: 'int_ehds_dos', title: 'EHDS Standards Decision Board', badge: 'Synthesis', pitch: 'Ranks 4 live EHDS standard choices by evidence strength and flags thin opt-out data honestly.', result: 'Result: Clear roadmap of Adopt vs. Consult.', engine: 'dossier', premise: 'EHDS combines settled technical standards with genuinely uncertain public opt-out impacts.', method: 'Decision-first dossier separating high-consensus tech rules from thin-evidence trust gaps.', change: 'Focused public consultation where evidence is actually thin.' },
+            { id: 'int_ehds_dos', title: 'EU Health-Data Decision Board (EHDS)', badge: 'Synthesis', pitch: 'Ranks 4 live EHDS standard choices by evidence strength and flags thin opt-out data honestly.', result: 'Result: Clear roadmap of Adopt vs. Consult.', engine: 'dossier', premise: 'EHDS combines settled technical standards with genuinely uncertain public opt-out impacts.', method: 'Decision-first dossier separating high-consensus tech rules from thin-evidence trust gaps.', change: 'Focused public consultation where evidence is actually thin.' },
             { id: 'int_ehds_mat', title: 'Ireland vs. EU Peers Scorecard', badge: 'Benchmark', pitch: 'Compares Ireland against Finland, Denmark, and Estonia with 1-click Wins vs. Risks lenses.', result: 'Result: Pinpoints Ireland\'s 3 critical blockers.', engine: 'matrix', premise: 'Unstructured country essays hide Ireland\'s exact gaps on IHI and statutory enforcement.', method: '5-dimension peer matrix with strategic highlight toggles.', change: 'Shared executive view across HIQA, DoH, HSE, and HRB.' },
-            { id: 'int_ehds_sc', title: 'EHDS Regulator Evidence Funnel', badge: 'Transparency', pitch: 'Proves why EU/Nordic regulator evaluations must be screened alongside academic journals.', result: 'Result: Captures real Findata backlog lessons.', engine: 'funnel', premise: 'Academic papers rarely document operational permit backlogs at national data bodies.', method: 'Live screening funnel showing grey-literature sensitivity.', change: 'More realistic SLA and staffing advice for Ireland.' }
+            { id: 'int_ehds_sc', title: 'Regulator Reports Evidence Funnel (EHDS)', badge: 'Transparency', pitch: 'Proves why EU/Nordic regulator evaluations must be screened alongside academic journals.', result: 'Result: Captures real Findata backlog lessons.', engine: 'funnel', premise: 'Academic papers rarely document operational permit backlogs at national data bodies.', method: 'Live screening funnel showing grey-literature sensitivity.', change: 'More realistic SLA and staffing advice for Ireland.' }
           ]
         },
         {
@@ -551,15 +551,15 @@
         },
         {
           id: 'hi_coll',
-          title: 'National Data Collections & IHI',
+          title: 'National Health Records & Unique IDs (IHI)',
           sub: 'Fixing fragmented records & unique patient IDs',
           vis: 'audit', visCap: 'Data Quality & Statutory Check',
           situation: 'Ireland has dozens of national health data collections, but uneven rollout of the Individual Health Identifier (IHI) makes linking a patient\'s care across services hard.',
           todayFlow: ['1. Audit national data collection quality', '2. Identify IHI & metadata bottlenecks', '3. Inform Health Information Bill rules'],
           interventions: [
             { id: 'int_col_mat', title: 'Critical-Path Dependency Highlighter', badge: 'Gap Analysis', pitch: 'Spotlights IHI rollout and statutory enforcement as Ireland\'s top structural bottlenecks.', result: 'Result: Focuses policy attention on root causes.', engine: 'matrix', premise: 'Downstream digital projects stall if unique patient IDs aren\'t universally embedded.', method: 'High-Risk Dependency lens across Ireland vs. Nordic peers.', change: 'Clear evidence case for binding statutory standards.' },
-            { id: 'int_col_pr', title: '6-Week "As-Is" Collection Protocol', badge: 'Scoping', pitch: 'Sets a clean 6-week scoping & peer-benchmark protocol with 20% dual screening.', result: 'Result: Fast, repeatable collection reviews.', engine: 'protocol', premise: 'Ad-hoc reviews of data collections vary in depth and take too long.', method: 'Standardised 6-week protocol with mandatory QA gates.', change: 'Consistent quality across all national collection reviews.' },
-            { id: 'int_col_qa', title: 'Stale Pre-Bill Citation Catcher', badge: 'Governance', pitch: 'Flags legacy 2018 governance assumptions before draft guidance goes out.', result: 'Result: Keeps advice aligned with 2026 law.', engine: 'audit', premise: 'Fast-moving EU and Irish legislation quickly renders older policy notes obsolete.', method: 'Pre-publication date and statutory currency check.', change: 'Up-to-date, legally sound HIQA guidance.' }
+            { id: 'int_col_pr', title: '6-Week Health-Record Review Plan', badge: 'Scoping', pitch: 'Sets a clean 6-week scoping & peer-benchmark protocol with 20% dual screening.', result: 'Result: Fast, repeatable collection reviews.', engine: 'protocol', premise: 'Ad-hoc reviews of data collections vary in depth and take too long.', method: 'Standardised 6-week protocol with mandatory QA gates.', change: 'Consistent quality across all national collection reviews.' },
+            { id: 'int_col_qa', title: 'Catch Outdated Pre-Bill Citations', badge: 'Governance', pitch: 'Flags legacy 2018 governance assumptions before draft guidance goes out.', result: 'Result: Keeps advice aligned with 2026 law.', engine: 'audit', premise: 'Fast-moving EU and Irish legislation quickly renders older policy notes obsolete.', method: 'Pre-publication date and statutory currency check.', change: 'Up-to-date, legally sound HIQA guidance.' }
           ]
         }
       ]
@@ -937,22 +937,46 @@
         </div>
       </div>
 
-      <span class="small-cap" style="color:var(--green);">⚡ Research &amp; AI Interventions for ${code} — Click Any Intervention to Test It Live Below:</span>
-      <div class="interventions-grid">
-        ${l.interventions.map((item, i) => `
-          <button class="int-card ${item.id === selIntId ? 'selected' : ''}" onclick="pickInt('${item.id}')">
-            <div>
-              <div class="int-kicker">⚡ Intervention ${code}.${letters[i] || i + 1}</div>
-              <div class="int-head">
-                <div class="int-title">${item.title}</div>
-                <span class="pill teal">${item.badge}</span>
-              </div>
-              <p class="int-pitch">${item.pitch}</p>
-              <div class="int-result">${item.result}</div>
-            </div>
-            <div class="int-footer">${item.id === selIntId ? '▼ Live Demo Open Below (click to collapse)' : 'Click to run live demo →'}</div>
-          </button>
-        `).join('')}
+      <span class="small-cap" style="color:var(--green);">⚡ Leaf Research &amp; AI Interventions for ${code} — Click Any Interlocking Jigsaw Tile to Test It Live Below:</span>
+      <div class="jigsaw-box" style="margin-top:6px;">
+        <svg viewBox="0 0 960 202" role="img" aria-label="Interlocking leaf intervention jigsaw tiles">${(() => {
+          const wrapT = (txt, maxC, maxL) => {
+            const ws = String(txt || '').split(' '); const ls = []; let cur = '';
+            ws.forEach(w => { if ((cur + ' ' + w).trim().length > maxC && cur) { ls.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); });
+            if (cur) ls.push(cur);
+            if (ls.length > maxL) { const k = ls.slice(0, maxL); k[maxL - 1] = k[maxL - 1].replace(/[.,;:\s]+$/, '') + '…'; return k; }
+            return ls;
+          };
+          const n = l.interventions.length;
+          const gap = 10, w = Math.floor((928 - (n - 1) * gap) / n), h = 166, y = 18;
+          const fills = ['#edf7f0', '#eaf4f9', '#fdf4e3'];
+          const pieces = l.interventions.map((item, i) => {
+            const x = 16 + i * (w + gap);
+            const sel = item.id === selIntId;
+            const tLines = wrapT(item.title, 26, 2);
+            const pLines = wrapT(item.pitch, 38, 2);
+            const tCol = sel ? '#ffffff' : '#1e241f';
+            const sCol = sel ? '#d5e6ea' : '#4a554c';
+            const kCol = sel ? '#9fe0b5' : '#24573e';
+            const tY = y + 48;
+            const pY = tY + tLines.length * 18 + 8;
+            return `
+              <g class="svg-piece" transform="${sel ? 'translate(0,-5)' : ''}" onclick="pickInt('${item.id}')">
+                <path d="${puzzlePath(x, y, w, h, i < n - 1, i > 0, false, false)}"
+                      fill="${sel ? '#165568' : fills[i % fills.length]}" stroke="${sel ? '#165568' : '#24573e'}"
+                      stroke-width="${sel ? 2.8 : 1.7}" stroke-dasharray="${sel ? 'none' : '6 3'}" />
+                <text x="${x + 22}" y="${y + 26}" font-size="10.2" font-weight="800" fill="${kCol}" letter-spacing="0.4">⚡ ${code}.${letters[i] || i + 1} · ${item.badge.toUpperCase()}</text>
+                ${tLines.map((ln, idx) => `<text x="${x + 22}" y="${tY + idx * 18}" font-size="14" font-weight="800" fill="${tCol}">${ln}</text>`).join('')}
+                ${pLines.map((ln, idx) => `<text x="${x + 22}" y="${pY + idx * 16}" font-size="11.3" fill="${sCol}">${ln}</text>`).join('')}
+                <rect x="${x + 22}" y="${y + h - 34}" width="${Math.min(w - 44, 210)}" height="22" rx="11" fill="${sel ? '#2f7a53' : '#24573e'}" />
+                <text x="${x + 22 + Math.min(w - 44, 210) / 2}" y="${y + h - 19.5}" text-anchor="middle" font-size="10.4" font-weight="750" fill="#ffffff">${sel ? '▼ Live Demo Open Below' : 'Click to run live demo →'}</text>
+              </g>
+            `;
+          });
+          const sIdx = l.interventions.findIndex(it => it.id === selIntId);
+          if (sIdx > -1) { const [sp] = pieces.splice(sIdx, 1); pieces.push(sp); }
+          return pieces.join('');
+        })()}</svg>
       </div>
     `;
   }
