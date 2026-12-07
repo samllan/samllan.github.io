@@ -597,9 +597,14 @@
         svgEl('text', { x: cx, y: p.y + p.h - 17.5, 'text-anchor': 'middle', 'font-size': 10.2, 'font-weight': 700, fill: sel || lit ? '#ffffff' : '#586157' }, sel ? `▼ ${badgeText}` : badgeText)
       );
       g.addEventListener('click', () => {
-        state.selectedBankDept = p.id;
-        const subs = getSubPiecesForDept(p.id);
-        state.selectedSubId = subs[0] ? subs[0].id : null;
+        if (state.selectedBankDept === p.id) {
+          state.selectedBankDept = null;
+          state.selectedSubId = null;
+        } else {
+          state.selectedBankDept = p.id;
+          const subs = getSubPiecesForDept(p.id);
+          state.selectedSubId = subs[0] ? subs[0].id : null;
+        }
         renderAll();
       });
       bankSvg.append(g);
@@ -620,20 +625,33 @@
     });
     bankCanvas.append(bankSvg);
 
-    /* ---- 2. INLINE SUB-JIGSAW FOR THE SELECTED DEPARTMENT DIRECTLY BELOW ---- */
+    /* ---- 2. INLINE SUB-JIGSAW (HIDDEN IF NO DEPARTMENT SELECTED) ---- */
+    const subSection = document.getElementById('rai-sub-section');
+    if (!state.selectedBankDept) {
+      if (subSection) subSection.hidden = true;
+      deepLab.hidden = true;
+      liveSim.hidden = true;
+      return;
+    }
+    if (subSection) subSection.hidden = false;
+
     const parent = BANK_PIECES.find((p) => p.id === state.selectedBankDept) || BANK_PIECES[1];
     const subPieces = getSubPiecesForDept(parent.id);
-    if (!subPieces.some((sp) => sp.id === state.selectedSubId)) {
+    if (state.selectedSubId && !subPieces.some((sp) => sp.id === state.selectedSubId)) {
       state.selectedSubId = subPieces[0] ? subPieces[0].id : null;
     }
-    const activeSub = subPieces.find((sp) => sp.id === state.selectedSubId) || subPieces[0];
+    const activeSub = state.selectedSubId ? subPieces.find((sp) => sp.id === state.selectedSubId) : null;
 
-    const subTitleWrap = el('div');
+    const headRow = el('div', { class: 'rai-head-with-art' });
+    const subTitleWrap = el('div', { class: 'rai-head-copy' });
     subTitleWrap.append(
       el('h3', null, `Inside ${parent.title}`),
-      el('p', null, `${parent.desc} Click any inner piece below to inspect its wrapped AI demo.`)
+      el('p', null, `${parent.desc} Select any inner piece below to see its everyday context and AI ideas (click again to collapse).`),
+      el('div', { style: 'margin-top:6px' })
     );
-    subHead.append(subTitleWrap, pill('teal', `${subPieces.length} inner workflows`));
+    subTitleWrap.lastChild.append(pill('teal', `${subPieces.length} inner workflows`));
+    headRow.append(subTitleWrap, buildSchematicSvg(parent.id));
+    subHead.append(headRow);
 
     const n = subPieces.length;
     const gap = 8;
@@ -676,19 +694,29 @@
         svgEl('text', { x: cx, y: y + h - 22.5, 'text-anchor': 'middle', 'font-size': 10.4, 'font-weight': 700, fill: sel || lit ? '#ffffff' : '#586157' }, sel ? `▼ ${badgeTxt}` : badgeTxt)
       );
       g.addEventListener('click', () => {
-        state.selectedSubId = sp.id;
+        state.selectedSubId = state.selectedSubId === sp.id ? null : sp.id;
         renderAll();
       });
       subSvg.append(g);
     });
     subCanvas.append(subSvg);
 
-    /* ---- 3. CONSOLIDATED FOCUSED CARD FOR THE SELECTED SUB-PIECE ---- */
-    if (activeSub) {
-      focusEl.append(buildFocusedCard(activeSub, parent));
+    /* ---- 3. LAYER 3: LEAF CONTEXT & AI IDEAS (HIDDEN IF NO SUB-PIECE SELECTED) ---- */
+    if (!activeSub) {
+      focusEl.hidden = true;
+      deepLab.hidden = true;
+      liveSim.hidden = true;
+      return;
     }
+    focusEl.hidden = false;
+    focusEl.append(buildFocusedCard(activeSub, parent));
 
-    /* ---- 4. TRANSPARENT INNER WORKINGS & LIVE INTERACTIVE DEMO ---- */
+    /* ---- 4. LAYER 4: FOCUSED LIVE DEMO (HIDDEN IF NO AI IDEA SELECTED) ---- */
+    if (state.selectedIdeaIdx[activeSub.id] === null) {
+      deepLab.hidden = true;
+      liveSim.hidden = true;
+      return;
+    }
     if (parent.id === 'lending') {
       deepLab.hidden = false;
       liveSim.hidden = true;
@@ -704,6 +732,38 @@
       renderWorkflowDeepCard(parent, activeSub);
     }
   }
+
+  /* Crisp scientific mini-schematics (184x70) for Layer 2 (Departments) & Layer 3 (Leaves) */
+  function buildSchematicSvg(key) {
+    const map = {
+      support: `<svg viewBox="0 0 184 70" role="img" aria-label="Support routing schematic"><rect x="4" y="14" width="52" height="24" rx="5" fill="#e2efe6" stroke="#24573e" stroke-width="1.3"/><text x="30" y="29" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e241f">Customer</text><path d="M56 26 L80 26" stroke="#24573e" stroke-width="1.5"/><polygon points="94,10 112,26 94,42 76,26" fill="#faeed5" stroke="#8a5a12" stroke-width="1.3"/><text x="94" y="29" text-anchor="middle" font-size="7.5" font-weight="700" fill="#7d5211">Guard</text><path d="M112 26 L132 16" stroke="#1d5066" stroke-width="1.5"/><path d="M112 26 L132 42" stroke="#24573e" stroke-width="1.5"/><rect x="132" y="6" width="48" height="19" rx="4" fill="#e0eff6" stroke="#1d5066"/><text x="156" y="18" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1d5066">Human</text><rect x="132" y="33" width="48" height="19" rx="4" fill="#e2efe6" stroke="#24573e"/><text x="156" y="45" text-anchor="middle" font-size="7.5" font-weight="700" fill="#24573e">Safe draft</text><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">FCA Consumer Duty routing</text></svg>`,
+      lending: `<svg viewBox="0 0 184 70" role="img" aria-label="Calibration drift schematic"><line x1="20" y1="52" x2="164" y2="52" stroke="#c5c8be"/><line x1="20" y1="10" x2="20" y2="52" stroke="#c5c8be"/><line x1="20" y1="52" x2="158" y2="12" stroke="#9aa396" stroke-dasharray="3 3"/><polyline points="20,52 60,40 105,27 156,14" fill="none" stroke="#24573e" stroke-width="2"/><polyline points="20,52 60,31 105,16 156,12" fill="none" stroke="#9e352c" stroke-width="2.2"/><circle cx="105" cy="16" r="3" fill="#9e352c"/><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">Predicted vs actual default risk</text></svg>`,
+      commercial: `<svg viewBox="0 0 184 70" role="img" aria-label="SME covenant headroom schematic"><line x1="16" y1="38" x2="168" y2="38" stroke="#9e352c" stroke-dasharray="3 2" stroke-width="1.2"/><polyline points="22,16 68,22 114,32 160,46" fill="none" stroke="#24573e" stroke-width="2.2"/><circle cx="160" cy="46" r="3.5" fill="#9e352c"/><text x="166" y="34" text-anchor="end" font-size="7.5" fill="#8e2e26">1.5× floor</text><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">60-day SME liquidity radar</text></svg>`,
+      fincrime: `<svg viewBox="0 0 184 70" role="img" aria-label="Mule network graph schematic"><line x1="34" y1="30" x2="84" y2="30" stroke="#9e352c" stroke-width="1.8"/><line x1="84" y1="30" x2="146" y2="12" stroke="#9e352c" stroke-width="1.5"/><line x1="84" y1="30" x2="146" y2="30" stroke="#9e352c" stroke-width="1.5"/><line x1="84" y1="30" x2="146" y2="48" stroke="#9e352c" stroke-width="1.5"/><circle cx="34" cy="30" r="8" fill="#fae5e2" stroke="#9e352c"/><circle cx="84" cy="30" r="9" fill="#9e352c"/><circle cx="146" cy="12" r="5" fill="#fff" stroke="#9e352c"/><circle cx="146" cy="30" r="5" fill="#fff" stroke="#9e352c"/><circle cx="146" cy="48" r="5" fill="#fff" stroke="#9e352c"/><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">APP scam &amp; mule-ring radar</text></svg>`,
+      engineering: `<svg viewBox="0 0 184 70" role="img" aria-label="Deterministic allow-list schematic"><rect x="10" y="14" width="46" height="30" rx="5" fill="#e0eff6" stroke="#1d5066"/><text x="33" y="32" text-anchor="middle" font-size="8" font-weight="700" fill="#1d5066">Agent</text><line x1="56" y1="29" x2="76" y2="29" stroke="#1e241f" stroke-width="1.4"/><rect x="76" y="10" width="42" height="38" rx="5" fill="#1e241f"/><text x="97" y="27" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">CODE</text><text x="97" y="38" text-anchor="middle" font-size="7.2" fill="#c6ebd4">GATE</text><line x1="118" y1="20" x2="138" y2="20" stroke="#24573e" stroke-width="1.5"/><text x="158" y="23" text-anchor="middle" font-size="8" font-weight="700" fill="#24573e">✓ Read</text><line x1="118" y1="38" x2="138" y2="38" stroke="#9e352c" stroke-width="1.5"/><text x="158" y="41" text-anchor="middle" font-size="8" font-weight="700" fill="#9e352c">✗ Write</text><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">1L platform guardrail API</text></svg>`,
+      governance: `<svg viewBox="0 0 184 70" role="img" aria-label="Three lines of defence schematic"><rect x="10" y="8" width="164" height="13" rx="3" fill="#e2efe6" stroke="#24573e"/><text x="92" y="17.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#24573e">1L · Delivery &amp; CDAIO Guardrails</text><rect x="10" y="25" width="164" height="13" rx="3" fill="#faeed5" stroke="#8a5a12"/><text x="92" y="34.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#7d5211">2L · Independent MRM (SS1/23)</text><rect x="10" y="42" width="164" height="13" rx="3" fill="#e0eff6" stroke="#1d5066"/><text x="92" y="51.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1d5066">3L · Internal Audit &amp; Board</text><text x="92" y="66" text-anchor="middle" font-size="7.6" fill="#586157">UK Three Lines of Defence</text></svg>`,
+      'stage-0': `<svg viewBox="0 0 184 70" role="img" aria-label="Data drift distribution shift"><path d="M16 50 Q52 6 88 50" fill="#e2efe6" stroke="#24573e" stroke-width="1.8"/><path d="M68 50 Q114 10 162 50" fill="rgba(158,53,44,.16)" stroke="#9e352c" stroke-width="1.8" stroke-dasharray="3 2"/><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">Training vs live shift (PSI)</text></svg>`,
+      'stage-1': `<svg viewBox="0 0 184 70" role="img" aria-label="Scorecard points bars"><rect x="20" y="10" width="94" height="9" rx="2" fill="#24573e"/><rect x="20" y="23" width="66" height="9" rx="2" fill="#1d5066"/><rect x="20" y="36" width="44" height="9" rx="2" fill="#5a3a66"/><text x="122" y="18" font-size="7.8" fill="#1e241f">+14 pts</text><text x="94" y="31" font-size="7.8" fill="#1e241f">+9 pts</text><text x="72" y="44" font-size="7.8" fill="#8e2e26">−18 pts</text><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">PDO weights &amp; monotonicity</text></svg>`,
+      'stage-2': `<svg viewBox="0 0 184 70" role="img" aria-label="SHAP factor split"><line x1="92" y1="8" x2="92" y2="50" stroke="#1e241f" stroke-width="1.2"/><rect x="92" y="12" width="52" height="9" rx="2" fill="#b44337"/><rect x="48" y="25" width="44" height="9" rx="2" fill="#24573e"/><rect x="92" y="38" width="32" height="9" rx="2" fill="#b44337"/><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">SHAP / LIME &amp; GDPR Art. 22</text></svg>`,
+      'stage-3': `<svg viewBox="0 0 184 70" role="img" aria-label="Cutoff threshold fairness"><rect x="16" y="12" width="68" height="36" rx="3" fill="#e2efe6"/><rect x="84" y="12" width="84" height="36" rx="3" fill="#fae5e2"/><line x1="84" y1="8" x2="84" y2="52" stroke="#1e241f" stroke-width="2"/><text x="50" y="33" text-anchor="middle" font-size="8" font-weight="700" fill="#24573e">Approve</text><text x="126" y="33" text-anchor="middle" font-size="8" font-weight="700" fill="#8e2e26">Review</text><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">Cutoff FNR / FPR &amp; ECE</text></svg>`,
+      'stage-4': `<svg viewBox="0 0 184 70" role="img" aria-label="ROC-AUC paradox chart"><polyline points="20,40 68,36 116,26 164,14" fill="none" stroke="#24573e" stroke-width="2"/><polyline points="20,46 68,38 116,22 164,18" fill="none" stroke="#9e352c" stroke-width="2" stroke-dasharray="3 2"/><text x="164" y="11" text-anchor="end" font-size="7.5" font-weight="700" fill="#24573e">AUC ↑</text><text x="164" y="30" text-anchor="end" font-size="7.5" font-weight="700" fill="#9e352c">ECE ✗</text><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">Headline trap → HOLD gate</text></svg>`,
+      'vuln-early-cues': `<svg viewBox="0 0 184 70" role="img" aria-label="Silent distress composite gauge"><path d="M36 48 A56 56 0 0 1 148 48" fill="none" stroke="#e4e7de" stroke-width="9" stroke-linecap="round"/><path d="M36 48 A56 56 0 0 1 132 18" fill="none" stroke="#1d5066" stroke-width="9" stroke-linecap="round"/><circle cx="92" cy="48" r="4" fill="#1e241f"/><line x1="92" y1="48" x2="128" y2="22" stroke="#1e241f" stroke-width="2"/><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">Care score → human outreach</text></svg>`,
+    };
+    const fallback = map[key] || (key && key.startsWith('support') ? map.support : key && key.startsWith('complaints') ? map.support : key && key.startsWith('sme') || key && key.startsWith('trade') || key && key.startsWith('covenant') ? map.commercial : key && key.startsWith('scam') || key && key.startsWith('aml') || key && key.startsWith('mule') ? map.fincrime : key && key.startsWith('legacy') || key && key.startsWith('incident') || key && key.startsWith('guardrail') ? map.engineering : map.governance);
+    const wrap = el('div', { class: 'rai-head-art' });
+    wrap.innerHTML = fallback;
+    return wrap;
+  }
+
+  /* AI Pillar tag per leaf (Predictive AI / Generative AI / Agentic AI) */
+  const LEAF_PILLAR = {
+    'stage-0': 'Predictive AI', 'stage-1': 'Predictive AI', 'stage-2': 'Predictive AI', 'stage-3': 'Predictive AI', 'stage-4': 'Predictive AI',
+    'support-triage': 'Agentic AI', 'complaints-drafting': 'Generative AI', 'vuln-early-cues': 'Predictive + Agentic AI',
+    'sme-credit-memo': 'Generative AI', 'trade-docs': 'Generative AI', 'covenant-radar': 'Predictive AI',
+    'scam-review': 'Predictive + Agentic AI', 'aml-triage': 'Generative AI', 'mule-network': 'Predictive AI',
+    'legacy-tests': 'Generative AI', 'incident-triage': 'Agentic AI', 'guardrail-ci': 'Agentic AI',
+    'mrm-assurance': 'Governance · All 3 Pillars', 'reg-horizon': 'Generative AI', 'shadow-ai-watch': 'Enterprise Guardrail',
+  };
 
   /* Beginner-clear + Veteran-resonant Leaf Context & Clickable AI Ideas (all 20 leaves) */
   const LEAF_CONTEXT = {
@@ -773,8 +833,8 @@
       situation: 'Quiet warning signs of financial distress or economic abuse sit scattered across chat logs, overdrafts, and sudden salary drops—long before a customer misses a mortgage payment.',
       steps: ['Account & chat signals arrive', 'Composite care score checked', 'Human specialist reaches out'],
       ideas: [
-        { title: 'Multi-Signal Care Score', tag: 'AI Agent', why: 'Combines salary drops, late-night spikes, and chat distress cues with exact triggering reasons.', result: 'Reaches vulnerable customers weeks before arrears.', focusUi: { vulnPreset: 'high' } },
-        { title: 'No-Bot-Outreach Guardrail', tag: 'Hard Guardrail', why: 'Strictly forbids automated chasers or bots from messaging flagged customers—humans only.', result: '100% empathetic specialist contact under FCA Duty.', focusUi: { vulnPreset: 'care' } },
+        { title: 'Early Distress Care Score', tag: 'AI Agent', why: 'Combines salary drops, late-night ATM spikes, and chat distress cues into one care score that alerts a human specialist.', result: 'Reaches vulnerable customers weeks before arrears.', focusUi: { vulnPreset: 'high' } },
+        { title: 'Human-Only Outreach Rule', tag: 'Hard Guardrail', why: 'Forbids automated chasers or chatbots from messaging flagged customers—trained human specialists only.', result: '100% empathetic specialist contact under FCA Duty.', focusUi: { vulnPreset: 'care' } },
       ],
     },
     'sme-credit-memo': {
@@ -880,9 +940,13 @@
     const ctx = LEAF_CONTEXT[piece.id];
     const box = el('div', { class: 'rai-leaf-box' });
 
-    const top = el('div', { class: 'rai-leaf-top' });
-    top.append(el('h4', null, `${piece.title}`), pill('teal', parentDept.title));
-    box.append(top);
+    const headRow = el('div', { class: 'rai-head-with-art', style: 'margin-bottom:12px' });
+    const copy = el('div', { class: 'rai-head-copy' });
+    const top = el('div', { class: 'rai-leaf-top', style: 'margin-bottom:4px' });
+    top.append(el('h4', null, piece.title), pill('teal', LEAF_PILLAR[piece.id] || parentDept.title));
+    copy.append(top, el('p', { class: 'rai-piece-row-desc', style: 'margin:0' }, `Part of ${parentDept.title} — ${piece.desc}`));
+    headRow.append(copy, buildSchematicSvg(piece.id));
+    box.append(headRow);
 
     if (ctx) {
       const ctxGrid = el('div', { class: 'rai-leaf-ctx-grid' });
@@ -900,9 +964,9 @@
       ctxGrid.append(cSit, cFlow);
       box.append(ctxGrid);
 
-      box.append(el('div', { class: 'rai-idea-heading' }, 'Where AI agents & guardrails fit best here — click any idea to inspect it below:'));
+      box.append(el('div', { class: 'rai-idea-heading' }, 'AI interventions for this step — click any option to open its live demo below:'));
       const grid = el('div', { class: 'rai-idea-grid' });
-      const activeIdx = state.selectedIdeaIdx[piece.id] || 0;
+      const activeIdx = piece.id in state.selectedIdeaIdx ? state.selectedIdeaIdx[piece.id] : 0;
 
       ctx.ideas.forEach((idea, idx) => {
         const isSel = idx === activeIdx;
@@ -911,15 +975,13 @@
         cTop.append(el('span', null, idea.title), pill(isSel ? 'pass' : 'neutral', idea.tag));
         card.append(cTop, el('p', null, idea.why), el('span', { class: 'rai-idea-result' }, `Result: ${idea.result}`));
         card.addEventListener('click', () => {
-          state.selectedIdeaIdx[piece.id] = idx;
-          if (idea.focusLens) {
-            state.activeAi.add(idea.focusLens);
-          }
-          if (idea.focusCat) {
+          state.selectedIdeaIdx[piece.id] = isSel ? null : idx;
+          if (!isSel && idea.focusLens) state.activeAi.add(idea.focusLens);
+          if (!isSel && idea.focusCat) {
             state.category = idea.focusCat;
             root.querySelectorAll('[data-cat]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.cat === idea.focusCat ? 'true' : 'false'));
           }
-          if (idea.focusUi) {
+          if (!isSel && idea.focusUi) {
             const u = idea.focusUi;
             if ('complaintIdx' in u) state.leafUi.complaintIdx = u.complaintIdx;
             if (u.vulnPreset === 'high') state.leafUi.vulnCues = new Set(['salary', 'atm', 'bereave']);
@@ -984,12 +1046,15 @@
     const activeIdea = ctx && ctx.ideas[state.selectedIdeaIdx[wf.id] || 0];
     head.append(
       el('div', null),
-      pill(aiOn ? 'pass' : 'neutral', activeIdea ? activeIdea.tag : (aiOn ? `AI Active · ${wf.autonomy}` : 'Human-only baseline'))
+      pill(aiOn ? 'pass' : 'neutral', LEAF_PILLAR[wf.id] || (activeIdea ? activeIdea.tag : 'Bounded AI'))
     );
     head.firstChild.append(
       el('h3', null, activeIdea ? `Live interactive demo · ${activeIdea.title}` : `Inside ${wf.title} — wrapped demo package`),
       el('p', null, activeIdea ? `${activeIdea.why} (${activeIdea.result})` : 'Premise, bounded AI method, concrete result change, and live interactive proof.')
     );
+    if (parent.id === 'engineering' || parent.id === 'governance') {
+      panels.append(el('p', { class: 'rai-probe-note', style: 'margin-top:0' }, 'Three Lines of Defence: 1st Line (Delivery & CDAIO / AI Centre of Excellence platform guardrails) · 2nd Line (Independent Model Risk / MRM challenge under PRA SS1/23) · 3rd Line (Internal Audit & Board).'));
+    }
 
     const pmr = buildPmrStrip(wf.id);
     if (pmr) panels.append(pmr);
@@ -1433,11 +1498,16 @@
       state.showAllCreditLenses = !state.showAllCreditLenses;
       renderAll();
     });
-    headRight.append(showAllBtn, pill('teal', 'Live Python data'));
+    headRight.append(showAllBtn, pill('teal', LEAF_PILLAR[subPiece.id] || 'Predictive AI'));
     head.append(titleDiv, headRight);
 
     const pmr = buildPmrStrip(`stage-${s}`);
     if (pmr) panels.append(pmr);
+    if (s === 2) {
+      panels.append(el('p', { class: 'rai-probe-note', style: 'margin-top:0' }, 'UK GDPR Article 22 note: automated lending flags require meaningful explanation and human underwriter review—this live lab produces both factor attribution and actionable recourse.'));
+    } else if (s === 3) {
+      panels.append(el('p', { class: 'rai-probe-note', style: 'margin-top:0' }, 'Banking scale note: this synthetic stress cohort uses a balanced 50% review cutoff so calibration drift is visually legible; in prime UK retail portfolios, PD cutoffs sit around 2–10% with the exact same ROC-AUC vs calibration failure mode.'));
+    }
 
     // Stage controls for Stages 0, 3, 4
     if (s === 0 || s === 3 || s === 4) {
