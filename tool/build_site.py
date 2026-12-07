@@ -71,7 +71,7 @@ PROJECTS = [
     dict(
         id='weather',
         title='Modelling seasonal weather',
-        image='assets/weather.webp',
+        image='assets/card-weather.webp',
         line='Seasonal Fourier curves, overfitting checks and weather dashboards at The AA.',
         intro='Weather repeats on a yearly cycle, so a reliable forecast has to join December smoothly back to January without memorising one unusual year’s storms. At The AA, I built seasonal Fourier models and automated dashboards integrated into company-wide weather tools, alongside vehicle-movement analyses across millions of records. Move the harmonics slider below and toggle yearly noise on or off to see extra complexity shrink this year’s fit error while making next year’s forecast worse.',
         summary=[
@@ -84,7 +84,7 @@ PROJECTS = [
     dict(
         id='tuberculosis',
         title='Counting bacteria in microscope images',
-        image='assets/tuberculosis.webp',
+        image='assets/card-tuberculosis.webp',
         line='Two-stage detection and cell counting for tuberculosis microscopy.',
         intro='Faint, overlapping tuberculosis bacteria are slow to count by eye, and an automated counter can look close on a whole slide while miscounting individual spots. For my MSc at St Andrews (Distinction, Dean’s Award), I built a two-stage PyTorch pipeline using Faster R-CNN to locate candidate regions and ResNeXt-50 to count cells in each crop, saving every overlay so specialists can inspect errors directly.',
         visual='tuberculosis',
@@ -110,7 +110,7 @@ PROJECTS = [
     dict(
         id='words',
         title='A map of words',
-        image='assets/words.webp',
+        image='assets/card-words.webp',
         line='Explore 484 words and step across synonym neighbourhoods by meaning.',
         intro='Alphabetical dictionaries hide how one word shifts meaning depending on its neighbours. Built with Nina Sushko at St Andrews (Nina led the visual design while I built the data model and D3 graph logic), this map links 484 words by shared synonyms, using distance for closeness of meaning and size for frequency. Try the four senses of “watch” below or open the full map.',
         visit=('Open the full word map', 'https://samllan.github.io/Words/', True),
@@ -120,7 +120,7 @@ PROJECTS = [
     dict(
         id='community',
         title='AI Society Leeds & AI² Forum',
-        image='assets/card-community.webp',
+        image='assets/card-community-v2.webp',
         line='Founded AI Society Leeds and ran 20+ sessions across research, healthcare and industry.',
         intro='I founded AI Society Leeds, served as President, and helped run over 20 AI² Forum sessions between 2022 and 2024. The series brought researchers, clinicians and engineers together to critique new methods openly and practise explaining complex technical work clearly to non-specialists.',
         links=[
@@ -156,7 +156,7 @@ PROJECTS = [
     dict(
         id='telescope',
         title='Mapping the Milky Way by radio',
-        image='assets/telescope.webp',
+        image='assets/card-telescope.webp',
         line='Hardware setup, Python signal cleaning and sky maps from a mesh radio telescope.',
         intro='For my Durham MPhys project, I worked hands-on with a student-built mesh radio telescope to measure hydrogen emissions and map how the Milky Way rotates. Separating faint galactic signals from real instrument noise meant pairing practical hardware work directly with repeatable analysis code.',
         visual='telescope',
@@ -164,7 +164,7 @@ PROJECTS = [
     dict(
         id='ultrasound',
         title='Reconstructing shapes from ultrasound',
-        image='assets/card-ultrasound.webp',
+        image='assets/card-ultrasound-v2.webp',
         line='Training PyTorch models to reconstruct target shapes straight from raw ultrasound echoes.',
         intro='Standard ultrasound scanners rely on hand-tuned beamforming maths to turn raw sound echoes into cross-section images. Here I tested how well PyTorch models can learn target shapes straight from simulated radio-frequency waveforms without an explicit beamforming stage.',
         summary=[
@@ -176,7 +176,7 @@ PROJECTS = [
     dict(
         id='medicine',
         title='Clinical reasoning exercise',
-        image='assets/medicine.webp',
+        image='assets/card-medicine.webp',
         line='Weekend Imperial health hackathon tool for practising differential diagnosis.',
         intro='Medical students remember more when they commit to a diagnosis and defend it than when they passively read answers. Built from scratch over a weekend at an Imperial health hackathon, this exercise presents a clinical case and image, asks for a differential diagnosis first, and follows up with targeted probing questions.',
         visual='medicine',
