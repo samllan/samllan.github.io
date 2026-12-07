@@ -789,176 +789,12 @@
     }
   }
 
-  /* Larger, taller 50%-width scientific schematics (420x210) for Layer 2 (Departments) & Layer 3 (Leaves) */
+  /* 73 unique ultimate 420x210 schematics (loaded from responsible-ai-visuals.js) for Layers 2, 3 & 4 */
   function buildSchematicSvg(key) {
-    const map = {
-      support: `<svg viewBox="0 0 420 210" role="img" aria-label="Support routing schematic">
-        <rect x="12" y="64" width="96" height="52" rx="8" fill="#e2efe6" stroke="#24573e" stroke-width="1.8"/>
-        <text x="60" y="86" text-anchor="middle" font-size="12" font-weight="800" fill="#1e241f">Customer</text>
-        <text x="60" y="103" text-anchor="middle" font-size="10.5" fill="#434d43">Call / Chat</text>
-        <line x1="108" y1="90" x2="144" y2="90" stroke="#24573e" stroke-width="2.2"/>
-        <polygon points="184,36 226,90 184,144 142,90" fill="#faeed5" stroke="#8a5a12" stroke-width="2"/>
-        <text x="184" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#7d5211">CODE</text>
-        <text x="184" y="101" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7d5211">GUARD</text>
-        <path d="M226 90 L264 46" stroke="#1d5066" stroke-width="2.2"/>
-        <path d="M226 90 L264 134" stroke="#24573e" stroke-width="2.2"/>
-        <rect x="264" y="18" width="144" height="52" rx="8" fill="#e0eff6" stroke="#1d5066" stroke-width="1.8"/>
-        <text x="336" y="40" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d5066">✓ Human Care Team</text>
-        <text x="336" y="57" text-anchor="middle" font-size="10" fill="#1d5066">Bereavement / distress</text>
-        <rect x="264" y="108" width="144" height="52" rx="8" fill="#e2efe6" stroke="#24573e" stroke-width="1.8"/>
-        <text x="336" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#24573e">✓ Safe Guided Reply</text>
-        <text x="336" y="147" text-anchor="middle" font-size="10" fill="#24573e">Verified policy · ✕ No waivers</text>
-        <text x="210" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Hard code routing under FCA Consumer Duty</text>
-      </svg>`,
-      lending: `<svg viewBox="0 0 420 210" role="img" aria-label="Calibration drift schematic">
-        <line x1="48" y1="156" x2="392" y2="156" stroke="#b9beb2" stroke-width="1.5"/>
-        <line x1="48" y1="20" x2="48" y2="156" stroke="#b9beb2" stroke-width="1.5"/>
-        <line x1="48" y1="156" x2="380" y2="26" stroke="#9aa396" stroke-dasharray="5 4" stroke-width="1.6"/>
-        <polyline points="48,156 144,120 252,78 378,28" fill="none" stroke="#24573e" stroke-width="3.4"/>
-        <polyline points="48,156 144,92 252,42 378,28" fill="none" stroke="#9e352c" stroke-width="3.6"/>
-        <circle cx="252" cy="42" r="6" fill="#9e352c"/>
-        <rect x="130" y="12" width="174" height="22" rx="11" fill="#fae5e2" stroke="#9e352c" stroke-width="1.2"/>
-        <text x="217" y="27" text-anchor="middle" font-size="10.5" font-weight="800" fill="#8e2e26">Variable-income drift (ECE 0.113)</text>
-        <text x="378" y="88" text-anchor="end" font-size="11" font-weight="800" fill="#24573e">Salaried (steady)</text>
-        <text x="122" y="148" font-size="10" fill="#6f786c">Perfect match (dashed)</text>
-        <text x="216" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Predicted vs actual default risk (ECE accuracy check)</text>
-      </svg>`,
-      commercial: `<svg viewBox="0 0 420 210" role="img" aria-label="SME covenant headroom schematic">
-        <line x1="28" y1="156" x2="392" y2="156" stroke="#c5c8be" stroke-width="1.4"/>
-        <line x1="28" y1="112" x2="392" y2="112" stroke="#9e352c" stroke-dasharray="6 4" stroke-width="2"/>
-        <text x="32" y="102" font-size="11" font-weight="800" fill="#8e2e26">Safety floor (1.5× debt cover)</text>
-        <polyline points="44,44 152,58 260,84 368,136" fill="none" stroke="#24573e" stroke-width="3.8"/>
-        <circle cx="44" cy="44" r="5" fill="#24573e"/><circle cx="152" cy="58" r="5" fill="#24573e"/>
-        <circle cx="260" cy="84" r="5.5" fill="#d97706"/><circle cx="368" cy="136" r="7" fill="#9e352c"/>
-        <rect x="234" y="24" width="156" height="24" rx="12" fill="#faeed5" stroke="#8a5a12" stroke-width="1.3"/>
-        <text x="312" y="40" text-anchor="middle" font-size="10.8" font-weight="800" fill="#7d5211">60-day early warning</text>
-        <text x="44" y="173" text-anchor="middle" font-size="10.5" font-weight="700" fill="#586157">Q1 (2.8×)</text>
-        <text x="152" y="173" text-anchor="middle" font-size="10.5" font-weight="700" fill="#586157">Q2 (2.3×)</text>
-        <text x="260" y="173" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8a5a12">Q3 (1.7×)</text>
-        <text x="368" y="173" text-anchor="middle" font-size="10.5" font-weight="800" fill="#8e2e26">Q4 (1.25×)</text>
-        <text x="210" y="196" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">60-day SME cash-headroom radar</text>
-      </svg>`,
-      fincrime: `<svg viewBox="0 0 420 210" role="img" aria-label="Mule network graph schematic">
-        <line x1="88" y1="88" x2="188" y2="88" stroke="#9e352c" stroke-width="3.2"/>
-        <line x1="216" y1="88" x2="328" y2="34" stroke="#9e352c" stroke-width="2.4"/>
-        <line x1="216" y1="88" x2="328" y2="88" stroke="#9e352c" stroke-width="2.4"/>
-        <line x1="216" y1="88" x2="328" y2="142" stroke="#9e352c" stroke-width="2.4"/>
-        <rect x="14" y="64" width="82" height="48" rx="10" fill="#fae5e2" stroke="#9e352c" stroke-width="1.8"/>
-        <text x="55" y="85" text-anchor="middle" font-size="12" font-weight="800" fill="#8e2e26">£14,200</text>
-        <text x="55" y="102" text-anchor="middle" font-size="10" fill="#8e2e26">34ms check</text>
-        <circle cx="204" cy="88" r="28" fill="#9e352c"/>
-        <text x="204" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Mule A</text>
-        <text x="204" y="100" text-anchor="middle" font-size="9.5" fill="#fde8e6">11 mins</text>
-        <rect x="316" y="18" width="90" height="32" rx="16" fill="#fff" stroke="#9e352c" stroke-width="1.8"/>
-        <text x="361" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e241f">Acct B (£3.6k)</text>
-        <rect x="316" y="72" width="90" height="32" rx="16" fill="#fff" stroke="#9e352c" stroke-width="1.8"/>
-        <text x="361" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e241f">Acct C (£3.5k)</text>
-        <rect x="316" y="126" width="90" height="32" rx="16" fill="#fff" stroke="#9e352c" stroke-width="1.8"/>
-        <text x="361" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e241f">Acct D (£7.1k)</text>
-        <text x="210" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">APP scam pause + 4-account mule-ring graph</text>
-      </svg>`,
-      engineering: `<svg viewBox="0 0 420 210" role="img" aria-label="Deterministic allow-list schematic">
-        <rect x="14" y="54" width="94" height="68" rx="8" fill="#e0eff6" stroke="#1d5066" stroke-width="1.8"/>
-        <text x="61" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#1d5066">AI Agent</text>
-        <text x="61" y="102" text-anchor="middle" font-size="10" fill="#1d5066">Proposes JSON</text>
-        <line x1="108" y1="88" x2="146" y2="88" stroke="#1e241f" stroke-width="2.2"/>
-        <rect x="146" y="34" width="112" height="108" rx="9" fill="#1e241f"/>
-        <text x="202" y="78" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">CODE</text>
-        <text x="202" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#c6ebd4">ALLOW-LIST</text>
-        <text x="202" y="114" text-anchor="middle" font-size="9.5" fill="#9fb0a4">100% deterministic</text>
-        <line x1="258" y1="62" x2="294" y2="62" stroke="#24573e" stroke-width="2.6"/>
-        <rect x="294" y="38" width="114" height="46" rx="7" fill="#e2efe6" stroke="#24573e" stroke-width="1.8"/>
-        <text x="351" y="59" text-anchor="middle" font-size="11.5" font-weight="800" fill="#24573e">✓ Read / Draft</text>
-        <text x="351" y="75" text-anchor="middle" font-size="9.5" fill="#24573e">Fast (&lt;5ms)</text>
-        <line x1="258" y1="116" x2="294" y2="116" stroke="#9e352c" stroke-width="2.6"/>
-        <rect x="294" y="94" width="114" height="46" rx="7" fill="#fae5e2" stroke="#9e352c" stroke-width="1.8"/>
-        <text x="351" y="115" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8e2e26">✕ Ledger Write</text>
-        <text x="351" y="131" text-anchor="middle" font-size="9.5" fill="#8e2e26">Hard blocked in code</text>
-        <text x="210" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Platform gateway stops unauthorised actions before ledger</text>
-      </svg>`,
-      governance: `<svg viewBox="0 0 420 210" role="img" aria-label="Three lines of defence schematic">
-        <rect x="16" y="16" width="388" height="42" rx="7" fill="#e2efe6" stroke="#24573e" stroke-width="1.8"/>
-        <text x="30" y="42" font-size="12" font-weight="800" fill="#24573e">1st Line · Delivery &amp; Platform Guardrails</text>
-        <text x="390" y="42" text-anchor="end" font-size="10.5" font-weight="700" fill="#24573e">CI Code</text>
-        <rect x="16" y="68" width="388" height="42" rx="7" fill="#faeed5" stroke="#8a5a12" stroke-width="1.8"/>
-        <text x="30" y="94" font-size="12" font-weight="800" fill="#7d5211">2nd Line · Independent Model Risk (PRA SS1/23)</text>
-        <text x="390" y="94" text-anchor="end" font-size="10.5" font-weight="700" fill="#7d5211">PASS / HOLD</text>
-        <rect x="16" y="120" width="388" height="42" rx="7" fill="#e0eff6" stroke="#1d5066" stroke-width="1.8"/>
-        <text x="30" y="146" font-size="12" font-weight="800" fill="#1d5066">3rd Line · Internal Audit &amp; Board Assurance</text>
-        <text x="390" y="146" text-anchor="end" font-size="10.5" font-weight="700" fill="#1d5066">Sign-Off</text>
-        <text x="210" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">UK Banking Three Lines of Defence governance</text>
-      </svg>`,
-      'stage-0': `<svg viewBox="0 0 420 210" role="img" aria-label="Data drift distribution shift">
-        <line x1="20" y1="146" x2="400" y2="146" stroke="#b9beb2" stroke-width="1.5"/>
-        <path d="M28 146 Q116 20 204 146" fill="#e2efe6" stroke="#24573e" stroke-width="3"/>
-        <path d="M160 146 Q274 28 388 146" fill="rgba(158,53,44,.16)" stroke="#9e352c" stroke-width="3" stroke-dasharray="6 4"/>
-        <text x="116" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#24573e">Training Baseline</text>
-        <text x="282" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#9e352c">Live Data (PSI 0.323)</text>
-        <line x1="158" y1="92" x2="232" y2="92" stroke="#9e352c" stroke-width="2.2"/>
-        <polygon points="232,87 242,92 232,97" fill="#9e352c"/>
-        <rect x="220" y="114" width="160" height="22" rx="11" fill="#fae5e2" stroke="#9e352c" stroke-width="1.2"/>
-        <text x="300" y="129" text-anchor="middle" font-size="10.5" font-weight="800" fill="#8e2e26">Pauses at ≥ 0.25 review limit</text>
-        <text x="210" y="188" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Incoming budget shift caught before scoring</text>
-      </svg>`,
-      'stage-1': `<svg viewBox="0 0 420 210" role="img" aria-label="Scorecard points bars">
-        <rect x="24" y="24" width="212" height="28" rx="5" fill="#24573e"/>
-        <text x="246" y="43" font-size="11.5" font-weight="800" fill="#1e241f">Payment history (+14 pts)</text>
-        <rect x="24" y="66" width="148" height="28" rx="5" fill="#1d5066"/>
-        <text x="182" y="85" font-size="11.5" font-weight="800" fill="#1e241f">Savings buffer (+9 pts)</text>
-        <rect x="24" y="108" width="102" height="28" rx="5" fill="#9e352c"/>
-        <text x="136" y="127" font-size="11.5" font-weight="800" fill="#8e2e26">High debt (−18 pts · strictly worse)</text>
-        <rect x="96" y="148" width="228" height="22" rx="11" fill="#e2efe6" stroke="#24573e" stroke-width="1.2"/>
-        <text x="210" y="163" text-anchor="middle" font-size="10.5" font-weight="800" fill="#24573e">20 points doubles repayment odds (PDO)</text>
-        <text x="210" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Plain banking points &amp; common-sense direction checks</text>
-      </svg>`,
-      'stage-2': `<svg viewBox="0 0 420 210" role="img" aria-label="SHAP factor split">
-        <line x1="210" y1="16" x2="210" y2="138" stroke="#1e241f" stroke-width="2"/>
-        <rect x="210" y="24" width="132" height="26" rx="4" fill="#b44337"/>
-        <text x="348" y="42" font-size="11.5" font-weight="800" fill="#8e2e26">+Debt (risk ↑)</text>
-        <rect x="96" y="64" width="114" height="26" rx="4" fill="#24573e"/>
-        <text x="90" y="82" text-anchor="end" font-size="11.5" font-weight="800" fill="#24573e">History (risk ↓)</text>
-        <rect x="210" y="104" width="84" height="26" rx="4" fill="#b44337"/>
-        <text x="300" y="122" font-size="11.5" font-weight="800" fill="#8e2e26">+Card use</text>
-        <rect x="64" y="146" width="292" height="22" rx="11" fill="#e2efe6" stroke="#24573e" stroke-width="1.2"/>
-        <text x="210" y="161" text-anchor="middle" font-size="10.5" font-weight="800" fill="#24573e">Flip path: +1.2 mo savings clears 50% (GDPR Art. 22)</text>
-        <text x="210" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Fair-share factor split (SHAP) &amp; customer recourse</text>
-      </svg>`,
-      'stage-3': `<svg viewBox="0 0 420 210" role="img" aria-label="Cutoff threshold fairness">
-        <rect x="22" y="28" width="178" height="106" rx="7" fill="#e2efe6" stroke="#24573e" stroke-width="1.5"/>
-        <rect x="200" y="28" width="198" height="106" rx="7" fill="#fae5e2" stroke="#9e352c" stroke-width="1.5"/>
-        <line x1="200" y1="16" x2="200" y2="148" stroke="#1e241f" stroke-width="3"/>
-        <text x="111" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#24573e">Auto-Approve</text>
-        <text x="111" y="96" text-anchor="middle" font-size="10.5" fill="#24573e">Low missed defaults</text>
-        <text x="299" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#8e2e26">Human Review</text>
-        <text x="299" y="96" text-anchor="middle" font-size="10.5" fill="#8e2e26">22.1 pp subgroup gap</text>
-        <rect x="148" y="148" width="104" height="20" rx="10" fill="#1e241f"/>
-        <text x="200" y="162" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">50% Cutoff</text>
-        <text x="210" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Group fairness (FNR/FPR) &amp; accuracy check (ECE)</text>
-      </svg>`,
-      'stage-4': `<svg viewBox="0 0 420 210" role="img" aria-label="ROC-AUC paradox chart">
-        <line x1="34" y1="150" x2="386" y2="150" stroke="#b9beb2" stroke-width="1.5"/>
-        <line x1="34" y1="98" x2="386" y2="98" stroke="#9e352c" stroke-dasharray="5 4" stroke-width="1.5"/>
-        <text x="40" y="90" font-size="10.5" font-weight="700" fill="#8e2e26">0.070 HOLD limit</text>
-        <polyline points="44,110 152,92 260,64 368,30" fill="none" stroke="#24573e" stroke-width="3.6"/>
-        <polyline points="44,132 152,108 260,66 368,52" fill="none" stroke="#9e352c" stroke-width="3.6" stroke-dasharray="6 4"/>
-        <circle cx="368" cy="30" r="5" fill="#24573e"/><circle cx="368" cy="52" r="5.5" fill="#9e352c"/>
-        <text x="374" y="24" text-anchor="end" font-size="11.5" font-weight="800" fill="#24573e">Ranking AUC ↑ 0.870</text>
-        <text x="374" y="72" text-anchor="end" font-size="11.5" font-weight="800" fill="#9e352c">Error ECE ✗ 0.113</text>
-        <text x="210" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Headline-score trap → automatically HOLDS release</text>
-      </svg>`,
-      'vuln-early-cues': `<svg viewBox="0 0 420 210" role="img" aria-label="Silent distress composite gauge">
-        <path d="M88 136 A122 122 0 0 1 332 136" fill="none" stroke="#e4e7de" stroke-width="20" stroke-linecap="round"/>
-        <path d="M88 136 A122 122 0 0 1 298 52" fill="none" stroke="#1d5066" stroke-width="20" stroke-linecap="round"/>
-        <circle cx="210" cy="136" r="9" fill="#1e241f"/>
-        <line x1="210" y1="136" x2="294" y2="58" stroke="#1e241f" stroke-width="4" stroke-linecap="round"/>
-        <rect x="136" y="150" width="148" height="22" rx="11" fill="#e0eff6" stroke="#1d5066" stroke-width="1.3"/>
-        <text x="210" y="165" text-anchor="middle" font-size="10.8" font-weight="800" fill="#1d5066">Score 60+ → Human Specialist</text>
-        <text x="210" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Pay drop + late-night ATM + chat cues (zero bots)</text>
-      </svg>`,
-    };
-    const fallback = map[key] || (key && (key.startsWith('support') || key.startsWith('complaints')) ? map.support : key && (key.startsWith('sme') || key.startsWith('trade') || key.startsWith('covenant')) ? map.commercial : key && (key.startsWith('scam') || key.startsWith('aml') || key.startsWith('mule')) ? map.fincrime : key && (key.startsWith('legacy') || key.startsWith('incident') || key.startsWith('guardrail')) ? map.engineering : map.governance);
+    const v = window.RAI_VISUALS || {};
+    const svg = v[key] || v.governance || '';
     const wrap = el('div', { class: 'rai-head-art' });
-    wrap.innerHTML = fallback;
+    wrap.innerHTML = svg;
     return wrap;
   }
 
@@ -1270,15 +1106,18 @@
     const wf = subPiece.wf;
     const aiOn = state.activeAi.has(wf.id);
     const ctx = LEAF_CONTEXT[wf.id];
-    const activeIdea = ctx && ctx.ideas[state.selectedIdeaIdx[wf.id] || 0];
-    head.append(
-      el('div', null),
-      pill(aiOn ? 'pass' : 'neutral', LEAF_PILLAR[wf.id] || (activeIdea ? activeIdea.tag : 'Bounded AI'))
-    );
-    head.firstChild.append(
+    const activeIdeaIdx = state.selectedIdeaIdx[wf.id] || 0;
+    const activeIdea = ctx && ctx.ideas[activeIdeaIdx];
+    const headRow = el('div', { class: 'rai-head-with-art' });
+    const headCopy = el('div', { class: 'rai-head-copy' });
+    headCopy.append(
       el('h3', null, activeIdea ? `Live interactive demo · ${activeIdea.title}` : `Inside ${wf.title} — wrapped demo package`),
-      el('p', null, activeIdea ? `${activeIdea.why} (${activeIdea.result})` : 'Premise, bounded AI method, concrete result change, and live interactive proof.')
+      el('p', null, activeIdea ? `${activeIdea.why} (${activeIdea.result})` : 'Premise, bounded AI method, concrete result change, and live interactive proof.'),
+      el('div', { style: 'margin-top:8px' })
     );
+    headCopy.lastChild.append(pill(aiOn ? 'pass' : 'neutral', LEAF_PILLAR[wf.id] || (activeIdea ? activeIdea.tag : 'Bounded AI')));
+    headRow.append(headCopy, buildSchematicSvg(`${wf.id}:${activeIdeaIdx}`));
+    head.append(headRow);
 
     const pmr = buildPmrStrip(wf.id);
     if (pmr) panels.append(pmr);
@@ -1787,14 +1626,16 @@
     const activeIdea = ctx && ctx.ideas[activeIdeaIdx] ? ctx.ideas[activeIdeaIdx] : null;
     const focusLens = activeIdea && activeIdea.focusLens ? activeIdea.focusLens : null;
 
-    const titleDiv = el('div');
+    const headRow = el('div', { class: 'rai-head-with-art' });
+    const titleDiv = el('div', { class: 'rai-head-copy' });
     titleDiv.append(
       el('h3', null, activeIdea ? `Live interactive demo · ${activeIdea.title}` : `Inside Stage ${j.step} · ${j.title}`),
-      el('p', null, activeIdea ? `${activeIdea.why} (${activeIdea.result})` : j.traditional_summary)
+      el('p', null, activeIdea ? `${activeIdea.why} (${activeIdea.result})` : j.traditional_summary),
+      el('div', { style: 'margin-top:8px' })
     );
-    const headRight = el('div', { class: 'rai-seg-row' });
-    headRight.append(pill('teal', LEAF_PILLAR[subPiece.id] || 'Predictive AI'));
-    head.append(titleDiv, headRight);
+    titleDiv.lastChild.append(pill('teal', LEAF_PILLAR[subPiece.id] || 'Predictive AI'));
+    headRow.append(titleDiv, buildSchematicSvg(`${subPiece.id}:${activeIdeaIdx}`));
+    head.append(headRow);
 
     const pmr = buildPmrStrip(`stage-${s}`);
     if (pmr) panels.append(pmr);
