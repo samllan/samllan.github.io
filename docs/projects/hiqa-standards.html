@@ -37,6 +37,12 @@
   }
 
   .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 22px 84px; }
+  .portfolio-return { position: sticky; top: 0; z-index: 5; background: var(--paper); }
+  .portfolio-return .back {
+    display: inline-flex; align-items: center; min-height: 44px;
+    color: var(--muted); font-size: .88rem; text-decoration: none;
+  }
+  .portfolio-return .back:hover, .portfolio-return .back:focus-visible { color: var(--ink); text-decoration: underline; }
 
   header.top {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
@@ -81,6 +87,7 @@
 
   /* Cascading Tier Card */
   .tier {
+    scroll-margin-top: 48px;
     background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
     padding: 20px 22px; box-shadow: 0 2px 12px rgba(25, 35, 28, 0.04);
     animation: fadeUp 0.2s ease;
@@ -253,9 +260,9 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="portfolio-return"><a class="back" href="../index.html#work">← All work</a></div>
   <header class="top">
     <div>
-      <p class="jigsaw-instruction"><a href="../#work">← All work</a></p>
       <div class="eyebrow">HIQA · Ireland’s Health Information and Quality Authority</div>
       <h1>How health evidence becomes better care</h1>
       <p class="sub">What happens when patients say they went home unsure which medicines to take? Follow how HIQA uses feedback like this, alongside research and inspections, to shape national care standards. The interactive examples use illustrative data.</p>

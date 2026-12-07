@@ -34,7 +34,7 @@ PROJECTS = [
     dict(
         id='phd',
         title='Lymphoma image analysis',
-        image='assets/card-phd.webp',
+        image='assets/card-phd-v2.webp',
         line='Processing nearly a terabyte of cancer tissue scans across cells, patches and cores.',
         intro='Whole-slide cancer scans run into gigabytes each and are slow to label, so reliable medical imaging starts with clean data pipelines before any neural network runs. For my PhD at the University of Leeds, I turned nearly a terabyte of diffuse large B-cell lymphoma scans into 1,109 tissue cores, 229,683 patches and 9.13 million single-cell images. Try the cropping tool below that halved core extraction time from 6 to 3 seconds, inspect the 81-run grading and subtype benchmark, and see how visual explanations and unfamiliar-input tests reveal what the models rely on and where they still fail.',
         visit=('Open the full PhD logbook', '../research/', False),
@@ -48,7 +48,7 @@ PROJECTS = [
     dict(
         id='responsible-ai',
         title='Credit risk & banking AI agents',
-        image='assets/card-responsible-ai.webp',
+        image='assets/card-responsible-ai-v2.webp',
         line='Interactive credit lending workflow and six-department bank map showing traditional logic first, then explainable AI and guardrails.',
         intro='When someone asks for help with repayments, when should an assistant hand the conversation to a person? When a loan application is flagged, what should a reviewer check? Explore those decisions and the safeguards behind them in this interactive banking work sample.',
         links=[
@@ -66,7 +66,7 @@ PROJECTS = [
     dict(
         id='research-atlas',
         title='Research map',
-        image='assets/card-research-atlas.webp',
+        image='assets/card-research-atlas-v2.webp',
         line='Explore 8,000 published papers visually and compare what studies actually found.',
     ),
     dict(
@@ -93,7 +93,7 @@ PROJECTS = [
     dict(
         id='morrow',
         title='Morrow Plan',
-        image='assets/card-morrow.webp',
+        image='assets/card-morrow-v2.webp',
         line='Voice-first reflection organised by calendar day and topic without duplicate notes.',
         intro='Recording a quick thought should take one tap, yet diary notes filed only by date are hard to pull back together months later when you want everything you said about one idea. Morrow Plan is a voice-first notebook that links each recording, note or photo to both its calendar day and a running topic list without making duplicate copies. Switch views below to see how one entry lives in both places.',
         visit=('Open Morrow Plan', 'https://morrowplan.com/', True),
@@ -102,7 +102,7 @@ PROJECTS = [
     dict(
         id='lorbefor',
         title='Lorbefor',
-        image='assets/card-lorbefor.webp',
+        image='assets/card-lorbefor-v2.webp',
         line='Organising local meet-ups with shareable browser invites and live attendance.',
         intro='Most local event apps stall because friends will not install a new app just to check where a meet-up is. Lorbefor starts with one real gathering: the host pins a time and place on the map and drops a plain web link into an existing group chat so anyone can reply straight in the browser. Step through the three stages below to see how invites and shared attendance work together.',
         visit=('Open Lorbefor', 'https://lorbefor.com/', True),
@@ -133,7 +133,7 @@ PROJECTS = [
     dict(
         id='music',
         title='Music Note Rain',
-        image='assets/card-music.webp',
+        image='assets/card-music-v2.webp',
         line='Falling piano notes synced to live audio with adjustable practice speed.',
         intro='Learning a piano piece means lining up pitch, rhythm and both hands at once. Music Note Rain pairs live browser audio with falling piano notes so you can slow a passage down and watch how the hands fit together without losing the musical phrase. Press Play below and try the speed controls.',
         summary=[
@@ -145,7 +145,7 @@ PROJECTS = [
     dict(
         id='lanes',
         title='Finding lane markings',
-        image='assets/card-lanes.webp',
+        image='assets/card-lanes-v2.webp',
         line='Mask the road region, isolate lane paint and fit left and right boundaries.',
         intro='Before reaching for a neural network, simple geometry and colour filtering show how much of a road-vision task you can solve transparently, and where those rules break. From self-driving-car coursework, this short Python pipeline masks the road ahead, isolates yellow and white lane paint, and fits clean left and right boundaries. Drag the slider below to compare the raw frame with the fitted lines.',
         links=[
@@ -185,7 +185,7 @@ PROJECTS = [
     dict(
         id='boat',
         title='Strathclyde boat challenge',
-        image='assets/card-boat.webp',
+        image='assets/card-boat-v2.webp',
         line='Furthest-travelling build in the towing-tank challenge, plus Team Player award.',
         intro='In a Strathclyde towing-tank engineering challenge, our team had a fixed deadline to design, build and test a model boat on the water. I contributed a key design decision and worked closely with the group through build and testing, reaching the furthest distance in the competition and winning the Team Player award.',
         visual='boat',
@@ -720,7 +720,7 @@ for idx, p in enumerate(PROJECTS):
         continue
     if project == 'phd':
         cards.append(work_card('research/', 'research-logbook', 'PhD logbook',
-                               'Browse all 83 research entries, scripts and figures behind the thesis.', 'assets/card-logbook.webp', eager=True))
+                               'Browse all 83 research entries, scripts and figures behind the thesis.', 'assets/card-logbook-v2.webp', eager=True))
     visit = p.get('visit')
     action = ''
     if visit:

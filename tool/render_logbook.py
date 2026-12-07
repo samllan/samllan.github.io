@@ -442,8 +442,8 @@ def render_logbook(research, *, project=None):
     settings = json.loads(settings_path.read_text(encoding="utf-8")) if settings_path.is_file() else {
         "project title": "The PhD logbook",
         "root label": "PhD logbook",
-        "back label": "PhD project",
-        "back url": "../projects/phd.html",
+        "back label": "All work",
+        "back url": "../index.html#work",
         "source url": "https://github.com/samllan/samllan.github.io/tree/main/site/research/examples",
     }
     settings.setdefault("starter url", "starter/" if project_samples else "../starter/")
