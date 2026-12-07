@@ -1,63 +1,96 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research map — Samuel Llanwarne</title><meta name="description" content="Explore 8,000 published papers visually and compare what studies actually found.">
-<link rel="stylesheet" href="../style.css?v=53e3f51b03"><link rel="stylesheet" href="../assets/atlas.css?v=8930583c5d"></head><body><a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="../index.html">Samuel Llanwarne</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="https://github.com/samllan">GitHub ↗</a></nav></header><main id="main" class="project atlas">
-  <a class="back" href="../index.html#work">← All work</a>
-  <section class="project-intro atlas-intro">
-    <h1>Research map</h1>
-    <p class="intro">Finding out whether studies actually agree usually means reading dozens of papers one by one. This interactive map arranges 8,000 PubMed papers (alongside a Wikipedia set) by text similarity, topics and citation links so you can spot neighbourhoods visually, search by title, and compare up to three studies side by side with direct links back to their abstracts.</p>
-  </section>
-  <section class="atlas-shell" aria-label="Interactive research map">
-    <div class="atlas-toolbar">
-      <div class="atlas-sources" role="group" aria-label="Collection">
-        <button type="button" data-source="papers" aria-pressed="true">Research papers</button>
-        <button type="button" data-source="wiki" aria-pressed="false">Wikipedia</button>
-      </div>
-      <label class="atlas-arrange">Arrange by
-        <select id="atlas-method">
-          <option value="blend">Text and references</option><option value="text">Text similarity</option>
-          <option value="topics">Topic mixtures</option><option value="links">Citation proximity</option>
-        </select>
-      </label>
-    </div>
-    <div class="atlas-grid">
-      <div class="atlas-map">
-        <div id="atlas-canvas-wrap" class="atlas-canvas-wrap">
-          <canvas id="atlas-canvas" aria-label="Map of the selected collection. Use the title filter to find and select records with a keyboard."></canvas>
-          <div class="atlas-map-top"><span id="atlas-count" role="status">Loading map…</span><span id="atlas-map-hint">Select a dot to compare</span></div>
-          <div id="atlas-tooltip" class="atlas-tooltip" hidden></div>
-          <div class="atlas-zoom" role="group" aria-label="Map zoom">
-            <button id="atlas-minus" type="button" aria-label="Zoom out">−</button>
-            <button id="atlas-plus" type="button" aria-label="Zoom in">+</button>
-            <button id="atlas-reset" type="button">Reset view</button>
-          </div>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Map — Samuel Llanwarne</title>
+<meta name="description" content="Explore 8,000 papers and compare what they actually studied, measured and found.">
+<link rel="stylesheet" href="../assets/atlas.css?v=4a99e79940">
+<script src="../assets/atlas.js?v=4a99e79940" defer></script>
+</head>
+<body data-design="field">
+<header class="atlas-header">
+  <div>
+    <a class="portfolio-link" href="../index.html#work">← All work</a>
+    <h1>Research Map</h1>
+    <p class="project-lead">Find related studies, then check what they actually measured. Start with three papers on an Alzheimer’s biomarker, or explore the map by text, topics and citations.</p>
+    <p id="dataset-count"></p>
+  </div>
+  <div class="source-switch" inert role="group" aria-label="Dataset">
+    <button id="papers" type="button">Research papers</button>
+    <button id="wiki" type="button">Wikipedia</button>
+  </div>
+</header>
+<p class="load-status" role="status" id="atlas-load">Loading the research map…</p>
+<main class="workspace" inert>
+  <section class="map-workbench" aria-label="Research map">
+    <div class="map-surface">
+      <div class="legend" id="legend" aria-label="Map key"></div>
+      <div class="plot">
+        <canvas id="map" tabindex="0" aria-label="Scatter map. Use arrow keys to pan and plus or minus to zoom. Use records in the sidebar or title search to select records with a keyboard."></canvas>
+        <section id="inspector" class="inspector" aria-labelledby="selection-title" hidden>
+          <div class="inspector-top"><div><p id="group-meta"></p><h2 id="selection-title"></h2></div><button id="close-group" class="icon" aria-label="Close group">×</button></div>
+          <div id="selection"></div>
+        </section>
+        <div class="map-buttons" role="group" aria-label="Zoom and reset">
+          <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset</button>
         </div>
-        <div class="atlas-key" id="atlas-key"></div>
+        <div id="map-message" class="map-message" hidden></div>
       </div>
-      <aside class="atlas-side" aria-label="Find and compare records">
-        <label class="atlas-filter" for="atlas-query">Find by title</label>
-        <input type="search" id="atlas-query" placeholder="Try amyloid or sleep" autocomplete="off">
-        <div id="atlas-results" class="atlas-results" hidden></div>
-        <div class="atlas-compare-head"><h2>Compare</h2><span id="atlas-pick-count" aria-live="polite">0 of 3</span></div>
-        <p class="atlas-empty" id="atlas-empty">Pick up to three dots, or choose a match from the title search.</p>
-        <ol class="atlas-picks" id="atlas-picks"></ol>
-        <p id="atlas-status" role="status" class="atlas-status"></p>
-        <button id="atlas-open" class="atlas-primary" type="button" disabled>View summary</button>
-        <button id="atlas-example" class="atlas-example" type="button">Try the three-paper example</button>
-      </aside>
+      <div class="map-footer">
+        <div class="map-status"><p id="visible"></p><p id="hover"></p></div>
+        <label class="control detail">Map detail <output id="detail-value" for="detail"></output>
+          <input id="detail" type="range" min="0" max="6" value="6"></label>
+      </div>
+    </div>
+    <div class="toolbar">
+      <label class="control">Arrange by <select id="method">
+        <option value="blend">Text + citations</option><option value="text">Text similarity</option>
+        <option value="topics">Topic mixtures</option><option value="links">Citation proximity</option>
+      </select></label>
+      <label class="control">Highlight <select id="highlight">
+        <option value="all">All records</option><option value="selected">In comparison</option>
+        <option value="related">Selected + text neighbours</option><option value="saved">Starred by me</option>
+      </select></label>
+      <div class="finder">
+        <label class="control" for="search">Find a paper</label>
+        <div class="search-input"><input id="search" type="search" placeholder="Search titles…"><button type="button" id="search-close" aria-label="Close search results" hidden>×</button></div>
+        <section id="search-results" class="search-results" aria-label="Search results" hidden></section>
+      </div>
+      <details class="settings">
+        <summary>Map settings</summary>
+        <div class="settings-body">
+          <label class="control">Colour <select id="colour"><option value="alignment">Text alignment</option><option value="review">Reviewed agreement only</option><option value="text">Text variation</option></select></label>
+          <label class="control">Circle size <select id="size"><option value="reach">Popularity</option><option value="count">Record count</option></select></label>
+          <label class="control">Group labels <select id="naming"><option value="topics">Main topics</option><option value="representative">Representative title</option></select></label>
+          <label class="control">Move newer records outward <output id="recency-value" for="recency"></output>
+            <input id="recency" type="range" min="0" max="100" step="5" value="0"></label>
+        </div>
+      </details>
     </div>
   </section>
-  <details class="atlas-methods project-detail">
-    <summary>How the map is made</summary>
-    <p id="atlas-explanation"></p>
-    <p>The papers come from PubMed, with citation data from NIH iCite. The other collection uses Simple English Wikipedia. The three-paper example draws on the original abstracts.</p>
-  </details>
-  <p class="atlas-credit">This project follows on from the exploration patterns in <a href="words.html">A map of words</a>, the visualisation I built with Nina Sushko at St Andrews.</p>
-  <dialog class="atlas-dialog" id="atlas-dialog" aria-labelledby="atlas-dialog-title">
-    <div class="atlas-dialog-head"><h2 id="atlas-dialog-title">Comparison</h2><form method="dialog"><button type="submit" autofocus>Close</button></form></div>
-    <div id="atlas-dialog-content"></div>
+  <aside class="side" aria-label="Comparison and navigation">
+    <section id="basket" class="basket" aria-labelledby="basket-title">
+      <div class="basket-heading"><h2 id="basket-title">Compare papers</h2><span id="tray-count">0 / 3</span></div>
+      <p id="basket-help"></p>
+      <button id="checked-example" class="example" hidden>Find three example papers</button>
+      <ol id="basket-list"></ol>
+      <button id="view-summary" class="primary" disabled>View summary</button>
+    </section>
+    <section id="nearby" aria-label="Groups in view"></section>
+  </aside>
+  <dialog id="compare-dialog" aria-labelledby="compare-title">
+    <div class="summary-heading"><div><p id="summary-meta"></p><h2 id="compare-title">Comparison summary</h2></div><button id="close-summary" class="icon" aria-label="Close summary">×</button></div>
+    <div id="comparison"></div>
   </dialog>
-  <noscript><p>The interactive map requires JavaScript.</p></noscript>
+  <p id="status" class="sr" role="status"></p>
 </main>
-<footer><span>Samuel Llanwarne</span><a href="https://github.com/samllan">GitHub ↗</a></footer><script src="../assets/atlas.js?v=8930583c5d" defer></script></body></html>
+<section class="atlas-notes" aria-label="Sources and methods">
+  <p id="source-details"></p>
+  <p>Arrange the map by text similarity (MiniLM), topic mixtures, links, or a blend of text and links. Map detail and zoom reveal smaller groups. Similar wording helps you find related work. To compare findings, check the population, measure, outcome and time period.</p>
+  <p>Paper colour starts with average MiniLM similarity to the five nearest text neighbours. Circle size can show popularity on a logarithmic scale or the number of records in a group. The reviewed-agreement view uses assessments of comparable claims. Grey circles have no comparable review. Wikipedia activity uses edit counts from the sampled pages.</p>
+  <p>The collections use <a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a>, <a href="https://icite.od.nih.gov/">NIH iCite</a> and <a href="https://simple.wikipedia.org/">Simple English Wikipedia</a>. Wikipedia excerpts link to the source revision. The three checked paper summaries link to the original records. Stars and review notes stay in this browser.</p>
+  <p>This project builds on <a href="words.html">A map of words</a>, the visualisation I built with Nina Sushko at St Andrews.</p>
+</section>
+</body>
+</html>

@@ -709,14 +709,13 @@ for idx, p in enumerate(PROJECTS):
         continue
     if project == 'research-atlas':
         atlas = ROOT / 'site' / 'research-atlas'
-        version = hashlib.sha256(b''.join((atlas / name).read_bytes() for name in ('atlas.css', 'atlas.js'))).hexdigest()[:10]
-        for name in ('atlas.css', 'atlas.js'):
+        assets = ('atlas.css', 'atlas.js', 'atlas-map.json', 'atlas-vectors.json', 'atlas-evidence.json')
+        version = hashlib.sha256(b''.join((atlas / name).read_bytes() for name in assets)).hexdigest()[:10]
+        for name in assets:
             shutil.copyfile(atlas / name, OUT / 'assets' / name)
-        body = (atlas / 'page.html').read_text(encoding='utf-8')
-        stylesheet = f'<link rel="stylesheet" href="../assets/atlas.css?v={version}">'
-        script = f'<script src="../assets/atlas.js?v={version}" defer></script>'
+        page = (atlas / 'page.html').read_text(encoding='utf-8')
         (OUT / 'projects' / 'research-atlas.html').write_text(
-            document(p['title'], p['line'], body, '../', script, stylesheet), encoding='utf-8')
+            page.replace('{{atlas-version}}', version), encoding='utf-8')
         continue
     if project == 'phd':
         cards.append(work_card('research/', 'research-logbook', 'PhD logbook',
