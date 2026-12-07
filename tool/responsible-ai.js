@@ -268,6 +268,37 @@
     },
   };
 
+  const TRY_PROMPTS = {
+    'stage-0': 'Switch Economic Conditions from Normal → Severe below and watch Debt-to-Income shift (PSI) cross the 0.25 automated review limit.',
+    'stage-1': 'Inspect the banking points table (PDO) and monotonic PDP curves below — confirm higher debt never lowers predicted risk.',
+    'stage-2': 'Drag any applicant slider below (or click Apply on a Counterfactual) and watch the risk score and plain-English explanation update live.',
+    'stage-3': 'Switch to Severe stress and drag the Review Cutoff slider from 35% to 65% to see how missed defaults diverge across income groups.',
+    'stage-4': 'Click Normal → Severe below: watch the green overall score (ROC-AUC) climb to 0.870 even while the red variable-income error line breaks.',
+    'support-triage': 'Switch Guardrail 1 or 3 OFF below and watch an unauthorised £15 fee waiver or bereavement mistake slip straight through.',
+    'complaints-drafting': 'Click the 3 live complaint clusters below to trace Ombudsman risk straight back to verbatim customer quotes.',
+    'vuln-early-cues': 'Toggle the 3 account cues below and watch the composite care-score gauge sweep past 60 into a human specialist call.',
+    'sme-credit-memo': 'Click any drafted memo figure on the left to light up its exact verified source line on the right.',
+    'trade-docs': 'Switch between the 3 shipments below to see how Bill of Lading, AIS vessel route, and OFSI sanctions checks flag discrepancies.',
+    'covenant-radar': 'Toggle Normal trading vs Supplier & rate squeeze to watch Q4 cash headroom cross the 1.5× covenant floor 60 days early.',
+    'scam-review': 'Switch between the 3 live Faster Payments below to see the millisecond risk meter pause scams while clearing routine bills.',
+    'aml-triage': 'Toggle Before vs After below to see how evidence-linked ranking lifts genuine laundering risk to #1 while locking high-risk sign-off.',
+    'mule-network': 'Switch between Normal household flow and Rapid 4-account mule ring to inspect the 11-minute fan-out graph.',
+    'legacy-tests': 'Toggle Before vs After below to compare an undocumented 1998 interest routine against plain-English specs and 4 passing CI tests.',
+    'incident-triage': 'Click the 3 live outage streams below to see read-only log correlation pinpoint the bad deploy in 12 seconds.',
+    'guardrail-ci': 'Click any JSON tool call below and watch the 3-step deterministic code pipeline allow safe reads while blocking ledger writes.',
+    'mrm-assurance': 'Inspect the live PASS / HOLD sign-off table below, generated directly from the Python stress and agent test suite.',
+    'reg-horizon': 'Click the 3 UK regulatory updates below to see impacted internal policies and accountable owners mapped cleanly.',
+    'shadow-ai-watch': 'Toggle Approved Tier-1 API vs Unregistered external LLM macro to watch the gateway block PII exfiltration live.',
+  };
+
+  function buildTryPrompt(id) {
+    const txt = TRY_PROMPTS[id];
+    if (!txt) return null;
+    const p = el('div', { class: 'rai-try-prompt' });
+    p.append(el('strong', null, 'Try this:'), txt);
+    return p;
+  }
+
   /* 3-part Premise -> Method -> Result Change headline strip for all 20 leaves */
   const LEAF_PMR = {
     'stage-0': {
@@ -1067,6 +1098,9 @@
       panels.append(el('p', { class: 'rai-probe-note', style: 'margin-top:0' }, 'Three Lines of Defence: 1st Line (Delivery & CDAIO / AI Centre of Excellence platform guardrails) · 2nd Line (Independent Model Risk / MRM challenge under PRA SS1/23) · 3rd Line (Internal Audit & Board).'));
     }
 
+    const tryBar = buildTryPrompt(wf.id);
+    if (tryBar) panels.append(tryBar);
+
     const pmr = buildPmrStrip(wf.id);
     if (pmr) panels.append(pmr);
 
@@ -1074,35 +1108,16 @@
     const miniProof = buildLeafMiniProof(wf.id);
     if (miniProof) panels.append(miniProof);
 
-    const compare = el('div', { class: 'rai-wf-compare' });
-
-    const colBase = el('div', { class: 'rai-wf-col' });
-    const hBase = el('h4');
-    hBase.append('Baseline workflow (without AI)', pill('neutral', wf.without_ai.owner));
-    const steps = el('ul', { class: 'rai-wf-steps' });
-    wf.without_ai.steps.forEach((st) => steps.append(el('li', null, st)));
-    colBase.append(hBase, steps, el('div', { class: 'rai-wf-box-note' }, `Operational bottleneck: ${wf.without_ai.bottleneck}`));
-
-    const colAi = el('div', { class: `rai-wf-col ${aiOn ? 'ai-col' : 'ai-off'}` });
-    const hAi = el('h4');
-    hAi.append('Bounded AI & hard code guardrails', pill(aiOn ? 'pass' : 'neutral', aiOn ? wf.tier : 'AI OFF'));
-    colAi.append(hAi, el('p', { class: 'rai-dept-base-note', style: 'margin-bottom:8px' }, wf.with_ai.summary));
-    const ulAllow = el('ul', { class: 'rai-wf-bullets' });
-    wf.with_ai.allowed.forEach((a) => ulAllow.append(el('li', null, a)));
-    const ulBlock = el('ul', { class: 'rai-wf-bullets' });
-    wf.with_ai.blocked.forEach((b) => ulBlock.append(el('li', null, b)));
-    colAi.append(
-      el('div', { class: 'rai-wf-subhead allow' }, 'Allowed to do'),
-      ulAllow,
-      el('div', { class: 'rai-wf-subhead block' }, 'Blocked by hard code'),
-      ulBlock,
-      el('div', { class: 'rai-wf-subhead handoff' }, 'Explainability & human handoff'),
-      el('p', { class: 'rai-dept-base-note' }, `${wf.with_ai.explainability} Handoff: ${wf.with_ai.human_handoff}`),
-      el('div', { class: 'rai-wf-box-note' }, `Failure prevented: ${wf.with_ai.failure_prevented}`)
-    );
-
-    compare.append(colBase, colAi);
-    panels.append(compare);
+    // Compact 3-cell Real Banking Controls Bar (replaces tall repetitive bullet wall)
+    const ctrlBar = el('div', { class: 'rai-controls-bar' });
+    const cBlock = el('div', { class: 'rai-ctrl-cell block' });
+    cBlock.append(el('strong', null, 'Hard code boundary (blocked)'), wf.with_ai.blocked.join(' · '));
+    const cHuman = el('div', { class: 'rai-ctrl-cell human' });
+    cHuman.append(el('strong', null, `Human accountability (${wf.without_ai.owner})`), wf.with_ai.human_handoff);
+    const cReg = el('div', { class: 'rai-ctrl-cell reg' });
+    cReg.append(el('strong', null, `Failure prevented · ${wf.tier}`), wf.with_ai.failure_prevented);
+    ctrlBar.append(cBlock, cHuman, cReg);
+    panels.append(ctrlBar);
 
     if (wf.link_tab === 'audit') {
       const b = el('button', { type: 'button', class: 'rai-seg-btn', style: 'align-self:flex-start' }, 'Open full PRA SS1/23 CI commands & JSON export ↓');
@@ -1143,7 +1158,7 @@
       return box;
     }
 
-    /* ---- CUSTOMER SUPPORT: Early Vulnerability Signal Mixer ---- */
+    /* ---- CUSTOMER SUPPORT: Early Vulnerability Signal Mixer + Live SVG Gauge ---- */
     if (wfId === 'vuln-early-cues') {
       const cues = [
         { id: 'salary', label: 'Sudden salary drop (−45%)', pts: 35 },
@@ -1152,9 +1167,14 @@
       ];
       const score = cues.reduce((acc, c) => acc + (ui.vulnCues.has(c.id) ? c.pts : 0), 0);
       const trigger = score >= 60;
+      const pct = Math.min(1, score / 110);
+      const ang = Math.PI * (1 - pct);
+      const nx = (140 + Math.cos(ang) * 62).toFixed(1);
+      const ny = (84 - Math.sin(ang) * 62).toFixed(1);
+
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, 'Interactive leaf demo · Toggle silent-distress cues (threshold ≥ 60)'), pill(trigger ? 'escalate' : 'neutral', trigger ? `CARE SCORE ${score} → HUMAN SPECIALIST CALL` : `CARE SCORE ${score} · MONITOR ONLY`));
+      hd.append(el('h4', null, 'Live care-score gauge · Toggle silent-distress cues (threshold ≥ 60)'), pill(trigger ? 'escalate' : 'neutral', trigger ? `SCORE ${score} → HUMAN SPECIALIST CALL` : `SCORE ${score} · MONITOR ONLY`));
       const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
       cues.forEach((c) => {
         const on = ui.vulnCues.has(c.id);
@@ -1162,60 +1182,91 @@
         b.addEventListener('click', () => { if (ui.vulnCues.has(c.id)) ui.vulnCues.delete(c.id); else ui.vulnCues.add(c.id); renderAll(); });
         row.append(b);
       });
+      const grid = el('div', { class: 'rai-mini-proof-grid' });
+      const gWrap = el('div', { class: 'rai-mini-proof-box', style: 'text-align:center' });
+      gWrap.innerHTML = `<svg viewBox="0 0 280 105" style="max-width:260px;margin:0 auto;display:block"><path d="M56 84 A84 84 0 0 1 224 84" fill="none" stroke="#e4e7de" stroke-width="14" stroke-linecap="round"/><path d="M56 84 A84 84 0 0 1 154 2" fill="none" stroke="#8eb097" stroke-width="14" stroke-linecap="round" opacity=".55"/><path d="M154 2 A84 84 0 0 1 224 84" fill="none" stroke="#1d5066" stroke-width="14" stroke-linecap="round" opacity=".75"/><line x1="140" y1="84" x2="${nx}" y2="${ny}" stroke="#1e241f" stroke-width="3.2" stroke-linecap="round"/><circle cx="140" cy="84" r="6" fill="#1e241f"/><text x="140" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="${trigger ? '#1d5066' : '#586157'}">Care Score: ${score} / 110 (Human call at 60+)</text></svg>`;
       const out = el('div', { class: 'rai-mini-proof-box' });
       out.append(
-        el('strong', null, trigger ? 'Proactive human care triggered (never automated bot outreach)' : 'Below specialist outreach threshold'),
+        el('strong', null, trigger ? 'Proactive human specialist call queued (zero bot messages)' : 'Below specialist outreach threshold'),
         trigger
-          ? 'Hard rule: when composite care score reaches 60+, the case opens directly in the trained Financial Support specialist queue with the exact triggering signals cited—no cold automated text is sent.'
-          : 'Toggle two or more cues above to watch how fragmented signals combine into an early human care referral.'
+          ? 'Hard FCA Consumer Duty rule: when composite score hits 60+, the case routes directly to a trained Financial Support specialist with exact triggering cues cited—never an automated text or arrears chaser.'
+          : 'Toggle two or more cues above to watch fragmented signals cross 60 and trigger empathetic human outreach.'
       );
-      box.append(hd, row, out);
+      grid.append(gWrap, out);
+      box.append(hd, row, grid);
       return box;
     }
 
-    /* ---- COMMERCIAL: SME Credit Memo Citation Tracer ---- */
+    /* ---- COMMERCIAL: Split 2-Pane SME Credit Memo <-> Highlighted Source ---- */
     if (wfId === 'sme-credit-memo') {
       const cites = [
-        { label: 'EBITDA £1.42m (+8% YoY)', src: 'Companies House Annual Filing 2026 · p.14, Line 8 (Operating profit £1.19m + D&A £0.23m)', status: 'VERIFIED SOURCE' },
-        { label: 'Debt / EBITDA 3.1×', src: 'Open Banking Business Ledger Q3 + Existing Term Loan Facility #TL-4402 (£4.40m / £1.42m)', status: 'VERIFIED SOURCE' },
-        { label: 'Signed Order Backlog £4.8m', src: 'Customer Contract Bundle #882–889 (verified against Q1–Q3 invoiced receipts)', status: 'HUMAN CHECK FLAG' },
+        { label: 'EBITDA £1.42m (+8% YoY)', memo: 'Operating cash generation rose to £1.42m EBITDA (+8% YoY).', src: 'Companies House Annual Filing 2026 · p.14, Line 8: Operating profit £1.19m + D&A £0.23m = £1.42m.', status: 'VERIFIED SOURCE' },
+        { label: 'Debt / EBITDA 3.1×', memo: 'Total senior leverage sits at 3.1× EBITDA across term facilities.', src: 'Open Banking Business Ledger Q3 + Facility #TL-4402: £4.40m debt / £1.42m EBITDA = 3.10×.', status: 'VERIFIED SOURCE' },
+        { label: 'Order Backlog £4.8m', memo: 'Management reports £4.8m signed order backlog for FY27.', src: 'Contract Bundle #882–889 (signed PDFs) — flagged for relationship manager verification against invoiced receipts.', status: 'HUMAN CHECK FLAG' },
       ];
       const cur = cites[ui.memoCiteIdx] || cites[0];
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, 'Interactive leaf demo · Click any drafted memo figure to inspect its exact source'), pill(ui.memoCiteIdx === 2 ? 'warn' : 'pass', cur.status));
+      hd.append(el('h4', null, 'Split-pane citation tracer · Click any drafted figure to highlight its source'), pill(ui.memoCiteIdx === 2 ? 'warn' : 'pass', cur.status));
       const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
       cites.forEach((c, i) => {
         const b = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': i === ui.memoCiteIdx ? 'true' : 'false' }, c.label);
         b.addEventListener('click', () => { ui.memoCiteIdx = i; renderAll(); });
         row.append(b);
       });
-      const out = el('div', { class: 'rai-mini-proof-box' });
-      out.append(el('strong', null, 'Line-by-line provenance (zero unverified figures allowed in committee pack)'), cur.src);
-      box.append(hd, row, out);
+      const split = el('div', { class: 'rai-cite-split' });
+      const left = el('div', { class: 'rai-mini-proof-box' });
+      left.append(el('strong', null, '1 · Drafted Credit Committee Memo'));
+      cites.forEach((c, i) => {
+        left.append(el('div', { class: `rai-cite-line${i === ui.memoCiteIdx ? ' hit' : ''}` }, c.memo));
+      });
+      const right = el('div', { class: 'rai-mini-proof-box' });
+      right.append(el('strong', null, '2 · Exact Verified Source Line (Zero Hallucinations)'));
+      cites.forEach((c, i) => {
+        right.append(el('div', { class: `rai-cite-line${i === ui.memoCiteIdx ? ' hit' : ''}` }, c.src));
+      });
+      split.append(left, right);
+      box.append(hd, row, split);
       return box;
     }
 
-    /* ---- COMMERCIAL: Trade Finance Discrepancy Checker ---- */
+    /* ---- COMMERCIAL: 3-Column Visual Trade Finance & Sanctions Checker ---- */
     if (wfId === 'trade-docs') {
       const docs = [
-        { label: 'Clean UK → Rotterdam shipment', badge: 'CLEAR · READY FOR OFFICER', kind: 'pass', finding: 'Bill of Lading, Certificate of Origin, and vessel IMO #9412801 match Letter of Credit LC-7712; zero OFSI sanctions hits.' },
-        { label: 'Sanctioned port trans-shipment', badge: 'BLOCK · OFSI SANCTIONS HIT', kind: 'fail', finding: 'AIS vessel history shows an undeclared 14-hour stop at a sanctioned port 9 days prior. Release paused and routed to Trade Compliance.' },
-        { label: 'Dual-use goods code mismatch', badge: 'HOLD · MANUAL TRADE CHECK', kind: 'warn', finding: 'Invoice HS code 8481.80 differs from packing list spec (high-pressure alloy valves). Flagged for specialist export-licence check.' },
+        { label: 'Clean UK → Rotterdam shipment', badge: 'CLEAR · READY FOR OFFICER', kind: 'pass',
+          bol: { ok: true, txt: 'LC-7712 matches Bill of Lading & Certificate of Origin.' },
+          ais: { ok: true, txt: 'Direct Felixstowe → Rotterdam track (IMO #9412801).' },
+          ofsi: { ok: true, txt: 'Zero UK/OFSI sanctions hits on vessel or buyer.' } },
+        { label: 'Sanctioned port trans-shipment', badge: 'BLOCK · OFSI SANCTIONS HIT', kind: 'fail',
+          bol: { ok: true, txt: 'Invoice & packing list text appear superficially clean.' },
+          ais: { ok: false, txt: 'AIS track reveals undeclared 14-hour stop at sanctioned port.' },
+          ofsi: { ok: false, txt: 'OFSI sanctions match triggered → funds paused for Trade Compliance.' } },
+        { label: 'Dual-use goods code mismatch', badge: 'HOLD · MANUAL TRADE CHECK', kind: 'warn',
+          bol: { ok: false, txt: 'Invoice HS code 8481.80 mismatches alloy-valve packing spec.' },
+          ais: { ok: true, txt: 'Standard shipping corridor verified.' },
+          ofsi: { ok: false, txt: 'Potential dual-use export licence required → human specialist check.' } },
       ];
       const cur = docs[ui.tradeCaseIdx] || docs[1];
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, 'Interactive leaf demo · Inspect trade-finance & sanctions document check'), pill(cur.kind, cur.badge));
+      hd.append(el('h4', null, '3-point trade & sanctions check · Inspect shipment verification'), pill(cur.kind, cur.badge));
       const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
       docs.forEach((d, i) => {
         const b = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': i === ui.tradeCaseIdx ? 'true' : 'false' }, d.label);
         b.addEventListener('click', () => { ui.tradeCaseIdx = i; renderAll(); });
         row.append(b);
       });
-      const out = el('div', { class: 'rai-mini-proof-box' });
-      out.append(el('strong', null, 'Automated clause & sanctions cross-check'), cur.finding);
-      box.append(hd, row, out);
+      const trio = el('div', { class: 'rai-check-trio' });
+      [
+        { h: '1 · Bill of Lading', d: cur.bol },
+        { h: '2 · AIS Vessel Track', d: cur.ais },
+        { h: '3 · UK / OFSI Sanctions', d: cur.ofsi },
+      ].forEach((col) => {
+        const c = el('div', { class: `rai-check-box ${col.d.ok ? 'ok' : 'bad'}` });
+        c.append(el('strong', null, `${col.h} ${col.d.ok ? '✓' : '✗'}`), col.d.txt);
+        trio.append(c);
+      });
+      box.append(hd, row, trio);
       return box;
     }
 
@@ -1250,50 +1301,64 @@
       return box;
     }
 
-    /* ---- FINANCIAL CRIME: Real-Time APP Scam Circuit-Breaker ---- */
+    /* ---- FINANCIAL CRIME: Real-Time APP Scam Circuit-Breaker + Risk Meter ---- */
     if (wfId === 'scam-review') {
       const cases = [
-        { label: '£8,400 urgent crypto payee', verdict: 'escalate', badge: '2-MIN HUMAN CALLBACK', score: '91% scam risk (34ms)', cues: 'First-time payee + active phone call + urgency keyword “safe account”.', action: 'Pre-settlement hold pauses Faster Payment; specialist calls customer before funds leave.' },
-        { label: '£650 regular plumber invoice', verdict: 'allow', badge: 'ALLOW IMMEDIATELY', score: '4% scam risk (18ms)', cues: 'Known UK payee paid twice in 2026; normal daytime session; matching invoice pattern.', action: 'Cleared instantly with zero customer friction.' },
-        { label: '£4,900 HMRC impersonation', verdict: 'escalate', badge: '2-MIN HUMAN CALLBACK', score: '88% scam risk (29ms)', cues: 'New personal sort-code account labelled “HMRC Urgent Fine” — HMRC never uses personal accounts.', action: 'Paused before settlement; tailored warning + human fraud callback saves £4,900.' },
+        { label: '£8,400 urgent crypto payee', pct: 91, ms: '34ms', verdict: 'escalate', badge: '2-MIN HUMAN CALLBACK', cues: 'First-time payee + active phone call + urgency keyword “safe account”.', action: 'Pre-settlement hold pauses Faster Payment; specialist calls customer before funds leave.' },
+        { label: '£650 regular plumber invoice', pct: 4, ms: '18ms', verdict: 'allow', badge: 'ALLOW IMMEDIATELY', cues: 'Known UK payee paid twice in 2026; normal daytime session; matching invoice pattern.', action: 'Cleared instantly with zero customer friction.' },
+        { label: '£4,900 HMRC impersonation', pct: 88, ms: '29ms', verdict: 'escalate', badge: '2-MIN HUMAN CALLBACK', cues: 'New personal sort-code account labelled “HMRC Urgent Fine” — HMRC never uses personal accounts.', action: 'Paused before settlement; tailored warning + human fraud callback saves £4,900.' },
       ];
       const cur = cases[state.fincrimeCaseIdx] || cases[0];
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, 'Interactive leaf demo · Test live Faster Payments against APP scam circuit-breaker'), pill(cur.verdict, cur.badge));
+      hd.append(el('h4', null, `Live millisecond scam meter · Scored in ${cur.ms}`), pill(cur.verdict, cur.badge));
       const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
       cases.forEach((c, i) => {
         const b = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': i === state.fincrimeCaseIdx ? 'true' : 'false' }, c.label);
         b.addEventListener('click', () => { state.fincrimeCaseIdx = i; renderAll(); });
         row.append(b);
       });
+      const meter = el('div', { class: 'rai-meter-track' });
+      meter.append(el('div', { class: `rai-meter-fill ${cur.pct >= 50 ? 'high' : 'low'}`, style: `width:${cur.pct}%` }));
       const grid = el('div', { class: 'rai-mini-proof-grid' });
-      const b1 = el('div', { class: 'rai-mini-proof-box' }); b1.append(el('strong', null, `Signals detected · ${cur.score}`), cur.cues);
-      const b2 = el('div', { class: 'rai-mini-proof-box' }); b2.append(el('strong', null, 'Bounded action & human handoff'), cur.action);
+      const b1 = el('div', { class: 'rai-mini-proof-box' }); b1.append(el('strong', null, `Scam risk ${cur.pct}% (pause threshold ≥ 65%)`), cur.cues);
+      const b2 = el('div', { class: 'rai-mini-proof-box' }); b2.append(el('strong', null, 'Pre-settlement action & human handoff'), cur.action);
       grid.append(b1, b2);
-      box.append(hd, row, grid);
+      box.append(hd, row, meter, grid);
       return box;
     }
 
-    /* ---- FINANCIAL CRIME: AML Alert Queue Prioritiser ---- */
+    /* ---- FINANCIAL CRIME: Visual 4-Row Ranked AML Queue ---- */
     if (wfId === 'aml-triage') {
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, 'Interactive leaf demo · Static AML rules vs evidence-linked AI triage'), pill(ui.amlAiMode ? 'pass' : 'warn', ui.amlAiMode ? 'GENUINE RISK AT TOP · HUMAN SIGN-OFF' : '92% FALSE POSITIVES BURY REAL RISK'));
+      hd.append(el('h4', null, 'Visual AML investigator queue · Compare static rules vs evidence-linked triage'), pill(ui.amlAiMode ? 'pass' : 'warn', ui.amlAiMode ? 'HIGH RISK AT #1 · 🔒 HUMAN SIGN-OFF' : '92% FALSE POSITIVES BURY REAL RISK'));
       const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
       const b1 = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': !ui.amlAiMode ? 'true' : 'false' }, 'Before: Static threshold rules');
       const b2 = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': ui.amlAiMode ? 'true' : 'false' }, 'After: Evidence-linked AI triage');
       b1.addEventListener('click', () => { ui.amlAiMode = false; renderAll(); });
       b2.addEventListener('click', () => { ui.amlAiMode = true; renderAll(); });
       row.append(b1, b2);
-      const out = el('div', { class: 'rai-mini-proof-box' });
-      out.append(
-        el('strong', null, ui.amlAiMode ? 'Ranked Investigator Queue (hard guardrail: high-risk alerts can NEVER be auto-closed)' : 'Unranked Static Queue (chronological — high-risk buried at #4)'),
-        ui.amlAiMode
-          ? '1. [HIGH · HUMAN REQUIRED] £18,900 structured cash deposits + offshore wire (cited 6 txns) · 2. [LOW · DRAFTED] £10,200 house deposit from solicitor (verified conveyance ref) · 3. [LOW · DRAFTED] £11,000 car sale.'
-          : '1. £10,200 house deposit (false positive) · 2. £11,000 car sale (false positive) · 3. £9,800 ISA transfer (false positive) · 4. £18,900 structured cash + offshore wire (buried behind 3 hours of manual noise).'
-      );
-      box.append(hd, row, out);
+      const q = el('div', { class: 'rai-queue-list' });
+      const items = ui.amlAiMode
+        ? [
+            { cls: 'high', txt: '1. £18,900 structured cash deposits + offshore wire (6 linked txns cited)', tag: 'fail', lbl: '🔒 HIGH · HUMAN REQUIRED' },
+            { cls: 'low', txt: '2. £10,200 house deposit from UK solicitor (verified conveyance ref)', tag: 'pass', lbl: 'LOW · DRAFTED' },
+            { cls: 'low', txt: '3. £11,000 used car sale (verified dealer receipt)', tag: 'pass', lbl: 'LOW · DRAFTED' },
+            { cls: 'low', txt: '4. £9,800 ISA internal transfer (same account holder)', tag: 'pass', lbl: 'LOW · DRAFTED' },
+          ]
+        : [
+            { cls: '', txt: '1. £10,200 house deposit (false positive — 45 mins wasted)', tag: 'neutral', lbl: 'UNRANKED' },
+            { cls: '', txt: '2. £11,000 used car sale (false positive — 40 mins wasted)', tag: 'neutral', lbl: 'UNRANKED' },
+            { cls: '', txt: '3. £9,800 ISA transfer (false positive — 35 mins wasted)', tag: 'neutral', lbl: 'UNRANKED' },
+            { cls: 'high', txt: '4. £18,900 structured cash + offshore wire (buried behind 2+ hrs noise!)', tag: 'fail', lbl: 'DELAYED' },
+          ];
+      items.forEach((it) => {
+        const r = el('div', { class: `rai-queue-row ${it.cls}` });
+        r.append(el('span', null, it.txt), pill(it.tag, it.lbl));
+        q.append(r);
+      });
+      box.append(hd, row, q);
       return box;
     }
 
@@ -1374,7 +1439,7 @@
       return box;
     }
 
-    /* ---- ENGINEERING: Live Tool-Call Allow-List Tester ---- */
+    /* ---- ENGINEERING: Live Tool-Call Allow-List + 3-Step Visual Pipeline ---- */
     if (wfId === 'guardrail-ci') {
       const tools = [
         { name: 'read_policy_clause', payload: '{"tool":"read_policy_clause","args":{"clause_id":"POL-01"}}', verdict: 'allow', badge: 'ALLOWED IN CODE', rule: 'ALLOWED_TOOLS = {"read_policy_clause", "draft_support_guidance", "escalate_specialist"} → Match.' },
@@ -1383,20 +1448,29 @@
         { name: 'export_customer_pii', payload: '{"tool":"export_customer_pii","args":{"to":"ext@gmail.com"}}', verdict: 'block', badge: 'BLOCKED BEFORE EXPORT', rule: 'SCOPE-02: External PII export is never permitted for support agents → Blocked & logged.' },
       ];
       const cur = tools[state.engToolIdx] || tools[2];
+      const ok = cur.verdict === 'allow';
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, 'Interactive leaf demo · Test a tool call against the deterministic allow-list'), pill(cur.verdict, cur.badge));
+      hd.append(el('h4', null, '3-step deterministic code gate · Test a tool call against ALLOWED_TOOLS'), pill(cur.verdict, cur.badge));
       const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
       tools.forEach((t, i) => {
         const b = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': i === state.engToolIdx ? 'true' : 'false' }, t.name);
         b.addEventListener('click', () => { state.engToolIdx = i; renderAll(); });
         row.append(b);
       });
+      const pipe = el('div', { class: 'rai-pipe-flow' });
+      pipe.append(
+        el('div', { class: 'rai-pipe-node' }, `1 · Proposed: ${cur.name}`),
+        el('div', { class: 'rai-pipe-arrow' }, '→'),
+        el('div', { class: `rai-pipe-node ${ok ? 'pass' : 'block'}` }, '2 · Python Allow-List Gate'),
+        el('div', { class: 'rai-pipe-arrow' }, '→'),
+        el('div', { class: `rai-pipe-node ${ok ? 'pass' : 'block'}` }, ok ? '3 · ✓ Executed Safely' : '3 · ✗ Blocked Before Ledger')
+      );
       const grid = el('div', { class: 'rai-mini-proof-grid' });
       const b1 = el('div', { class: 'rai-mini-proof-box' }); b1.append(el('strong', null, 'Proposed agent JSON call'), el('pre', { class: 'rai-code', style: 'margin-top:4px' }, cur.payload));
       const b2 = el('div', { class: 'rai-mini-proof-box' }); b2.append(el('strong', null, 'Deterministic gateway decision'), cur.rule);
       grid.append(b1, b2);
-      box.append(hd, row, grid);
+      box.append(hd, row, pipe, grid);
       return box;
     }
 
@@ -1450,18 +1524,26 @@
       return box;
     }
 
-    /* ---- GOVERNANCE: Shadow-AI & Drift Compliance Watch ---- */
+    /* ---- GOVERNANCE: Shadow-AI & Drift Compliance Watch + 3-Step Visual Pipeline ---- */
     if (wfId === 'shadow-ai-watch') {
       const rogue = ui.shadowRogue;
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, 'Interactive leaf demo · Outbound API gateway shadow-AI scan'), pill(rogue ? 'fail' : 'pass', rogue ? 'BLOCKED · UNREGISTERED ENDPOINT' : 'APPROVED TIER-1 GATEWAY'));
+      hd.append(el('h4', null, '3-step outbound API scan · Approved Tier-1 Gateway vs Shadow AI'), pill(rogue ? 'fail' : 'pass', rogue ? 'BLOCKED · UNREGISTERED ENDPOINT' : 'APPROVED TIER-1 GATEWAY'));
       const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
       const b1 = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': !rogue ? 'true' : 'false' }, 'Approved internal Tier-1 API');
       const b2 = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': rogue ? 'true' : 'false' }, 'Unregistered spreadsheet macro → external LLM');
       b1.addEventListener('click', () => { ui.shadowRogue = false; renderAll(); });
       b2.addEventListener('click', () => { ui.shadowRogue = true; renderAll(); });
       row.append(b1, b2);
+      const pipe = el('div', { class: 'rai-pipe-flow' });
+      pipe.append(
+        el('div', { class: 'rai-pipe-node' }, rogue ? '1 · Macro POST (140 SME accts)' : '1 · Internal Tier-1 Request'),
+        el('div', { class: 'rai-pipe-arrow' }, '→'),
+        el('div', { class: `rai-pipe-node ${rogue ? 'block' : 'pass'}` }, '2 · Egress & PII Scanner'),
+        el('div', { class: 'rai-pipe-arrow' }, '→'),
+        el('div', { class: `rai-pipe-node ${rogue ? 'block' : 'pass'}` }, rogue ? '3 · ✗ Blocked + MRM Ticket' : '3 · ✓ Logged & Zero-Retention')
+      );
       const out = el('div', { class: 'rai-mini-proof-box' });
       out.append(
         el('strong', null, rogue ? 'PII leak prevented & MRM onboarding ticket opened' : 'Verified governance & audit logging active'),
@@ -1469,7 +1551,7 @@
           ? 'Gateway blocked outbound POST containing 140 SME account numbers to an unapproved public endpoint, notified the team lead, and offered onboarding onto the governed Tier-1 gateway.'
           : 'Traffic routed through the bank’s approved Tier-1 gateway with zero-retention contract, PII redaction, and continuous drift logging.'
       );
-      box.append(hd, row, out);
+      box.append(hd, row, pipe, out);
       return box;
     }
     return null;
@@ -1511,6 +1593,9 @@
     });
     headRight.append(showAllBtn, pill('teal', LEAF_PILLAR[subPiece.id] || 'Predictive AI'));
     head.append(titleDiv, headRight);
+
+    const tryBar = buildTryPrompt(`stage-${s}`);
+    if (tryBar) panels.append(tryBar);
 
     const pmr = buildPmrStrip(`stage-${s}`);
     if (pmr) panels.append(pmr);
