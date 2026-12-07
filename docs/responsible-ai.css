@@ -1139,21 +1139,20 @@ button.rai-term:hover, button.rai-term:focus-visible {
   border-top: 1.5px solid #cfd4c9;
 }
 .rai-head-with-art {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 22px;
   width: 100%;
-  min-height: 132px;
+  min-height: 225px;
 }
-.rai-head-copy { flex: 1 1 320px; min-width: 0; }
+.rai-head-copy { min-width: 0; }
 .rai-head-art {
-  flex: none;
-  width: 310px;
+  width: 100%;
   background: var(--surface);
   border: 1.5px solid var(--line);
-  border-radius: 7px;
-  padding: 10px 12px;
+  border-radius: 8px;
+  padding: 14px 16px;
 }
 .rai-head-art svg { width: 100%; height: auto; display: block; }
 .rai-idea-kicker {
@@ -1171,8 +1170,8 @@ button.rai-term:hover, button.rai-term:focus-visible {
   border-style: solid;
 }
 @media (max-width: 760px) {
-  .rai-head-with-art { flex-direction: column; align-items: stretch; min-height: 0; }
-  .rai-head-art { width: 100%; max-width: 360px; }
+  .rai-head-with-art { grid-template-columns: 1fr; min-height: 0; }
+  .rai-head-art { max-width: 100%; }
 }
 
 /* Layer 4: 1-line Try-It prompt, visual instruments & compact 3-cell Controls Bar */

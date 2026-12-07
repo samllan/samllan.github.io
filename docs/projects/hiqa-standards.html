@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIQA Senior Researcher (HIS) — Interactive 2D Jigsaw &amp; Intervention Explorer</title>
+<style>
+  :root {
+    --paper: #f7f6f0;
+    --card: #ffffff;
+    --panel: #efeee7;
+    --ink: #1e241f;
+    --muted: #556057;
+    --line: #d6d9ce;
+    --teal: #165568;
+    --teal-soft: #e0eff5;
+    --green: #24573e;
+    --green-soft: #e2efe6;
+    --amber: #8a5a12;
+    --amber-soft: #faeed5;
+    --red: #932f27;
+    --red-soft: #fbe5e2;
+    --plum: #5d3b6b;
+    --plum-soft: #f0e6f5;
+    --slate: #3b4f66;
+    --slate-soft: #e6ecf2;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, Inter, sans-serif;
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 22px 84px; }
+
+  header.top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
+    border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 14px;
+  }
+  .eyebrow { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 4px; }
+  header.top h1 { margin: 0 0 4px 0; font-size: 1.4rem; letter-spacing: -0.02em; }
+  header.top .sub { margin: 0; font-size: 0.89rem; color: var(--muted); max-width: 72ch; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.71rem; font-weight: 750; padding: 3px 10px; border-radius: 999px;
+    background: var(--panel); color: var(--ink); border: 1px solid var(--line); white-space: nowrap;
+  }
+  .pill.teal { background: var(--teal-soft); color: var(--teal); border-color: #b5d5e0; }
+  .pill.green { background: var(--green-soft); color: var(--green); border-color: #b4d4be; }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); border-color: #e5cb94; }
+  .pill.red { background: var(--red-soft); color: var(--red); border-color: #e6b8b3; }
+
+  /* 60-Second Tour Bar */
+  .tour-bar {
+    background: #eef6f8; border: 1.5px solid #b5d5e0; border-radius: 10px;
+    padding: 9px 14px; margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .tour-label { font-size: 0.77rem; font-weight: 800; color: var(--teal); text-transform: uppercase; letter-spacing: 0.04em; }
+  .tour-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tour-btn {
+    padding: 4.5px 11px; border-radius: 999px; border: 1.5px solid var(--teal);
+    background: #fff; color: var(--teal); font-size: 0.77rem; font-weight: 700; cursor: pointer; transition: all 0.12s;
+  }
+  .tour-btn:hover { background: var(--teal); color: #fff; }
+  .tour-btn.reset { border-color: var(--line); color: var(--muted); }
+  .tour-btn.reset:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* Separating Line Between Expanded Layers */
+  hr.layer-sep {
+    border: 0;
+    border-top: 2px solid #c5cbc0;
+    margin: 22px 0;
+  }
+
+  /* Cascading Tier Card */
+  .tier {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
+    padding: 20px 22px; box-shadow: 0 2px 12px rgba(25, 35, 28, 0.04);
+    animation: fadeUp 0.2s ease;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Header + Larger Top-Right Scientific Visual Layout */
+  .tier-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: center;
+    min-height: 225px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 780px) {
+    .tier-top-grid { grid-template-columns: 1fr; min-height: 0; }
+  }
+  .visual-cue {
+    background: #fbfaf5;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .visual-cue svg { width: 100%; height: auto; display: block; }
+  .visual-cap {
+    font-size: 0.72rem; font-weight: 750; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.04em; margin-top: 6px; text-align: center;
+  }
+
+  .tier-kicker { font-size: 0.71rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal); margin-bottom: 3px; }
+  .tier h2 { margin: 0 0 5px 0; font-size: 1.18rem; letter-spacing: -0.01em; }
+  .tier-desc { margin: 0; font-size: 0.9rem; color: #364038; max-width: 74ch; }
+
+  .jigsaw-box { background: #fbfaf5; border: 1.5px solid var(--line); border-radius: 10px; padding: 12px; }
+  .jigsaw-box svg { width: 100%; height: auto; display: block; }
+  .svg-piece { cursor: pointer; transition: filter 0.14s ease; }
+  .svg-piece:hover { filter: drop-shadow(0 4px 8px rgba(20, 35, 28, 0.24)); }
+  .jigsaw-hint { margin-top: 8px; font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  /* Tier 3: Situation + Today Flow + Clear Intervention Cards */
+  .sit-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; margin-bottom: 16px;
+  }
+  @media (max-width: 760px) { .sit-grid { grid-template-columns: 1fr; } }
+  .sit-box {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; font-size: 0.86rem;
+  }
+  .flow-pills { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .flow-step {
+    background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+    padding: 5px 10px; font-size: 0.8rem; font-weight: 650; color: var(--ink);
+  }
+
+  .interventions-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 860px) { .interventions-grid { grid-template-columns: 1fr; } }
+  .int-card {
+    background: var(--paper); border: 1.5px dashed var(--line); border-top: 3.5px solid #b8c2bc; border-radius: 10px;
+    padding: 13px 15px; cursor: pointer; text-align: left; transition: all 0.15s ease;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  }
+  .int-card:hover { border-color: var(--teal); border-top-color: var(--teal); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(22,85,104,0.1); }
+  .int-card.selected { background: #eef7fa; border-style: solid; border-color: var(--green); border-top-color: var(--green); box-shadow: 0 4px 14px rgba(36,87,62,0.15); }
+  .int-kicker { font-size: 0.69rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--green); margin-bottom: 3px; }
+  .try-prompt {
+    background: #eef6f8; border: 1px solid #b5d5e0; border-left: 4px solid var(--teal);
+    border-radius: 6px; padding: 9px 13px; margin: 10px 0 12px; font-size: 0.85rem; color: #163d4a;
+  }
+  .try-prompt strong { color: var(--teal); margin-right: 4px; }
+  .hiqa-controls-bar {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px;
+  }
+  @media (max-width: 760px) { .hiqa-controls-bar { grid-template-columns: 1fr; } }
+  .hiqa-ctrl-cell {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 10px 12px; font-size: 0.82rem; line-height: 1.45;
+  }
+  .hiqa-ctrl-cell strong {
+    display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px;
+  }
+  .hiqa-ctrl-cell.guard strong { color: var(--red); }
+  .hiqa-ctrl-cell.owner strong { color: var(--teal); }
+  .hiqa-ctrl-cell.law strong { color: var(--amber); }
+  .int-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .int-title { font-weight: 800; font-size: 0.94rem; color: var(--ink); }
+  .int-pitch { font-size: 0.82rem; color: var(--muted); margin: 4px 0 0; }
+  .int-result { font-size: 0.8rem; font-weight: 700; color: var(--green); margin-top: 6px; }
+  .int-footer {
+    padding-top: 7px; border-top: 1px dashed var(--line); font-size: 0.74rem; font-weight: 750; color: var(--teal);
+  }
+
+  /* Tier 4: 3-Column Premise / Method / Result + Live Demo */
+  .pmr-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0 16px;
+  }
+  @media (max-width: 760px) { .pmr-grid { grid-template-columns: 1fr; } }
+  .pmr-box {
+    background: var(--paper); border: 1.5px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 0.82rem;
+  }
+  .pmr-box.res { background: #eef8f2; border-color: #9bc5a9; }
+
+  .demo-inner {
+    background: #fbfaf5; border: 1.5px solid var(--line); border-radius: 10px; padding: 16px 18px;
+  }
+  .demo-grid { display: grid; grid-template-columns: 1.12fr 1fr; gap: 16px; margin-top: 10px; }
+  @media (max-width: 820px) { .demo-grid { grid-template-columns: 1fr; } }
+  .subcard { background: var(--card); border: 1.5px solid var(--line); border-radius: 9px; padding: 14px 16px; }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .ctrl-btn {
+    padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line);
+    background: var(--card); color: var(--ink); font-size: 0.79rem; font-weight: 700; cursor: pointer; transition: all 0.12s;
+  }
+  .ctrl-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .ctrl-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .ctrl-btn.green-run { background: var(--green); color: #fff; border-color: var(--green); }
+
+  .item-row {
+    border: 1.5px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px;
+    cursor: pointer; background: var(--card); transition: all 0.12s;
+  }
+  .item-row:hover { border-color: var(--teal); }
+  .item-row.selected { border-color: var(--teal); background: #eef7fa; }
+
+  .ev-quote {
+    background: var(--paper); border-left: 3.5px solid var(--teal);
+    padding: 9px 12px; border-radius: 6px; font-size: 0.82rem; margin-bottom: 8px;
+  }
+  .gap-alert {
+    background: #fffbeb; border: 1px solid #f0d78c; border-left: 4px solid var(--amber);
+    padding: 10px 12px; border-radius: 6px; font-size: 0.82rem; color: #5c3d0d;
+  }
+  .bar-track { height: 9px; background: #e2e6df; border-radius: 999px; overflow: hidden; display: flex; margin-top: 5px; }
+  .bar-agree { background: var(--green); }
+  .bar-tension { background: #d97706; }
+
+  .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  @media (max-width: 600px) { .diff-grid { grid-template-columns: 1fr; } }
+  .diff-old { background: #fef2f2; border: 1px solid #f3c4c4; border-radius: 7px; padding: 9px 11px; font-size: 0.8rem; }
+  .diff-new { background: #f0fdf4; border: 1px solid #b8e6c6; border-radius: 7px; padding: 9px 11px; font-size: 0.8rem; }
+
+  table.mat { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+  table.mat th, table.mat td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table.mat th { background: var(--panel); font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
+  .win-hl { background: #e8f7ee !important; outline: 2px solid var(--green); outline-offset: -2px; }
+  .risk-hl { background: #fdecec !important; outline: 2px solid var(--red); outline-offset: -2px; }
+
+  .audit-row {
+    display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;
+    padding: 9px 11px; border: 1px solid var(--line); border-radius: 7px; margin-bottom: 7px;
+    background: var(--card); font-size: 0.82rem;
+  }
+  .funnel-step {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 12px; border-radius: 8px; margin-bottom: 7px; font-size: 0.83rem; font-weight: 700;
+    border: 1.5px solid var(--line); background: var(--card);
+  }
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 640px) { .kpi-row { grid-template-columns: 1fr; } }
+  .kpi-box { background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; padding: 10px 12px; text-align: center; }
+  .kpi-num { font-size: 1.42rem; font-weight: 850; color: var(--teal); line-height: 1.1; }
+  .kpi-lbl { font-size: 0.73rem; color: var(--muted); margin-top: 3px; }
+
+  .small-cap { display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 5px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">HIQA · Health Information &amp; Standards (Senior Researcher)</div>
+      <h1>How HIQA Turns Health Evidence Into National Standards</h1>
+      <p class="sub">Start with the whole organisation below. Click any piece to expand only that layer — down to its day-to-day workflows, practical Senior Researcher interventions, and live working demos.</p>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <span class="pill teal">Progressive Expand</span>
+      <span class="pill green">8 Live Demos</span>
+    </div>
+  </header>
+
+  <!-- LAYER 1: HERO ORGANISATIONAL JIGSAW (ALL SUBLAYERS START COLLAPSED) -->
+  <section class="tier" id="tier1">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;">
+      <div>
+        <div class="tier-kicker">Step 1 · Whole HIQA Map</div>
+        <h2>Where This Role Sits in Ireland's Health Quality System</h2>
+      </div>
+      <button class="tour-btn reset hidden" id="collapse-all-btn" onclick="resetAll()">Collapse all layers</button>
+    </div>
+    <p class="tier-desc" style="margin-bottom:14px;">
+      HIQA sets national standards for safe care and joined-up health data across Ireland. Click any piece below to unfold its inner workflows (click again to collapse).
+    </p>
+    <div class="jigsaw-box">
+      <svg id="hero-svg" viewBox="0 0 960 374" role="img" aria-label="HIQA 6-piece organisational jigsaw"></svg>
+      <div class="jigsaw-hint">
+        <span><strong>Pieces 1–4:</strong> Inside Health Information &amp; Standards (HIS) · <strong>Pieces 5–6:</strong> Partner Directorates &amp; National Agencies</span>
+        <span id="hero-selected-label">Click any piece to begin ↓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYER 2: EXPANDED SUB-JIGSAW (HIDDEN UNTIL LAYER 1 CLICKED) -->
+  <hr class="layer-sep hidden" id="sep2">
+  <section class="tier hidden" id="tier2"></section>
+
+  <!-- LAYER 3: LEAF EXPLANATION + INTERVENTIONS (HIDDEN UNTIL LAYER 2 CLICKED) -->
+  <hr class="layer-sep hidden" id="sep3">
+  <section class="tier hidden" id="tier3"></section>
+
+  <!-- LAYER 4: LIVE WORKING DEMO (HIDDEN UNTIL LAYER 3 INTERVENTION CLICKED) -->
+  <hr class="layer-sep hidden" id="sep4">
+  <section class="tier hidden" id="tier4" style="border-color:var(--teal);"></section>
+</div>
+
+<script>
+  /* ==================== SVG PUZZLE GEOMETRY ==================== */
+  function puzzlePath(x, y, w, h, rightTab, leftBlank, bottomTab, topBlank) {
+    const t = 14, midX = x + w / 2, midY = y + h / 2;
+    let d = `M ${x} ${y} `;
+    if (topBlank) d += `L ${midX - t} ${y} C ${midX - t} ${y + t + 3}, ${midX + t} ${y + t + 3}, ${midX + t} ${y} `;
+    d += `L ${x + w} ${y} `;
+    if (rightTab) d += `L ${x + w} ${midY - t} C ${x + w + t + 5} ${midY - t}, ${x + w + t + 5} ${midY + t}, ${x + w} ${midY + t} `;
+    d += `L ${x + w} ${y + h} `;
+    if (bottomTab) d += `L ${midX + t} ${y + h} C ${midX + t} ${y + h + t + 5}, ${midX - t} ${y + h + t + 5}, ${midX - t} ${y + h} `;
+    d += `L ${x} ${y + h} `;
+    if (leftBlank) d += `L ${x} ${midY + t} C ${x + t + 5} ${midY + t}, ${x + t + 5} ${midY - t}, ${x} ${midY - t} `;
+    return d + 'Z';
+  }
+
+  /* ==================== SCIENTIFIC MINI-SCHEMATICS (50% WIDTH x 2x HEIGHT: 420x210) ==================== */
+  function getVisualSvg(kind, color) {
+    const c = color || '#165568';
+    const svgs = {
+      // Org-level schematics
+      grs: `<svg viewBox="0 0 420 210" role="img" aria-label="GRS research quality engine">
+        <rect x="14" y="28" width="112" height="58" rx="8" fill="#e0eff5" stroke="${c}" stroke-width="1.8"/>
+        <text x="70" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="${c}">Policy Question</text>
+        <text x="70" y="72" text-anchor="middle" font-size="10" fill="${c}">Tight deadline</text>
+        <path d="M126 57 L154 57" stroke="${c}" stroke-width="2.2"/><polygon points="154,52 164,57 154,62" fill="${c}"/>
+        <rect x="164" y="28" width="96" height="58" rx="8" fill="#e2efe6" stroke="#24573e" stroke-width="1.8"/>
+        <text x="212" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#24573e">Method &amp; QA</text>
+        <text x="212" y="72" text-anchor="middle" font-size="10" fill="#24573e">20% dual check</text>
+        <path d="M260 57 L288 57" stroke="${c}" stroke-width="2.2"/><polygon points="288,52 298,57 288,62" fill="${c}"/>
+        <rect x="298" y="28" width="108" height="58" rx="8" fill="${c}"/>
+        <text x="352" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">National</text>
+        <text x="352" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#e0eff5">Standard</text>
+        <rect x="34" y="116" width="352" height="44" rx="8" fill="#faeed5" stroke="#8a5a12" stroke-width="1.5"/>
+        <text x="210" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="#7d5211">Traceable source IDs [SRC-ID] &amp; honest gaps across HIS</text>
+        <text x="210" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#586157">Consistent rigour matched to ministerial &amp; statutory clocks</text>
+      </svg>`,
+      hi: `<svg viewBox="0 0 420 210" role="img" aria-label="Health Information and EHDS schematic">
+        <rect x="14" y="48" width="110" height="68" rx="10" fill="#f0e6f5" stroke="${c}" stroke-width="1.8"/>
+        <text x="69" y="78" text-anchor="middle" font-size="12" font-weight="800" fill="${c}">GP &amp; Community</text>
+        <text x="69" y="96" text-anchor="middle" font-size="10" fill="${c}">10-field core</text>
+        <line x1="124" y1="82" x2="154" y2="82" stroke="${c}" stroke-width="2.4" stroke-dasharray="5 4"/>
+        <circle cx="210" cy="82" r="52" fill="${c}"/>
+        <text x="210" y="75" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">Open FHIR</text>
+        <text x="210" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#e0eff5">&amp; EU EHDS</text>
+        <line x1="266" y1="82" x2="296" y2="82" stroke="${c}" stroke-width="2.4" stroke-dasharray="5 4"/>
+        <rect x="296" y="48" width="110" height="68" rx="10" fill="#e0eff5" stroke="#165568" stroke-width="1.8"/>
+        <text x="351" y="78" text-anchor="middle" font-size="12" font-weight="800" fill="#165568">Acute Hospital</text>
+        <text x="351" y="96" text-anchor="middle" font-size="10" fill="#165568">Shared summary</text>
+        <rect x="86" y="148" width="248" height="24" rx="12" fill="#e2efe6" stroke="#24573e" stroke-width="1.3"/>
+        <text x="210" y="164" text-anchor="middle" font-size="10.8" font-weight="800" fill="#24573e">Allergies &amp; meds follow patient via IHI</text>
+        <text x="210" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#586157">Safe cross-border health data &amp; national permit rules</text>
+      </svg>`,
+      standards: `<svg viewBox="0 0 420 210" role="img" aria-label="Standards consultation flow">
+        <rect x="16" y="34" width="112" height="96" rx="9" fill="#e2efe6" stroke="${c}" stroke-width="1.8"/>
+        <text x="72" y="74" text-anchor="middle" font-size="12.5" font-weight="800" fill="${c}">1 · Evidence</text>
+        <text x="72" y="93" text-anchor="middle" font-size="10.5" fill="${c}">Published summary</text>
+        <rect x="154" y="34" width="112" height="96" rx="9" fill="#faeed5" stroke="#8a5a12" stroke-width="1.8"/>
+        <text x="210" y="74" text-anchor="middle" font-size="12.5" font-weight="800" fill="#8a5a12">2 · Consult</text>
+        <text x="210" y="93" text-anchor="middle" font-size="10.5" fill="#8a5a12">142 coded voices</text>
+        <rect x="292" y="34" width="112" height="96" rx="9" fill="${c}"/>
+        <text x="348" y="74" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">3 · Standard</text>
+        <text x="348" y="93" text-anchor="middle" font-size="10.5" fill="#e2efe6">Statement of Outcomes</text>
+        <path d="M128 82 L154 82 M266 82 L292 82" stroke="#1e241f" stroke-width="2.4"/>
+        <text x="210" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#586157">Every draft change traced back to stakeholder feedback</text>
+      </svg>`,
+      ncep: `<svg viewBox="0 0 420 210" role="img" aria-label="NCEP subgroup gap and free text">
+        <line x1="26" y1="146" x2="218" y2="146" stroke="#1e241f" stroke-width="1.8"/>
+        <rect x="38" y="64" width="44" height="82" rx="4" fill="#24573e"/>
+        <text x="60" y="56" text-anchor="middle" font-size="10.5" font-weight="800" fill="#24573e">84%</text>
+        <text x="60" y="162" text-anchor="middle" font-size="10" fill="#434d43">All</text>
+        <rect x="98" y="48" width="44" height="98" rx="4" fill="#24573e"/>
+        <text x="120" y="40" text-anchor="middle" font-size="10.5" font-weight="800" fill="#24573e">89%</text>
+        <text x="120" y="162" text-anchor="middle" font-size="10" fill="#434d43">Ward</text>
+        <rect x="158" y="92" width="44" height="54" rx="4" fill="#932f27"/>
+        <text x="180" y="83" text-anchor="middle" font-size="11" font-weight="800" fill="#932f27">59%!</text>
+        <text x="180" y="162" text-anchor="middle" font-size="10" font-weight="700" fill="#932f27">75+ Meds</text>
+        <rect x="234" y="34" width="170" height="112" rx="10" fill="#faeed5" stroke="${c}" stroke-width="1.8"/>
+        <text x="319" y="68" text-anchor="middle" font-size="12.5" font-weight="800" fill="${c}">3,420 Free-Text</text>
+        <text x="319" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b3c0d">Patient Stories</text>
+        <text x="319" y="114" text-anchor="middle" font-size="10" fill="#5b3c0d">Pinpoints 41% discharge</text>
+        <text x="319" y="128" text-anchor="middle" font-size="10" fill="#5b3c0d">gap hidden in average</text>
+        <text x="210" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#586157">Mixed-methods survey + verbatim patient voice</text>
+      </svg>`,
+      reg: `<svg viewBox="0 0 420 210" role="img" aria-label="Standards and Regulation feedback loop">
+        <rect x="22" y="28" width="166" height="58" rx="8" fill="#e6ecf2" stroke="${c}" stroke-width="1.8"/>
+        <text x="105" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="${c}">National Standard</text>
+        <text x="105" y="72" text-anchor="middle" font-size="10" fill="${c}">Published by HIS</text>
+        <rect x="232" y="96" width="166" height="58" rx="8" fill="${c}"/>
+        <text x="315" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Care Inspection</text>
+        <text x="315" y="140" text-anchor="middle" font-size="10" fill="#e6ecf2">Hospitals &amp; care homes</text>
+        <path d="M188 57 C 296 57, 315 68, 315 96" fill="none" stroke="${c}" stroke-width="2.4"/>
+        <path d="M232 125 C 124 125, 105 114, 105 86" fill="none" stroke="#24573e" stroke-width="2.4" stroke-dasharray="5 4"/>
+        <text x="308" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="${c}">Drives inspection checks</text>
+        <text x="116" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#24573e">Real-world compliance feedback</text>
+        <text x="210" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#586157">Standards guide inspections; inspections surface gaps</text>
+      </svg>`,
+      hta: `<svg viewBox="0 0 420 210" role="img" aria-label="HIQA, DoH and HSE alignment">
+        <polygon points="210,24 358,144 62,144" fill="#fbe5e2" stroke="${c}" stroke-width="1.8"/>
+        <circle cx="210" cy="36" r="28" fill="${c}"/>
+        <text x="210" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">HIQA</text>
+        <circle cx="72" cy="138" r="28" fill="#165568"/>
+        <text x="72" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">DoH</text>
+        <circle cx="348" cy="138" r="28" fill="#24573e"/>
+        <text x="348" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">HSE/HRB</text>
+        <text x="210" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="${c}">Digital for Care 2030 &amp; EHDS</text>
+        <text x="210" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#586157">Shared evidence base across Ireland’s health bodies</text>
+      </svg>`,
+      // Leaf-level schematics
+      funnel: `<svg viewBox="0 0 420 210" role="img" aria-label="Evidence screening funnel">
+        <polygon points="32,20 388,20 336,64 84,64" fill="#e0eff5" stroke="${c}" stroke-width="1.8"/>
+        <text x="210" y="48" text-anchor="middle" font-size="12.5" font-weight="800" fill="${c}">420 Records Found (Databases + Grey Lit)</text>
+        <polygon points="90,72 330,72 290,114 130,114" fill="#faeed5" stroke="#8a5a12" stroke-width="1.8"/>
+        <text x="210" y="98" text-anchor="middle" font-size="12.5" font-weight="800" fill="#8a5a12">38 Full-Text Screened (20% Dual-Checked)</text>
+        <polygon points="138,122 282,122 260,164 160,164" fill="#24573e"/>
+        <text x="210" y="148" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">17 Included Sources</text>
+        <text x="210" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#586157">Every search rule &amp; exclusion reason logged openly</text>
+      </svg>`,
+      audit: `<svg viewBox="0 0 420 210" role="img" aria-label="Pre-publication claim audit">
+        <rect x="24" y="20" width="372" height="40" rx="7" fill="#e2efe6" stroke="#24573e" stroke-width="1.6"/>
+        <text x="42" y="45" font-size="12" font-weight="800" fill="#24573e">✓ Verified: Claim matches primary EU / HIQA source</text>
+        <rect x="24" y="70" width="372" height="40" rx="7" fill="#fbe5e2" stroke="#932f27" stroke-width="1.8"/>
+        <text x="42" y="95" font-size="12" font-weight="800" fill="#932f27">✕ Caught: Hospital study stretched to social care</text>
+        <rect x="24" y="120" width="372" height="40" rx="7" fill="#faeed5" stroke="#8a5a12" stroke-width="1.6"/>
+        <text x="42" y="145" font-size="12" font-weight="800" fill="#8a5a12">⚠ Flagged: Pre-EHDS stale 2018 statutory citation</text>
+        <text x="210" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#586157">Pre-publication claim-by-claim check before Board sign-off</text>
+      </svg>`,
+      consult: `<svg viewBox="0 0 420 210" role="img" aria-label="Consultation tension and revision">
+        <rect x="20" y="28" width="176" height="54" rx="8" fill="#e2efe6" stroke="#24573e" stroke-width="1.8"/>
+        <text x="108" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#24573e">Patients (95% support)</text>
+        <text x="108" y="69" text-anchor="middle" font-size="10" fill="#24573e">Want clear access logs</text>
+        <rect x="224" y="28" width="176" height="54" rx="8" fill="#faeed5" stroke="#8a5a12" stroke-width="1.8"/>
+        <text x="312" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#8a5a12">Clinicians (82% concern)</text>
+        <text x="312" y="69" text-anchor="middle" font-size="10" fill="#8a5a12">28 Day-1 fields too heavy</text>
+        <path d="M108 82 L210 112 L312 82" fill="none" stroke="#1e241f" stroke-width="2"/>
+        <rect x="64" y="112" width="292" height="48" rx="8" fill="${c}"/>
+        <text x="210" y="135" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Revised Standard v1.1</text>
+        <text x="210" y="151" text-anchor="middle" font-size="10" fill="#e0eff5">10-field Core Minimum + record auto-fill</text>
+        <text x="210" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#586157">Transparent "You Said, We Did" wording resolution</text>
+      </svg>`,
+      audience: `<svg viewBox="0 0 420 210" role="img" aria-label="One evidence base to three audiences">
+        <rect x="116" y="18" width="188" height="44" rx="8" fill="${c}"/>
+        <text x="210" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">1 Locked Evidence Base</text>
+        <text x="210" y="54" text-anchor="middle" font-size="10" fill="#e0eff5">Primary source IDs [SRC-01..11]</text>
+        <path d="M210 62 L76 106 M210 62 L210 106 M210 62 L344 106" stroke="${c}" stroke-width="2.2"/>
+        <rect x="18" y="106" width="116" height="54" rx="8" fill="#e0eff5" stroke="${c}" stroke-width="1.6"/>
+        <text x="76" y="130" text-anchor="middle" font-size="12" font-weight="800" fill="${c}">Dept of Health</text>
+        <text x="76" y="147" text-anchor="middle" font-size="10" fill="${c}">Statutory levers</text>
+        <rect x="152" y="106" width="116" height="54" rx="8" fill="#e2efe6" stroke="#24573e" stroke-width="1.6"/>
+        <text x="210" y="130" text-anchor="middle" font-size="12" font-weight="800" fill="#24573e">Clinicians</text>
+        <text x="210" y="147" text-anchor="middle" font-size="10" fill="#24573e">Safe workload</text>
+        <rect x="286" y="106" width="116" height="54" rx="8" fill="#faeed5" stroke="#8a5a12" stroke-width="1.6"/>
+        <text x="344" y="130" text-anchor="middle" font-size="12" font-weight="800" fill="#8a5a12">Patients</text>
+        <text x="344" y="147" text-anchor="middle" font-size="10" fill="#8a5a12">Plain English</text>
+        <text x="210" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#586157">Zero evidence drift across all three rooms</text>
+      </svg>`
+    };
+    return svgs[kind] || svgs.grs;
+  }
+
+  /* ==================== AUTHENTIC HIQA ORG DATA (BEGINNER-CLEAR HEADERS) ==================== */
+  const ORG = [
+    {
+      id: 'grs',
+      short: '1. Governance, Research & Strategy',
+      line1: '1. Governance, Research',
+      line2: '& Strategy (Home Team)',
+      tag: 'TARGET ROLE · INSIDE HIS',
+      sub: 'Research methods, QA & strategy across HIS',
+      visCap: 'Question → QA → National Standard',
+      color: '#165568', soft: '#e0eff5',
+      x: 16, y: 32, w: 300, h: 146, r: true, l: false, b: true, t: false,
+      overview: 'This is the exact team hiring the Senior Researcher. It acts as the research quality engine for the entire Health Information & Standards (HIS) Directorate — making sure every national standard and policy briefing is backed by transparent, trustworthy evidence.',
+      leaves: [
+        {
+          id: 'grs_scope',
+          title: 'Scoping & Evidence Reviews',
+          sub: 'Picking the right research method for the deadline',
+          vis: 'funnel', visCap: 'Transparent Screening Funnel',
+          situation: 'A policy or standards team brings a big, messy question (e.g., EU data rules or clinical AI). Someone must turn it into a clear research plan and run a transparent evidence review that finishes in time for the decision.',
+          todayFlow: ['1. Policy question arrives with tight deadline', '2. Researcher designs search & inclusion rules', '3. Evidence appraised & handed to standards team'],
+          interventions: [
+            { id: 'int_screen', title: 'Live Screening Funnel', badge: 'Show Working', pitch: 'Logs every paper & regulator report found, screened, and kept — with live rule toggles.', result: 'Result: Zero hidden blind spots; 100% auditable review.', engine: 'funnel', premise: 'Teams often hide why key regulator reports were left out or waste weeks searching irrelevant papers.', method: 'Interactive PRISMA-lite funnel with live toggles for grey literature and date cut-offs.', change: 'Reviewers see immediately how each rule changes the evidence base.' },
+            { id: 'int_proto', title: 'Deadline-Matched Protocol Picker', badge: 'Governance', pitch: 'Matches 2-week, 6-week, or 4-month deadlines to the exact HIQA research method and QA gates.', result: 'Result: Right rigour for the clock; no wasted months.', engine: 'protocol', premise: 'Running a 6-month systematic review for a 2-week ministerial question misses the decision window.', method: 'Structured 3-tier protocol matrix pairing each timeframe with mandatory QA gates.', change: 'Consistent, defensible methods across the whole Directorate.' },
+            { id: 'int_trace', title: 'Decision-First Evidence Board', badge: 'Synthesis', pitch: 'Leads with the 4 standard decisions and links each straight to primary sources and open gaps.', result: 'Result: Leadership grasps the evidence in 60 seconds.', engine: 'dossier', premise: 'Busy policy leads rarely read 80-page literature dumps from start to finish.', method: 'Clickable decision cards graded High / Moderate / Thin with an explicit gap box.', change: 'Faster standards sign-off with honest uncertainty flags.' }
+          ]
+        },
+        {
+          id: 'grs_qa',
+          title: 'Quality Checks & Source Tracing',
+          sub: 'Catching overclaims before reports are published',
+          vis: 'audit', visCap: 'Pre-Publication Claim Audit',
+          situation: 'Before HIQA publishes a national standard or advises the Department of Health, every claim must match its cited evidence — without stretching a hospital study into social care or relying on outdated laws.',
+          todayFlow: ['1. Draft standard & evidence text written', '2. Senior Researcher checks claims vs. sources', '3. Overclaims softened before Board sign-off'],
+          interventions: [
+            { id: 'int_audit', title: 'Pre-Publication Claim Checker', badge: 'QA Gate', pitch: 'Runs an instant check over draft standard claims to flag overclaims, scope errors, and stale citations.', result: 'Result: Catches drafting errors before Board review.', engine: 'audit', premise: 'Subtle scope stretches (hospital data applied to care homes) slip through manual reading.', method: 'Structured claim-by-claim provenance check verifying population, date, and wording.', change: 'Bulletproof statutory credibility on publication day.' },
+            { id: 'int_screen2', title: 'Grey-Literature Blind-Spot Check', badge: 'Rigour', pitch: 'Shows how dropping regulator reports hides real-world implementation failures.', result: 'Result: Prevents overly theoretical recommendations.', engine: 'funnel', premise: 'Academic-only searches miss real operational backlogs reported by peer regulators.', method: 'Sensitivity toggle comparing academic-only vs. regulator grey literature.', change: 'Grounded advice reflecting real health-system realities.' },
+            { id: 'int_brief_qa', title: 'Source-Locked Audience Briefs', badge: 'No Drift', pitch: 'Keeps [SRC-ID] tags locked when rewriting technical findings for policymakers or the public.', result: 'Result: Plain English without losing accuracy.', engine: 'audience', premise: 'Summaries often drift away from the actual evidence when simplified for executives.', method: 'One evidence base feeding 3 rooms with locked citation IDs.', change: 'Every audience reads accurate, traceable takeaways.' }
+          ]
+        },
+        {
+          id: 'grs_strat',
+          title: 'Clear Briefings & Project Delivery',
+          sub: 'Translating evidence for policy, clinicians & public',
+          vis: 'audience', visCap: '1 Evidence Base → 3 Rooms',
+          situation: 'HIQA speaks to three very different rooms: Department of Health policymakers, frontline clinicians, and patients. Senior Researchers translate the same evidence cleanly for each room while keeping projects on schedule.',
+          todayFlow: ['1. Core evidence synthesis completed', '2. Tailored briefings drafted per audience', '3. Advisory groups & consultations kept on track'],
+          interventions: [
+            { id: 'int_brief', title: '3-Room Audience Translator', badge: 'Communication', pitch: 'Flips one verified finding cleanly between Policy Lead, Clinical Group, and Plain-English Public.', result: 'Result: Every room gets clear, usable guidance.', engine: 'audience', premise: 'A single dense technical report frustrates clinicians, policymakers, and patients alike.', method: 'Role-specific translation layer anchored to shared citation IDs.', change: 'Faster alignment across advisory groups and consultations.' },
+            { id: 'int_mat', title: 'Fastest Wins vs. Risk Map', badge: 'Strategy', pitch: 'Turns a 4-country comparison table into a 1-click executive view of Ireland\'s quick wins and blockers.', result: 'Result: Instant strategic clarity for leadership.', engine: 'matrix', premise: 'Raw international comparison tables don\'t tell leadership where to act first.', method: 'Interactive peer matrix with Fastest Wins and High-Risk Dependency lenses.', change: 'Clear national sequencing for EHDS and Digital for Care.' },
+            { id: 'int_proto_s', title: 'Deadline-Driven Project Planner', badge: 'Delivery', pitch: 'Matches scope and QA checkpoints to real legislative and consultation timelines.', result: 'Result: Evidence lands on time for key votes.', engine: 'protocol', premise: 'Great research loses impact if it arrives two weeks after a policy deadline.', method: 'Time-boxed protocol templates with explicit scope trade-offs.', change: 'Predictable, on-time delivery across HIS teams.' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'hi',
+      short: '2. Health Information & eHealth',
+      line1: '2. Health Information',
+      line2: '& eHealth (EHDS)',
+      tag: 'INSIDE HIS · DIGITAL HEALTH',
+      sub: 'EHDS, Patient Summaries, ePrescriptions & IHI',
+      visCap: 'Connected GP ↔ FHIR ↔ Hospital',
+      color: '#5d3b6b', soft: '#f0e6f5',
+      x: 328, y: 32, w: 300, h: 146, r: true, l: true, b: true, t: false,
+      overview: 'This HIS team sets the technical and governance rules that let patient records move safely across Ireland — covering Patient Summaries, ePrescriptions, the Health Information Bill, and Ireland\'s preparation for the EU European Health Data Space (EHDS).',
+      leaves: [
+        {
+          id: 'hi_ehds',
+          title: 'EU EHDS & Data Access Readiness',
+          sub: 'Learning from Finland, Denmark & Estonia',
+          vis: 'hi', visCap: 'EU Peer Readiness Model',
+          situation: 'Under EU EHDS law, Ireland must build a safe national gateway (HDAB) for health-data research and clear citizen opt-out rules. HIQA compares peer countries so Ireland adopts what works and avoids known traps.',
+          todayFlow: ['1. Map EU EHDS legal requirements', '2. Compare Finland, Denmark & Estonia lessons', '3. Advise Dept of Health & HealthData@IE'],
+          interventions: [
+            { id: 'int_ehds_dos', title: 'EHDS Standards Decision Board', badge: 'Synthesis', pitch: 'Ranks 4 live EHDS standard choices by evidence strength and flags thin opt-out data honestly.', result: 'Result: Clear roadmap of Adopt vs. Consult.', engine: 'dossier', premise: 'EHDS combines settled technical standards with genuinely uncertain public opt-out impacts.', method: 'Decision-first dossier separating high-consensus tech rules from thin-evidence trust gaps.', change: 'Focused public consultation where evidence is actually thin.' },
+            { id: 'int_ehds_mat', title: 'Ireland vs. EU Peers Scorecard', badge: 'Benchmark', pitch: 'Compares Ireland against Finland, Denmark, and Estonia with 1-click Wins vs. Risks lenses.', result: 'Result: Pinpoints Ireland\'s 3 critical blockers.', engine: 'matrix', premise: 'Unstructured country essays hide Ireland\'s exact gaps on IHI and statutory enforcement.', method: '5-dimension peer matrix with strategic highlight toggles.', change: 'Shared executive view across HIQA, DoH, HSE, and HRB.' },
+            { id: 'int_ehds_sc', title: 'EHDS Regulator Evidence Funnel', badge: 'Transparency', pitch: 'Proves why EU/Nordic regulator evaluations must be screened alongside academic journals.', result: 'Result: Captures real Findata backlog lessons.', engine: 'funnel', premise: 'Academic papers rarely document operational permit backlogs at national data bodies.', method: 'Live screening funnel showing grey-literature sensitivity.', change: 'More realistic SLA and staffing advice for Ireland.' }
+          ]
+        },
+        {
+          id: 'hi_inter',
+          title: 'Patient Summaries & GP Workflow',
+          sub: 'Joining up allergies & meds without burning out GPs',
+          vis: 'consult', visCap: 'Balancing Care & Workload',
+          situation: 'When a patient visits A&E, clinicians need their allergies and medicines instantly. HIQA sets the standard (HL7 FHIR / SNOMED CT) while making sure GP documentation workload stays realistic.',
+          todayFlow: ['1. Draft technical Patient Summary fields', '2. Consult GPs, hospitals & patients', '3. Phase rollout with EHR auto-fill'],
+          interventions: [
+            { id: 'int_int_con', title: 'GP Burden vs. Patient Need Resolver', badge: 'Mixed Methods', pitch: 'Shows where GPs and patients disagree on Day-1 fields and displays the revised 10-field phased draft.', result: 'Result: Practical standard GPs actually adopt.', engine: 'consult', premise: 'Mandating 28 manual fields on Day 1 sparks GP resistance and incomplete records.', method: 'Stakeholder tension bars paired with Before/After standard wording.', change: 'Phased 10-field Core Minimum Dataset backed by EHR auto-pull.' },
+            { id: 'int_int_aud', title: 'Plain-English Interoperability Brief', badge: 'Translation', pitch: 'Explains FHIR/SNOMED choices cleanly for policymakers, clinicians, and patients.', result: 'Result: Zero jargon barrier across groups.', engine: 'audience', premise: 'Technical interoperability jargon alienates patients and busy frontline doctors.', method: '3-room audience switcher locked to the same evidence IDs.', change: 'Broad buy-in across clinical and patient groups.' },
+            { id: 'int_int_qa', title: 'Hospital-to-GP Scope Checker', badge: 'QA Check', pitch: 'Checks that hospital EHR pilot claims aren\'t stretched blindly onto small GP practices.', result: 'Result: Realistic implementation timelines.', engine: 'audit', premise: 'Large hospital IT pilots often don\'t generalise to small community clinics.', method: 'Automated claim-to-source scope verification.', change: 'Credible standards that work outside major hospitals.' }
+          ]
+        },
+        {
+          id: 'hi_coll',
+          title: 'National Data Collections & IHI',
+          sub: 'Fixing fragmented records & unique patient IDs',
+          vis: 'audit', visCap: 'Data Quality & Statutory Check',
+          situation: 'Ireland has dozens of national health data collections, but uneven rollout of the Individual Health Identifier (IHI) makes linking a patient\'s care across services hard.',
+          todayFlow: ['1. Audit national data collection quality', '2. Identify IHI & metadata bottlenecks', '3. Inform Health Information Bill rules'],
+          interventions: [
+            { id: 'int_col_mat', title: 'Critical-Path Dependency Highlighter', badge: 'Gap Analysis', pitch: 'Spotlights IHI rollout and statutory enforcement as Ireland\'s top structural bottlenecks.', result: 'Result: Focuses policy attention on root causes.', engine: 'matrix', premise: 'Downstream digital projects stall if unique patient IDs aren\'t universally embedded.', method: 'High-Risk Dependency lens across Ireland vs. Nordic peers.', change: 'Clear evidence case for binding statutory standards.' },
+            { id: 'int_col_pr', title: '6-Week "As-Is" Collection Protocol', badge: 'Scoping', pitch: 'Sets a clean 6-week scoping & peer-benchmark protocol with 20% dual screening.', result: 'Result: Fast, repeatable collection reviews.', engine: 'protocol', premise: 'Ad-hoc reviews of data collections vary in depth and take too long.', method: 'Standardised 6-week protocol with mandatory QA gates.', change: 'Consistent quality across all national collection reviews.' },
+            { id: 'int_col_qa', title: 'Stale Pre-Bill Citation Catcher', badge: 'Governance', pitch: 'Flags legacy 2018 governance assumptions before draft guidance goes out.', result: 'Result: Keeps advice aligned with 2026 law.', engine: 'audit', premise: 'Fast-moving EU and Irish legislation quickly renders older policy notes obsolete.', method: 'Pre-publication date and statutory currency check.', change: 'Up-to-date, legally sound HIQA guidance.' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'standards',
+      short: '3. National Standards Development',
+      line1: '3. National Standards',
+      line2: '& Guidance Dev',
+      tag: 'INSIDE HIS · STANDARDS',
+      sub: 'Care standards, public consultations & Social Care Lexicon',
+      visCap: 'Evidence → Consult → Standard',
+      color: '#24573e', soft: '#e2efe6',
+      x: 640, y: 32, w: 300, h: 146, r: false, l: true, b: true, t: false,
+      overview: 'Develops Ireland\'s national standards for healthcare and social care (e.g., Safer Better Healthcare, Adult Safeguarding, Social Care Lexicon) — combining evidence reviews, expert advisory groups, and statutory public consultations.',
+      leaves: [
+        {
+          id: 'std_con',
+          title: 'Public Consultations & Revisions',
+          sub: 'Turning public feedback into better standards',
+          vis: 'consult', visCap: 'Stakeholder Tension → Revision',
+          situation: 'Every draft national standard goes to public consultation. Researchers code hundreds of submissions from patients, clinicians, and providers, then publish a transparent "Statement of Outcomes" showing what changed.',
+          todayFlow: ['1. Collect public & clinician submissions', '2. Code themes & spot group tensions', '3. Revise draft & publish rationale'],
+          interventions: [
+            { id: 'int_std_map', title: 'Consultation Tension & Wording Diff', badge: 'Mixed Methods', pitch: 'Filters 142 submissions by group, plots Support vs. Tension, and shows exact Before/After draft wording.', result: 'Result: Visible "You Said, We Did" trust.', engine: 'consult', premise: 'Stakeholders lose faith when consultation feedback vanishes into vague summaries.', method: 'Subgroup agreement bars paired with coded quotes and wording diffs.', change: 'Transparent, defensible Statement of Outcomes.' },
+            { id: 'int_std_aud', title: 'Statement-of-Outcomes Audit', badge: 'Traceability', pitch: 'Verifies every rationale claim in the final standard traces back to valid evidence.', result: 'Result: Zero unsupported policy jumps.', engine: 'audit', premise: 'Last-minute drafting edits can accidentally introduce unsupported claims.', method: 'Pre-publication claim-to-source audit pass.', change: 'Every published standard withstands external challenge.' },
+            { id: 'int_std_br', title: 'Plain-English Public Companion', badge: 'Accessibility', pitch: 'Creates a clear 30-second public guide locked to the same evidence as the technical standard.', result: 'Result: Patients actually understand their rights.', engine: 'audience', premise: 'Formal standards documents are hard for patients and families to navigate.', method: 'Plain-English room view tied to locked source IDs.', change: 'Higher public trust and clearer patient expectations.' }
+          ]
+        },
+        {
+          id: 'std_ev',
+          title: 'Standards Evidence Summaries',
+          sub: 'Building the published proof behind every standard',
+          vis: 'funnel', visCap: 'Open Evidence Screening',
+          situation: 'Every HIQA national standard is backed by a published Evidence Summary combining international standards, peer-reviewed research, and Irish context.',
+          todayFlow: ['1. Search databases & international bodies', '2. Appraise quality of standards & papers', '3. Map evidence directly to draft themes'],
+          interventions: [
+            { id: 'int_stev_fun', title: 'Inspectable Screening Funnel', badge: 'Open Methods', pitch: 'Makes search counts and grey-literature choices interactive instead of buried in an appendix.', result: 'Result: Instant methodological credibility.', engine: 'funnel', premise: 'Static PRISMA flowcharts hide how inclusion choices shaped the conclusions.', method: 'Live screening funnel with rule sensitivity toggles.', change: 'Transparent, reproducible standards evidence.' },
+            { id: 'int_stev_pr', title: '4-Month National Standard Plan', badge: 'Gold Standard', pitch: 'Lays out full dual-screening, AGREE-II appraisal, and Board sign-off gates.', result: 'Result: Statutory-grade rigour end to end.', engine: 'protocol', premise: 'Binding national standards require consistent, documented quality assurance.', method: 'Full 4-month mixed-methods protocol checklist.', change: 'Smooth sign-off across advisory groups and Board.' },
+            { id: 'int_stev_dos', title: 'Clickable Evidence-to-Theme Board', badge: 'Usability', pitch: 'Lets standards writers click any principle to see supporting sources and open gaps.', result: 'Result: Faster drafting with fewer rewrites.', engine: 'dossier', premise: 'Writers struggle to match dense evidence chapters to specific standard statements.', method: 'Decision-first cards linked directly to source passages.', change: 'Tighter alignment between researchers and writers.' }
+          ]
+        },
+        {
+          id: 'std_lex',
+          title: 'Social Care Lexicon & Guides',
+          sub: 'Clear shared language across care services',
+          vis: 'audit', visCap: 'Social-Care Scope Guard',
+          situation: 'Disability, older-persons, and children\'s services often use different terms for the same care events. HIQA\'s Lexicon and guides create one shared language.',
+          todayFlow: ['1. Map conflicting terms across services', '2. Test plain definitions with providers', '3. Publish shared Lexicon & guides'],
+          interventions: [
+            { id: 'int_lex_pr', title: 'Lexicon Scoping Protocol', badge: 'Scoping', pitch: 'Builds a clean 6-week scoping & stakeholder protocol for harmonising definitions.', result: 'Result: Structured consensus across sectors.', engine: 'protocol', premise: 'Terminology projects stall without clear scope boundaries and appraisal rules.', method: '6-week scoping review + advisory workshop design.', change: 'Faster agreement on national social-care definitions.' },
+            { id: 'int_lex_aud', title: 'Hospital-to-Social-Care Scope Guard', badge: 'QA Check', pitch: 'Catches where acute-hospital research is wrongly stretched into community social care.', result: 'Result: Practical, fit-for-purpose care guides.', engine: 'audit', premise: 'Hospital IT and staffing assumptions break down in small residential centres.', method: 'Automated scope-mismatch flag in pre-pub audit.', change: 'Guidance that respects real social-care settings.' },
+            { id: 'int_lex_br', title: 'Frontline Manager Language Check', badge: 'Clarity', pitch: 'Tests whether technical standards translate cleanly for frontline staff and families.', result: 'Result: Higher real-world adoption.', engine: 'audience', premise: 'Academic jargon slows down busy care-home managers.', method: 'Audience lens switcher comparing technical vs. plain English.', change: 'Clearer day-to-day compliance on the ground.' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'ncep',
+      short: '4. National Care Experience (NCEP)',
+      line1: '4. National Care',
+      line2: 'Experience (NCEP)',
+      tag: 'INSIDE HIS · MIXED METHODS',
+      sub: 'National patient surveys + free-text stories',
+      visCap: 'Survey Scores + Free-Text Voice',
+      color: '#8a5a12', soft: '#faeed5',
+      x: 16, y: 204, w: 300, h: 146, r: true, l: false, b: false, t: true,
+      overview: 'Run inside HIS with the HSE and Department of Health, NCEP runs Ireland\'s national Inpatient, Maternity, Nursing Home, and End-of-Life surveys — combining quantitative scores with thousands of free-text patient stories.',
+      leaves: [
+        {
+          id: 'ncep_sub',
+          title: 'Finding Hidden Care Gaps',
+          sub: 'Looking beneath flattering national averages',
+          vis: 'ncep', visCap: '84% Average Hides 41% Gap',
+          situation: 'National patient surveys often look reassuring at the headline level ("84% positive overall"). Mixed-methods researchers dig into age groups, care stages, and free-text comments to expose where patients are actually struggling.',
+          todayFlow: ['1. Analyse national survey percentages', '2. Break out age & care-stage subgroups', '3. Pair worst drops with coded patient quotes'],
+          interventions: [
+            { id: 'int_ncep_sub', title: 'Hidden Subgroup & Free-Text Detector', badge: 'Mixed Methods', pitch: 'Breaks open an 84% headline score to reveal a 41% discharge-medication gap for 75+ patients, paired with quotes.', result: 'Result: Targets QI right where safety fails.', engine: 'ncep', premise: 'Headline satisfaction scores hide serious safety pockets in vulnerable subgroups.', method: 'Subgroup breakout paired with coded free-text patient themes.', change: 'Directly prioritises plain-English discharge medication lists.' },
+            { id: 'int_ncep_con', title: 'Patient vs. Provider Priority Map', badge: 'Synthesis', pitch: 'Compares what patients highlight in free text against provider operational constraints.', result: 'Result: Realistic, patient-centred fixes.', engine: 'consult', premise: 'Patient wishes and frontline capacity often collide unless mapped together.', method: 'Side-by-side agreement bars and coded quotes.', change: 'Balanced improvements both groups support.' },
+            { id: 'int_ncep_br', title: 'Ward vs. Ministry Action Briefs', badge: 'Impact', pitch: 'Turns the same survey finding into policy levers for DoH and practical steps for ward teams.', result: 'Result: Survey data drives real change.', engine: 'audience', premise: 'One generic annual report rarely sparks concrete ward-level changes.', method: '3-room audience switcher locked to NCEP evidence.', change: 'Actionable takeaways for every level of the system.' }
+          ]
+        },
+        {
+          id: 'ncep_meth',
+          title: 'Survey Rigour & Coding QA',
+          sub: 'Keeping annual national trends fair & accurate',
+          vis: 'audit', visCap: 'Sampling & Coding Integrity',
+          situation: 'Comparing hospitals and tracking year-on-year national progress requires strict sampling checks, consistent qualitative coding of thousands of comments, and honest reporting of limits.',
+          todayFlow: ['1. Lock survey & coding protocol', '2. Dual-check free-text themes', '3. Verify summary claims match sample'],
+          interventions: [
+            { id: 'int_nm_sub', title: 'Subgroup vs. Aggregate Sanity Check', badge: 'Quant Rigour', pitch: 'Tests whether an aggregate positive score masks subgroup deterioration.', result: 'Result: Prevents misleading headline claims.', engine: 'ncep', premise: 'Simpson\'s paradox and averaging hide disparities in older cohorts.', method: '1-click toggle from headline average to age-stratified bars.', change: 'Honest, equitable national reporting.' },
+            { id: 'int_nm_pr', title: 'Mixed-Methods Survey QA Checklist', badge: 'Governance', pitch: 'Documents dual-coding, appraisal, and accessibility gates before launch.', result: 'Result: Repeatable annual rigour.', engine: 'protocol', premise: 'Multi-team survey cycles drift in quality without shared QA gates.', method: '4-month mixed-methods protocol template.', change: 'High-trust national statistics year after year.' },
+            { id: 'int_nm_aud', title: 'Executive Summary Claim Audit', badge: 'QA Check', pitch: 'Checks that press and Board headlines never overclaim beyond the surveyed cohort.', result: 'Result: Protects HIQA\'s independent reputation.', engine: 'audit', premise: 'Punchy headlines can accidentally overstate survey generalisability.', method: 'Pre-publication claim vs. source verification.', change: 'Accurate, defensible national messaging.' }
+          ]
+        },
+        {
+          id: 'ncep_act',
+          title: 'Turning Surveys Into Standards',
+          sub: 'Closing the loop from patient stories to policy',
+          vis: 'audience', visCap: 'Patient Story → National Action',
+          situation: 'When thousands of patients report the same gap (like unclear discharge medications) year after year, NCEP feeds that evidence straight into HIQA\'s national standards and HSE improvement plans.',
+          todayFlow: ['1. Identify recurring multi-year patient gap', '2. Brief HSE & Standards teams', '3. Embed fix into next national standard'],
+          interventions: [
+            { id: 'int_na_sub', title: 'Discharge-Gap Evidence Spotlight', badge: 'Targeted QI', pitch: 'Links the 75+ discharge medication drop directly to HIQA\'s National Patient Summary Standard.', result: 'Result: Patient voice shapes technical rules.', engine: 'ncep', premise: 'Survey insights often stay siloed from technical eHealth standards.', method: 'Mixed-methods subgroup view tied to standards rationale.', change: 'Standards directly solve real patient pain points.' },
+            { id: 'int_na_br', title: '3-Room Feedback Loop Brief', badge: 'Comms', pitch: 'Gives DoH, clinicians, and patients each a clear 30-second update on what changed.', result: 'Result: Closes the "you told us" loop.', engine: 'audience', premise: 'Patients stop filling out surveys if they never see what improved.', method: 'Plain-English public companion alongside policy brief.', change: 'Sustained public participation in national surveys.' },
+            { id: 'int_na_dos', title: 'Standards Escalation Decision Board', badge: 'Governance', pitch: 'Shows when recurring NCEP evidence is strong enough to update a national standard.', result: 'Result: Evidence-led standards prioritisation.', engine: 'dossier', premise: 'Standards teams juggle competing priorities and need clear evidence thresholds.', method: 'Decision-first board graded by evidence strength.', change: 'Resources focus on highest-impact patient gaps.' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'reg',
+      short: '5. Regulation & Inspection Loop',
+      line1: '5. Regulation &',
+      line2: 'Inspection Loop',
+      tag: 'PARTNER DIRECTORATES',
+      sub: 'Hospitals & residential care inspections',
+      visCap: 'Standards ↔ Frontline Inspection',
+      color: '#3b4f66', soft: '#e6ecf2',
+      x: 328, y: 204, w: 300, h: 146, r: true, l: true, b: false, t: true,
+      overview: 'HIQA\'s Regulation Directorates inspect hospitals, nursing homes, disability centres, and children\'s services against national standards. Their findings loop back into HIS so standards stay practical and grounded in frontline reality.',
+      leaves: [
+        {
+          id: 'reg_feed',
+          title: 'Inspection Reality → Better Standards',
+          sub: 'Spotting where standards don\'t fit frontline care',
+          vis: 'reg', visCap: 'Closed Inspection Loop',
+          situation: 'When inspectors find the same information-governance failure across dozens of centres, HIS researchers check whether services need stricter enforcement — or a clearer, more realistic standard.',
+          todayFlow: ['1. Spot recurring inspection findings', '2. Check root cause (IT vs. unclear rule)', '3. Refine standard wording & guidance'],
+          interventions: [
+            { id: 'int_rf_con', title: 'Frontline Friction → Standard Revision', badge: 'Closed Loop', pitch: 'Turns provider & clinician implementation barriers into phased, clearer standard wording.', result: 'Result: Standards that work on real wards.', engine: 'consult', premise: 'Writing stricter text on paper fails when legacy IT is the real bottleneck.', method: 'Tension analysis paired with phased Before/After wording.', change: 'Higher genuine compliance instead of box-ticking.' },
+            { id: 'int_rf_aud', title: 'Community-Care Reality Checker', badge: 'QA Check', pitch: 'Flags draft rules that assume hospital-grade IT in small residential centres.', result: 'Result: Prevents unworkable mandates.', engine: 'audit', premise: 'Hospital studies are often copied into community care without adjustment.', method: 'Pre-publication scope-mismatch audit.', change: 'Proportionate standards across every care setting.' },
+            { id: 'int_rf_ncep', title: 'Inspection vs. Patient Voice Check', badge: 'Triangulation', pitch: 'Cross-checks service compliance against real patient discharge experiences.', result: 'Result: Catches blind spots in paper audits.', engine: 'ncep', premise: 'A service can pass paperwork checks while patients still feel confused at discharge.', method: 'Subgroup survey & free-text triangulation.', change: 'Richer, person-centred standards updates.' }
+          ]
+        },
+        {
+          id: 'reg_ai',
+          title: 'Clinical AI & Emerging Tech Rules',
+          sub: 'Agile guidance for fast-moving AI tools',
+          vis: 'funnel', visCap: 'Rapid Living Evidence',
+          situation: 'Hospitals and GPs are beginning to use AI for clinical coding, scribing, and triage. HIS needs agile, evidence-based guidance aligned with the EU AI Act without waiting two years.',
+          todayFlow: ['1. Scope urgent clinical AI safety question', '2. Scan EU/NICE/WHO guidance + trials', '3. Publish living brief with clear gaps'],
+          interventions: [
+            { id: 'int_rai_pr', title: 'Agile 2-Week AI Protocol Picker', badge: 'Rapid Methods', pitch: 'Builds a proportionate 2-week or 6-week protocol for AI clinical-coding guidance.', result: 'Result: Safe guidance at real-world speed.', engine: 'protocol', premise: 'Traditional 18-month standards cycles are too slow for clinical AI.', method: 'Rapid evidence brief with explicit scope caveats.', change: 'Timely, defensible AI guardrails for Irish services.' },
+            { id: 'int_rai_fun', title: 'AI Regulator Grey-Lit Funnel', badge: 'Search Rigour', pitch: 'Combines PubMed studies with live NICE, WHO, and EU AI Act guidance.', result: 'Result: Captures latest regulatory consensus.', engine: 'funnel', premise: 'Peer-reviewed AI papers lag 12–18 months behind regulatory guidance.', method: 'Live funnel demonstrating grey-literature necessity.', change: 'Current, practical safety recommendations.' },
+            { id: 'int_rai_dos', title: 'Settled vs. Thin AI Evidence Board', badge: 'Honesty', pitch: 'Separates proven clinical safety rules from thin-evidence areas needing pilots.', result: 'Result: Prevents premature over-regulation.', engine: 'dossier', premise: 'Vendor hype blurs what is actually clinically proven.', method: 'Evidence-graded decision cards with open gap flags.', change: 'Measured, trustworthy AI standards.' }
+          ]
+        },
+        {
+          id: 'reg_notif',
+          title: 'Consistent Safety Data Definitions',
+          sub: 'Making incident & notification data comparable',
+          vis: 'hi', visCap: 'Harmonised Schemas',
+          situation: 'Consistent national data definitions let HIQA compare safety notifications fairly across nursing homes and hospitals without penalising diligent reporters.',
+          todayFlow: ['1. Review inconsistent reporting definitions', '2. Benchmark international schemas', '3. Publish clear provider definitions'],
+          interventions: [
+            { id: 'int_rn_mat', title: 'Peer Conformance Benchmark', badge: 'Benchmark', pitch: 'Compares how Finland, Denmark, and Estonia enforce technical data quality.', result: 'Result: Proven models for Irish compliance.', engine: 'matrix', premise: 'Voluntary definitions drift over time without conformance checks.', method: 'International enforcement comparison matrix.', change: 'Cleaner, more reliable national safety data.' },
+            { id: 'int_rn_pr', title: '6-Week Definition Scoping Plan', badge: 'Scoping', pitch: 'Plans a disciplined 6-week review before changing national reporting fields.', result: 'Result: Avoids disruptive mid-year changes.', engine: 'protocol', premise: 'Rushed schema edits break multi-year safety trend comparisons.', method: '6-week scoping & stakeholder protocol.', change: 'Stable, high-trust notification datasets.' },
+            { id: 'int_rn_br', title: 'Frontline Definition Translator', badge: 'Usability', pitch: 'Tests that reporting definitions read clearly to care managers, not just IT teams.', result: 'Result: Fewer miscoded safety returns.', engine: 'audience', premise: 'Ambiguous legal wording causes inconsistent incident logging.', method: 'Plain-English translation check.', change: 'Higher data accuracy at the point of entry.' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'hta',
+      short: '6. HTA, CICER & National Partners',
+      line1: '6. HTA, CICER &',
+      line2: 'DoH / HSE / HRB',
+      tag: 'EVIDENCE & POLICY SYSTEM',
+      sub: 'Shared research methods & national agencies',
+      visCap: 'HIQA ↔ DoH ↔ HSE / HRB',
+      color: '#932f27', soft: '#fbe5e2',
+      x: 640, y: 204, w: 300, h: 146, r: false, l: true, b: false, t: true,
+      overview: 'HIQA\'s Health Technology Assessment (HTA) team and CICER share deep evidence-synthesis craft with HIS, while national reforms like HealthData@IE and Digital for Care 2030 require close partnership with the Department of Health, HSE, and HRB.',
+      leaves: [
+        {
+          id: 'hta_meth',
+          title: 'Shared Research Methods Across HIQA',
+          sub: 'Reusable protocols, screening & QA standards',
+          vis: 'funnel', visCap: 'Reusable HIQA Craft',
+          situation: 'Both HIS and HTA rely on rigorous searching, critical appraisal, and transparent reporting. Sharing reusable templates saves senior researcher time and keeps HIQA\'s quality bar unified.',
+          todayFlow: ['1. Share protocol & appraisal templates', '2. Log transparent screening funnels', '3. Peer-check claims before publication'],
+          interventions: [
+            { id: 'int_hm_fun', title: 'Reusable Screening Funnel', badge: 'Open Methods', pitch: 'Standardised screening & grey-literature sensitivity view reusable across teams.', result: 'Result: Faster, fully auditable reviews.', engine: 'funnel', premise: 'Rebuilding screening logs from scratch wastes scarce researcher hours.', method: 'Standardised PRISMA-lite funnel with live rule toggles.', change: 'Consistent transparency across HIS and HTA.' },
+            { id: 'int_hm_pr', title: '3-Tier Protocol & QA Library', badge: 'Efficiency', pitch: 'One clear playbook for 2-week briefs, 6-week scopes, and 4-month syntheses.', result: 'Result: Unified methodological governance.', engine: 'protocol', premise: 'Teams interpret "rapid review" differently without a shared playbook.', method: 'Time-boxed method & QA gate matrix.', change: 'Predictable quality across the Authority.' },
+            { id: 'int_hm_aud', title: 'Automated Claim Provenance Audit', badge: 'Rigour', pitch: 'Pre-publication check verifying every claim matches its cited population and date.', result: 'Result: Catches subtle errors early.', engine: 'audit', premise: 'Manual final proofreading often misses subtle scope mismatches.', method: 'Structured 5-point provenance verification.', change: 'Higher confidence at Board sign-off.' }
+          ]
+        },
+        {
+          id: 'hta_part',
+          title: 'Working With DoH, HSE & HRB',
+          sub: 'Giving national agencies one shared evidence view',
+          vis: 'hta', visCap: 'One Shared Evidence Picture',
+          situation: 'Major reforms (Health Information Bill, HealthData@IE) span policy (DoH), IT delivery (HSE), and research (HRB). HIQA provides the independent, objective evidence base that aligns them.',
+          todayFlow: ['1. Synthesise objective peer evidence', '2. Align legal, IT & research lenses', '3. Assign clear owners for open gaps'],
+          interventions: [
+            { id: 'int_hp_mat', title: 'Shared Peer Readiness Scorecard', badge: 'Alignment', pitch: 'Gives DoH, HSE, and HRB one objective view of Ireland\'s wins and dependencies.', result: 'Result: Ends cross-agency talking past each other.', engine: 'matrix', premise: 'Agencies prioritise differently without a shared baseline map.', method: '4-country benchmark with Wins vs. Risks lenses.', change: 'Coordinated national EHDS roadmap.' },
+            { id: 'int_hp_br', title: 'Cross-Agency Briefing Switcher', badge: 'Shared Truth', pitch: 'Translates the same evidence cleanly for policy, clinical, and public audiences.', result: 'Result: One consistent national message.', engine: 'audience', premise: 'Separate agency briefs often contradict each other in tone or detail.', method: 'Citation-locked 3-room audience switcher.', change: 'Unified, trustworthy public communication.' },
+            { id: 'int_hp_dos', title: 'Inter-Agency Open-Gap Register', badge: 'Governance', pitch: 'Surfaces unresolved empirical questions clearly so agencies assign owners.', result: 'Result: Risks owned early, not buried.', engine: 'dossier', premise: 'Uncertainties fall between agencies unless explicitly documented.', method: 'Decision cards with explicit "What we don\'t know" boxes.', change: 'Proactive national pilots before legislation bites.' }
+          ]
+        },
+        {
+          id: 'hta_open',
+          title: 'Open, Readable Public Evidence',
+          sub: 'Making HIQA research easy for anyone to inspect',
+          vis: 'audience', visCap: 'From Static PDF to Open View',
+          situation: 'HIQA publishes its evidence reviews openly to earn public and Oireachtas trust — but dense 100-page PDFs are hard for busy clinicians and citizens to navigate.',
+          todayFlow: ['1. Complete full technical evidence review', '2. Pair with clickable web summary', '3. Publish plain-English public guide'],
+          interventions: [
+            { id: 'int_ho_dos', title: 'Web-First Traceable Evidence View', badge: 'Open Science', pitch: 'Pairs a short PDF brief with clickable decision cards inspectable in 60 seconds.', result: 'Result: 10× higher real-world readership.', engine: 'dossier', premise: 'Valuable HIQA syntheses sit unread inside 100-page PDFs.', method: 'Interactive decision-first traceability drawer.', change: 'Evidence actively used in real policy rooms.' },
+            { id: 'int_ho_ncep', title: 'Interactive Care-Experience Explorer', badge: 'Public Impact', pitch: 'Lets citizens and hospitals explore subgroup scores and patient stories cleanly.', result: 'Result: Transparent public accountability.', engine: 'ncep', premise: 'Static survey tables hide compelling patient stories.', method: 'Mixed-methods subgroup + free-text explorer.', change: 'Clearer, human-centred quality reporting.' },
+            { id: 'int_ho_br', title: 'Instant Plain-English Companion', badge: 'Trust', pitch: 'Ships every technical standard with a verified plain-English public summary.', result: 'Result: Accessible to every citizen.', engine: 'audience', premise: 'Public trust grows when standards are written for people, not just lawyers.', method: 'Citation-locked plain-English room view.', change: 'Stronger national confidence in HIQA.' }
+          ]
+        }
+      ]
+    }
+  ];
+
+  /* ==================== PROGRESSIVE DISCLOSURE STATE (STARTS COLLAPSED!) ==================== */
+  let selOrgId = null;
+  let selLeafId = null;
+  let selIntId = null;
+
+  // Interactive engine states
+  let eDossierFilter = 'all', eDossierSel = 'd1';
+  let eConsultGroup = 'all', eConsultSel = 't2';
+  let eMatrixLens = 'none';
+  let eProtoTopic = 'ai', eProtoTime = '6w';
+  let eAudRoom = 'policy';
+  let eAuditRan = false;
+  let eNcepSplit = false, eNcepStage = 'discharge';
+  let eFunGrey = true, eFunPre2020 = false, eFunNonEng = true;
+
+  function curOrg() { return ORG.find(o => o.id === selOrgId) || null; }
+  function curLeaf() { const o = curOrg(); return o ? (o.leaves.find(l => l.id === selLeafId) || null) : null; }
+  function curInt() { const l = curLeaf(); return l ? (l.interventions.find(i => i.id === selIntId) || null) : null; }
+
+  /* ==================== LAYER 1: HERO JIGSAW ==================== */
+  function renderTier1() {
+    const svg = document.getElementById('hero-svg');
+    const ordered = [...ORG].sort((a, b) => (a.id === selOrgId ? 1 : b.id === selOrgId ? -1 : 0));
+    const labels = `
+      <text x="18" y="20" font-size="10.5" font-weight="800" fill="#165568" letter-spacing="0.8">INSIDE HEALTH INFORMATION &amp; STANDARDS (HIS) DIRECTORATE (PIECES 1–4)</text>
+      <text x="330" y="195" font-size="10.5" font-weight="800" fill="#556057" letter-spacing="0.8">CROSS-DIRECTORATE &amp; NATIONAL SYSTEM PARTNERS (PIECES 5–6)</text>
+    `;
+    const pieces = ordered.map(p => {
+      const sel = p.id === selOrgId;
+      const fill = sel ? p.color : p.soft;
+      const stroke = sel ? '#1e241f' : p.color;
+      const tCol = sel ? '#ffffff' : '#1e241f';
+      const sCol = sel ? 'rgba(255,255,255,0.88)' : '#48544b';
+      const bBg = sel ? 'rgba(255,255,255,0.22)' : '#ffffff';
+      const bCol = sel ? '#ffffff' : p.color;
+      return `
+        <g class="svg-piece" onclick="pickOrg('${p.id}')">
+          <path d="${puzzlePath(p.x, p.y, p.w, p.h, p.r, p.l, p.b, p.t)}"
+                fill="${fill}" stroke="${stroke}" stroke-width="${sel ? 3 : 1.8}" />
+          <rect x="${p.x + 18}" y="${p.y + 15}" width="174" height="19" rx="9.5" fill="${bBg}" />
+          <text x="${p.x + 26}" y="${p.y + 28}" font-size="9.5" font-weight="800" fill="${bCol}" letter-spacing="0.5">${p.tag}</text>
+          <text x="${p.x + 18}" y="${p.y + 56}" font-size="15" font-weight="800" fill="${tCol}">${p.line1}</text>
+          <text x="${p.x + 18}" y="${p.y + 75}" font-size="15" font-weight="800" fill="${tCol}">${p.line2}</text>
+          <text x="${p.x + 18}" y="${p.y + 98}" font-size="11.5" fill="${sCol}">${p.sub}</text>
+          <text x="${p.x + 18}" y="${p.y + 128}" font-size="11" font-weight="750" fill="${bCol}">${sel ? '▼ Expanded below (click to collapse)' : 'Click to expand →'}</text>
+        </g>
+      `;
+    }).join('');
+    const seamPills = [
+      { x: 322, y: 105, txt: '↔ Methods & EHDS' },
+      { x: 634, y: 105, txt: '↔ Standards & Data' },
+      { x: 478, y: 182, txt: '↕ Evidence → Inspections & Policy' },
+    ].map(sm => `
+      <g pointer-events="none">
+        <rect x="${sm.x - 68}" y="${sm.y - 10}" width="136" height="20" rx="10" fill="#fffdf6" stroke="#c7bea0" stroke-width="1.1"/>
+        <text x="${sm.x}" y="${sm.y + 3.5}" text-anchor="middle" font-size="9.2" font-weight="700" fill="#6b4d12">${sm.txt}</text>
+      </g>
+    `).join('');
+    svg.innerHTML = labels + pieces + seamPills;
+    const cBtn = document.getElementById('collapse-all-btn');
+    if (cBtn) cBtn.classList.toggle('hidden', !selOrgId);
+    document.getElementById('hero-selected-label').innerHTML = selOrgId
+      ? `Expanded: <strong>${curOrg().short}</strong>`
+      : 'Click any piece above to expand Layer 2 ↓';
+  }
+
+  /* ==================== LAYER 2: SUB-JIGSAW + LARGER TOP-RIGHT VISUAL CUE ==================== */
+  function renderTier2() {
+    const o = curOrg();
+    const sep = document.getElementById('sep2');
+    const t2 = document.getElementById('tier2');
+    if (!o) { sep.classList.add('hidden'); t2.classList.add('hidden'); return; }
+    sep.classList.remove('hidden'); t2.classList.remove('hidden');
+    const orgNum = (ORG.findIndex(x => x.id === o.id) + 1);
+
+    const pieces = o.leaves.map((lf, idx) => {
+      const sel = lf.id === selLeafId;
+      const code = `${orgNum}.${idx + 1}`;
+      const x = 18 + idx * 308, y = 16, w = 300, h = 148;
+      const fill = sel ? o.color : '#ffffff';
+      const stroke = sel ? '#1e241f' : o.color;
+      const tCol = sel ? '#ffffff' : '#1e241f';
+      const sCol = sel ? 'rgba(255,255,255,0.88)' : '#556057';
+      const bCol = sel ? '#ffffff' : o.color;
+      return `
+        <g class="svg-piece" onclick="pickLeaf('${lf.id}')">
+          <path d="${puzzlePath(x, y, w, h, idx < 2, idx > 0, false, false)}"
+                fill="${fill}" stroke="${stroke}" stroke-width="${sel ? 3 : 1.8}" />
+          <text x="${x + 22}" y="${y + 28}" font-size="10.2" font-weight="800" fill="${bCol}" letter-spacing="0.5">${code} · INSIDE ${o.short.replace(/^\d+\.\s*/, '').toUpperCase().slice(0, 24)}</text>
+          <text x="${x + 22}" y="${y + 58}" font-size="14.6" font-weight="800" fill="${tCol}">${code} · ${lf.title}</text>
+          <text x="${x + 22}" y="${y + 84}" font-size="11.6" fill="${sCol}">${lf.sub}</text>
+          <text x="${x + 22}" y="${y + 124}" font-size="11.2" font-weight="750" fill="${bCol}">${sel ? '▼ Expanded below (click to collapse)' : 'Click to inspect interventions →'}</text>
+        </g>
+      `;
+    });
+    const selIdx = o.leaves.findIndex(lf => lf.id === selLeafId);
+    if (selIdx > -1) { const [sp] = pieces.splice(selIdx, 1); pieces.push(sp); }
+
+    t2.innerHTML = `
+      <div class="tier-top-grid">
+        <div>
+          <div class="tier-kicker" style="color:${o.color};">Step 2 · Inside Piece ${orgNum} (${o.short.replace(/^\d+\.\s*/, '')})</div>
+          <h2>${o.short}</h2>
+          <p class="tier-desc">${o.overview}</p>
+          <div style="margin-top:8px;"><span class="pill" style="background:${o.soft};color:${o.color};">3 INNER WORKFLOWS (${orgNum}.1 – ${orgNum}.3) — CLICK ANY PIECE BELOW</span></div>
+        </div>
+        <div class="visual-cue">
+          ${getVisualSvg(o.id, o.color)}
+          <div class="visual-cap">${o.visCap}</div>
+        </div>
+      </div>
+      <div class="jigsaw-box">
+        <svg viewBox="0 0 960 180" role="img" aria-label="Inner workflow jigsaw">${pieces.join('')}</svg>
+        <div class="jigsaw-hint">
+          <span>Click any inner workflow piece (${orgNum}.1 – ${orgNum}.3) to see its everyday context and practical interventions.</span>
+          <span>${selLeafId ? 'Selected: <strong>' + orgNum + '.' + (selIdx + 1) + ' · ' + curLeaf().title + '</strong>' : 'No inner piece selected yet'}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ==================== LAYER 3: LEAF EXPLANATION + TOP-RIGHT VISUAL + CLEAR INTERVENTIONS ==================== */
+  function renderTier3() {
+    const o = curOrg(), l = curLeaf();
+    const sep = document.getElementById('sep3');
+    const t3 = document.getElementById('tier3');
+    if (!o || !l) { sep.classList.add('hidden'); t3.classList.add('hidden'); return; }
+    sep.classList.remove('hidden'); t3.classList.remove('hidden');
+    const orgNum = ORG.findIndex(x => x.id === o.id) + 1;
+    const leafNum = o.leaves.findIndex(x => x.id === l.id) + 1;
+    const code = `${orgNum}.${leafNum}`;
+    const letters = ['A', 'B', 'C'];
+
+    t3.innerHTML = `
+      <div class="tier-top-grid">
+        <div>
+          <div class="tier-kicker" style="color:${o.color};">Step 3 · Workflow ${code} inside ${o.short}</div>
+          <h2>${code} · ${l.title}</h2>
+          <p class="tier-desc">${l.sub} — part of <strong>${o.short}</strong>.</p>
+        </div>
+        <div class="visual-cue">
+          ${getVisualSvg(l.vis, o.color)}
+          <div class="visual-cap">${l.visCap}</div>
+        </div>
+      </div>
+
+      <div class="sit-grid">
+        <div class="sit-box">
+          <span class="small-cap">The Everyday HIQA Situation</span>
+          <div>${l.situation}</div>
+        </div>
+        <div class="sit-box">
+          <span class="small-cap">How This Step Runs Today</span>
+          <div class="flow-pills">
+            ${l.todayFlow.map(s => `<div class="flow-step">${s}</div>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <span class="small-cap" style="color:var(--green);">⚡ Research &amp; AI Interventions for ${code} — Click Any Intervention to Test It Live Below:</span>
+      <div class="interventions-grid">
+        ${l.interventions.map((item, i) => `
+          <button class="int-card ${item.id === selIntId ? 'selected' : ''}" onclick="pickInt('${item.id}')">
+            <div>
+              <div class="int-kicker">⚡ Intervention ${code}.${letters[i] || i + 1}</div>
+              <div class="int-head">
+                <div class="int-title">${item.title}</div>
+                <span class="pill teal">${item.badge}</span>
+              </div>
+              <p class="int-pitch">${item.pitch}</p>
+              <div class="int-result">${item.result}</div>
+            </div>
+            <div class="int-footer">${item.id === selIntId ? '▼ Live Demo Open Below (click to collapse)' : 'Click to run live demo →'}</div>
+          </button>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  /* ==================== LAYER 4: 3-BOX PREMISE/METHOD/RESULT + LIVE DEMO ==================== */
+  const HIQA_TRY = {
+    funnel: 'Toggle regulator reports (grey literature) or date cut-offs right here and watch how screening rules shift the 17 final included sources above.',
+    ncep: 'Switch to Discharge & Medication Info and toggle Break Out Age Subgroups right here to uncover the hidden 75+ safety gap masked by the 84% average above.',
+    dossier: 'Filter by strength or click any of the 4 standard decisions above to inspect its exact primary sources and honest evidence gaps.',
+    protocol: 'Switch between 2 Weeks, 6 Weeks, and 4 Months right here to watch how HIQA scales methods and quality gates above to real policy clocks.',
+    consult: 'Filter by Patients vs Clinicians right here to see where GP workload tensions emerge and how the revised draft resolves them above.',
+    matrix: 'Toggle Fastest Wins vs High-Risk Dependencies right here to highlight Ireland’s immediate EHDS strengths and critical blockers above.',
+    audience: 'Switch between Dept of Health, Clinical Advisory Group, and Patients right here to see one evidence base translated above with locked source IDs.',
+    audit: 'Click Run Pre-Publication Audit right here to catch scope stretches, overclaims, and stale sources above before Board sign-off.',
+  };
+
+  function renderTier4() {
+    const o = curOrg(), l = curLeaf(), item = curInt();
+    const sep = document.getElementById('sep4');
+    const t4 = document.getElementById('tier4');
+    if (!o || !l || !item) { sep.classList.add('hidden'); t4.classList.add('hidden'); return; }
+    sep.classList.remove('hidden'); t4.classList.remove('hidden');
+    const orgNum = ORG.findIndex(x => x.id === o.id) + 1;
+    const leafNum = o.leaves.findIndex(x => x.id === l.id) + 1;
+    const intIdx = l.interventions.findIndex(x => x.id === item.id);
+    const intCode = `${orgNum}.${leafNum}.${['A','B','C'][intIdx] || intIdx + 1}`;
+
+    const engines = {
+      funnel: buildFunnelEngine, ncep: buildNcepEngine, dossier: buildDossierEngine,
+      protocol: buildProtocolEngine, consult: buildConsultEngine, matrix: buildMatrixEngine,
+      audience: buildAudienceEngine, audit: buildAuditEngine
+    };
+    const tryTxt = HIQA_TRY[item.engine] || 'Use the controls right here to test the transparent evidence workflow above.';
+    const tryHtml = `<div class="try-prompt" style="margin:14px 0 10px;"><strong>Try this:</strong>${tryTxt}</div>`;
+
+    t4.innerHTML = `
+      <div class="tier-kicker" style="color:var(--green);">Step 4 · Live Working Demo · Intervention ${intCode}</div>
+      <h2>${intCode} · ${item.title}</h2>
+      <p class="tier-desc">Inside <strong>${orgNum}.${leafNum} ${l.title}</strong> (${o.short}) — ${item.pitch} <strong>(${item.result})</strong></p>
+
+      <div class="pmr-grid">
+        <div class="pmr-box"><span class="small-cap">1 · Premise (What Breaks)</span>${item.premise}</div>
+        <div class="pmr-box"><span class="small-cap">2 · Research Method</span>${item.method}</div>
+        <div class="pmr-box res"><span class="small-cap" style="color:var(--green);">3 · Result Change</span>${item.change}</div>
+      </div>
+
+      <div class="demo-inner">
+        ${(engines[item.engine] || buildDossierEngine)(tryHtml)}
+      </div>
+
+      <div class="hiqa-controls-bar">
+        <div class="hiqa-ctrl-cell guard"><strong>Methodological Guardrail</strong>Every recommendation traces to primary source IDs [SRC-ID]; open uncertainties and thin data are flagged explicitly rather than glossed over.</div>
+        <div class="hiqa-ctrl-cell owner"><strong>Accountable HIQA Owner</strong>Senior Researcher &amp; Directorate Lead (${o.short.replace(/^\d+\.\s*/, '')}) — human clinical, policy, and Board sign-off on every publication.</div>
+        <div class="hiqa-ctrl-cell law"><strong>Statutory &amp; Strategy Alignment</strong>Health Act 2007 · EU European Health Data Space (EHDS) Regulation · Health Information Bill · HSE Digital for Care 2030.</div>
+      </div>
+    `;
+  }
+
+  /* ==================== 8 INTERACTIVE DEMO ENGINES ==================== */
+  function buildFunnelEngine(tryHtml) {
+    const dbCount = 310 + (eFunPre2020 ? 110 : 0);
+    const greyCount = eFunGrey ? 48 : 0;
+    const total = dbCount + greyCount;
+    const fullText = 24 + (eFunGrey ? 14 : 0) + (eFunPre2020 ? 8 : 0);
+    const included = 8 + (eFunGrey ? 6 : 0) + (eFunNonEng ? 3 : 0);
+    const note = !eFunGrey
+      ? '<strong>Blind Spot Caught:</strong> Excluding regulator reports (grey literature) drops Findata (Finland), Sundhedsdata (Denmark), and HIQA\'s own consultations — hiding real-world European Health Data Space (EHDS) backlog lessons!'
+      : !eFunNonEng
+      ? '<strong>Scope Trade-Off Logged:</strong> English-only saves ~3 days of screening, but drops 3 Nordic evaluation appendices — documented transparently in our caveats.'
+      : '<strong>Balanced HIQA Scope:</strong> Combines peer-reviewed databases with EU/Nordic regulator reports — giving ' + included + ' high-relevance primary sources ready for extraction.';
+    return `
+      <div class="demo-grid" style="margin-top:0;">
+        <div>
+          <div class="funnel-step" style="border-left:5px solid var(--teal);"><span>1. Records Found</span><span class="pill teal">${total} records</span></div>
+          <div class="funnel-step" style="border-left:5px solid var(--slate);margin-left:14px;"><span>2. Title/Abstract Screened (20% Dual-Checked)</span><span class="pill">${Math.round(total * 0.78)} unique</span></div>
+          <div class="funnel-step" style="border-left:5px solid var(--amber);margin-left:28px;"><span>3. Full-Text Assessed</span><span class="pill amber">${fullText} assessed</span></div>
+          <div class="funnel-step" style="border-left:5px solid var(--green);margin-left:42px;background:#f0fdf4;"><span>4. Final Included Evidence Base</span><span class="pill green">${included} sources</span></div>
+        </div>
+        <div class="subcard">
+          <span class="small-cap">Live Methodological Impact</span>
+          <div class="${!eFunGrey ? 'gap-alert' : 'ev-quote'}">${note}</div>
+          <div style="font-size:0.8rem;color:var(--muted);"><strong>Auto-Logged Audit Trail:</strong> Search strings, date cut-off, ${fullText - included} exclusion reasons, and dual-reviewer agreement (Cohen’s κ = 0.86).</div>
+        </div>
+      </div>
+      ${tryHtml || ''}
+      <span class="small-cap">Toggle inclusion rules right here to watch the evidence funnel above update</span>
+      <div class="btn-row" style="margin-bottom:0;">
+        <button class="ctrl-btn ${eFunGrey?'active':''}" onclick="eFunGrey=!eFunGrey;renderTier4()">${eFunGrey?'✓':'✕'} EU/Nordic Regulator Reports (+48)</button>
+        <button class="ctrl-btn ${eFunNonEng?'active':''}" onclick="eFunNonEng=!eFunNonEng;renderTier4()">${eFunNonEng?'✓':'✕'} Translated Nordic Reports (+3)</button>
+        <button class="ctrl-btn ${eFunPre2020?'active':''}" onclick="eFunPre2020=!eFunPre2020;renderTier4()">${eFunPre2020?'✓':'✕'} Pre-2020 Legacy Papers (+110)</button>
+      </div>
+    `;
+  }
+
+  const NCEP_STAGES = {
+    admission: { name: 'Admission & Waiting', all: 82, older: 79, young: 85, quote: '"Staff in ED were rushed but kept checking in on me every hour."' },
+    ward: { name: 'Care on the Ward', all: 89, older: 91, young: 87, quote: '"Nurses treated my mother with real dignity and warmth throughout."' },
+    discharge: { name: 'Discharge & Medication Info', all: 76, older: 59, young: 84, quote: '"Nobody explained which new tablets replaced the old ones — we were anxious all weekend at home."' }
+  };
+  function buildNcepEngine(tryHtml) {
+    const st = NCEP_STAGES[eNcepStage];
+    return `
+      <div class="kpi-row">
+        <div class="kpi-box"><div class="kpi-num">84%</div><div class="kpi-lbl">Overall Positive Care (Headline Average)</div></div>
+        <div class="kpi-box" style="${eNcepSplit?'border-color:var(--red);background:#fef2f2;':''}"><div class="kpi-num" style="color:${eNcepSplit?'var(--red)':'var(--teal)'};">${eNcepSplit ? '59%' : '76%'}</div><div class="kpi-lbl">${eNcepSplit ? 'Age 75+ Discharge Meds (41% Gap!)' : 'Overall Discharge Info Score'}</div></div>
+        <div class="kpi-box"><div class="kpi-num">3,420</div><div class="kpi-lbl">Coded Free-Text Patient Comments</div></div>
+      </div>
+      <div class="demo-grid">
+        <div>
+          <span class="small-cap">Click a care stage to inspect scores &amp; patient voice</span>
+          ${Object.entries(NCEP_STAGES).map(([k, v]) => `
+            <div class="item-row ${eNcepStage===k?'selected':''}" onclick="eNcepStage='${k}';renderTier4()">
+              <div style="display:flex;justify-content:space-between;font-size:0.83rem;font-weight:750;">
+                <span>${v.name}</span>
+                <span>${eNcepSplit ? `75+: ${v.older}% · Under 65: ${v.young}%` : `Overall: ${v.all}%`}</span>
+              </div>
+              <div class="bar-track"><div class="bar-agree" style="width:${eNcepSplit ? v.older : v.all}%;background:${eNcepSplit && v.older < 65 ? 'var(--red)' : 'var(--green)'};"></div></div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="subcard">
+          <span class="small-cap">Paired Patient Free-Text (${st.name})</span>
+          <div class="ev-quote">${st.quote}</div>
+          <div class="${eNcepStage==='discharge' && eNcepSplit ? 'gap-alert' : 'ev-quote'}" style="margin-bottom:0;">
+            ${eNcepStage==='discharge' && eNcepSplit
+              ? '<strong>Direct Link to Standards:</strong> This 41% gap for 75+ patients justifies prioritising plain-English Medication Lists inside HIQA\'s Patient Summary Standard.'
+              : 'Click <em>"Break Out Age Subgroups"</em> below + <em>"Discharge &amp; Medication Info"</em> above to reveal the hidden safety gap beneath the 84% average.'}
+          </div>
+        </div>
+      </div>
+      ${tryHtml || ''}
+      <div class="btn-row" style="margin-bottom:0;">
+        <button class="ctrl-btn ${!eNcepSplit?'active':''}" onclick="eNcepSplit=false;renderTier4()">1. Headline National Average Only</button>
+        <button class="ctrl-btn ${eNcepSplit?'active':''}" onclick="eNcepSplit=true;renderTier4()">2. Break Out Age Subgroups &amp; Free-Text Themes</button>
+      </div>
+    `;
+  }
+
+  const DOSSIER_ITEMS = [
+    { id: 'd1', strength: 'high', label: 'High Consensus', action: 'Adopt Standard', title: 'Mandate Open Clinical Coding (HL7 FHIR & SNOMED CT) for Patient Summaries', summary: 'Shared hospital-to-GP data standards prevent vendor lock-in and meet EU cross-border rules (MyHealth@EU).', sources: ['<strong>EU EHDS Reg. Art. 14:</strong> Mandates the European Electronic Health Record Exchange Format (EEHRxF) for Patient Summaries.', '<strong>Denmark &amp; Estonia:</strong> Achieved >95% GP-to-hospital summary coverage within 3 years.'], gap: 'Small Irish GP coding workload without automated record mapping still requires a phased pilot.' },
+    { id: 'd2', strength: 'high', label: 'High Consensus', action: 'Align HealthData@IE', title: 'Single National Health Data Access Body (HDAB)', summary: 'One statutory permit gateway replaces fragmented multi-controller research delays.', sources: ['<strong>Finland (Findata 2023):</strong> Central permits improved governance clarity across 20+ registries.', '<strong>HIQA / HRB HealthData@IE:</strong> Harmonised metadata catalogues are prerequisite #1.'], gap: 'Findata hit early approval backlogs when staffing lagged behind demand.' },
+    { id: 'd3', strength: 'mod', label: 'Moderate / Mixed', action: 'Pilot First', title: 'Tiered Secure Processing Environments (SPEs)', summary: '"Five Safes" locked research rooms boost public trust, but operating cost and researcher friction vary.', sources: ['<strong>NHS England OpenSAFELY:</strong> Proved safe analytics without moving raw patient records.', '<strong>Nordic Surveys:</strong> Small teams hit friction without synthetic test data outside the locked environment.'], gap: 'Limited comparative operating-cost data for a national environment at Ireland\'s population scale (~5.3M).' },
+    { id: 'd4', strength: 'thin', label: 'Thin — Consult First', action: 'Public Consultation', title: 'Citizen Opt-Out for Secondary Health-Data Use', summary: 'EHDS mandates a citizen opt-out right, but real-world data on admin cost and dataset bias is thin.', sources: ['<strong>NHS Opt-Out Reviews:</strong> Spikes followed poor communication, not opposition to research.', '<strong>HIQA Public Engagement:</strong> Irish public supports research when safeguards are clear.'], gap: 'Very thin real-world evidence on granular vs. blanket opt-out admin costs and demographic bias.' }
+  ];
+  function buildDossierEngine(tryHtml) {
+    const filtered = eDossierFilter === 'all' ? DOSSIER_ITEMS : DOSSIER_ITEMS.filter(d => d.strength === eDossierFilter);
+    if (!filtered.find(d => d.id === eDossierSel) && filtered.length) eDossierSel = filtered[0].id;
+    const cur = DOSSIER_ITEMS.find(d => d.id === eDossierSel);
+    return `
+      <div class="demo-grid" style="margin-top:0;">
+        <div>
+          ${filtered.map(d => `
+            <div class="item-row ${d.id===eDossierSel?'selected':''}" onclick="eDossierSel='${d.id}';renderTier4()">
+              <div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:4px;">
+                <span class="pill ${d.strength==='high'?'green':d.strength==='mod'?'amber':'red'}">${d.label}</span>
+                <span class="pill teal">${d.action}</span>
+              </div>
+              <div style="font-weight:750;font-size:0.88rem;">${d.title}</div>
+              <div style="font-size:0.79rem;color:var(--muted);margin-top:2px;">${d.summary}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="subcard">
+          <span class="small-cap">Traceable Primary Sources</span>
+          <h3 style="margin:0 0 8px 0;font-size:0.96rem;color:var(--teal);">${cur.title}</h3>
+          ${cur.sources.map(s => `<div class="ev-quote">${s}</div>`).join('')}
+          <div class="gap-alert"><strong>What the evidence does NOT tell us:</strong><br>${cur.gap}</div>
+        </div>
+      </div>
+      ${tryHtml || ''}
+      <div class="btn-row" style="margin-bottom:0;">
+        <button class="ctrl-btn ${eDossierFilter==='all'?'active':''}" onclick="eDossierFilter='all';renderTier4()">All Decisions (4)</button>
+        <button class="ctrl-btn ${eDossierFilter==='high'?'active':''}" onclick="eDossierFilter='high';renderTier4()">High Consensus</button>
+        <button class="ctrl-btn ${eDossierFilter==='mod'?'active':''}" onclick="eDossierFilter='mod';renderTier4()">Moderate / Mixed</button>
+        <button class="ctrl-btn ${eDossierFilter==='thin'?'active':''}" onclick="eDossierFilter='thin';renderTier4()">Thin — Consult First</button>
+      </div>
+    `;
+  }
+
+  const PROTO_TOPICS = { ai: 'Clinical AI Coding Guidance', epres: 'Cross-Border ePrescription', lex: 'Social Care Lexicon Update' };
+  const PROTO_MODES = {
+    '2w': { name: 'Rapid Evidence Brief & Regulatory Scan', scope: 'Targeted scan of 3–4 benchmark authorities (EU, WHO, NICE, Nordics) + regulator reports; single extraction with senior spot-check.', gates: ['1-page scoping protocol signed off before search', 'Exact search strings & date cut-off logged', 'Every claim tagged with source ID + caveat', 'Explicit disclaimer: rapid scan, not exhaustive review'], tradeoff: 'Hits urgent legislative deadlines cleanly, but may miss non-English local implementation barriers.' },
+    '6w': { name: 'Structured Scoping Review + Peer Benchmark', scope: 'Multi-database search (PubMed/Embase/grey lit) + 4-country comparator matrix + 1 advisory workshop.', gates: ['Structured SPIDER/PICO protocol peer-reviewed by GRS team', '20% dual screening to verify consistency', 'Formal quality appraisal (CASP / AGREE-II)', 'Traceable evidence-to-recommendation matrix'], tradeoff: 'Strong balance of rigour and speed for scoping a new national standard before drafting.' },
+    '4m': { name: 'Full Mixed-Methods Synthesis & Consultation', scope: 'Comprehensive synthesis + Irish baseline data + qualitative stakeholder groups & public consultation coding.', gates: ['Published protocol & Advisory Group Terms of Reference', 'Full dual screening, appraisal & coding audit trail', 'Plain-English public consultation companion', 'Board sign-off pack with full gap register'], tradeoff: 'Gold-standard statutory defensibility for binding national standards.' }
+  };
+  function buildProtocolEngine(tryHtml) {
+    const m = PROTO_MODES[eProtoTime];
+    return `
+      <div class="demo-grid" style="margin-top:0;">
+        <div class="subcard">
+          <span class="small-cap">Recommended Proportionate Method</span>
+          <h3 style="margin:0 0 4px 0;font-size:0.96rem;color:var(--teal);">${m.name}</h3>
+          <div style="font-size:0.78rem;font-weight:700;color:var(--green);margin-bottom:7px;">Topic: ${PROTO_TOPICS[eProtoTopic]}</div>
+          <p style="font-size:0.83rem;margin:0 0 10px 0;">${m.scope}</p>
+          <div class="gap-alert"><strong>Transparent Trade-Off:</strong><br>${m.tradeoff}</div>
+        </div>
+        <div class="subcard">
+          <span class="small-cap">Mandatory QA Gates</span>
+          ${m.gates.map(g => `<div style="padding:7px 0;border-bottom:1px dashed var(--line);font-size:0.82rem;"><strong style="color:var(--green);">✓</strong> ${g}</div>`).join('')}
+        </div>
+      </div>
+      ${tryHtml || ''}
+      <div class="btn-row">
+        ${Object.entries(PROTO_TOPICS).map(([k, v]) => `<button class="ctrl-btn ${eProtoTopic===k?'active':''}" onclick="eProtoTopic='${k}';renderTier4()">${v}</button>`).join('')}
+      </div>
+      <div class="btn-row" style="margin-bottom:0;">
+        <button class="ctrl-btn ${eProtoTime==='2w'?'active':''}" onclick="eProtoTime='2w';renderTier4()">2 Weeks (Urgent Ministerial)</button>
+        <button class="ctrl-btn ${eProtoTime==='6w'?'active':''}" onclick="eProtoTime='6w';renderTier4()">6 Weeks (Standards Scoping)</button>
+        <button class="ctrl-btn ${eProtoTime==='4m'?'active':''}" onclick="eProtoTime='4m';renderTier4()">4 Months (Full National Standard)</button>
+      </div>
+    `;
+  }
+
+  const CONSULT_ITEMS = [
+    { id: 't1', title: 'Plain-English Patient Access Logs', scores: { all: [84, 16], patients: [95, 5], clinicians: [72, 28], providers: [80, 20] }, quotes: ['<strong>Patient Group:</strong> "We want to see who accessed our summary in plain English, not legal jargon."', '<strong>Clinician:</strong> "Supportive, provided we have a short window to explain sensitive lab results first."'], before: 'Draft 1.0: "Service users shall have access in accordance with statutory timelines."', after: 'Revised 1.1: "Mandates plain-English access logs and clear clinical-review timelines."' },
+    { id: 't2', title: 'GP Workload vs. Data Completeness', scores: { all: [42, 58], patients: [78, 22], clinicians: [18, 82], providers: [35, 65] }, quotes: ['<strong>GP Rep:</strong> "28 mandatory fields on Day 1 without record auto-fill will cut patient care time."', '<strong>HSE Digital:</strong> "Support a Core Minimum Dataset phased over 18 months."'], before: 'Draft 1.0: "All 28 Patient Summary fields are mandatory from Day 1."', after: 'Revised 1.1: "10-field Core Minimum Dataset in Phase 1; record auto-fill required before Phase 2."' },
+    { id: 't3', title: 'Secondary Research & Opt-Out Clarity', scores: { all: [66, 34], patients: [62, 38], clinicians: [74, 26], providers: [64, 36] }, quotes: ['<strong>Public:</strong> "Happy to help cancer research, as long as commercial insurers cannot buy data."', '<strong>Data Protection Officer:</strong> "Separate primary care sharing cleanly from secondary opt-out workflows."'], before: 'Draft 1.0: "Secondary use is governed by applicable EU and national law."', after: 'Revised 1.1: "Adds a Prohibited Uses schedule and a one-step plain-English opt-out."' }
+  ];
+  function buildConsultEngine(tryHtml) {
+    const cur = CONSULT_ITEMS.find(t => t.id === eConsultSel);
+    return `
+      <div class="demo-grid" style="margin-top:0;">
+        <div>
+          ${CONSULT_ITEMS.map(t => {
+            const [ag, tn] = t.scores[eConsultGroup];
+            return `
+              <div class="item-row ${t.id===eConsultSel?'selected':''}" onclick="eConsultSel='${t.id}';renderTier4()">
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;">
+                  <span>${t.title}</span><span style="color:var(--muted);">${ag}% Support · ${tn}% Tension</span>
+                </div>
+                <div class="bar-track"><div class="bar-agree" style="width:${ag}%"></div><div class="bar-tension" style="width:${tn}%"></div></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="subcard">
+          <span class="small-cap">Coded Quotes &amp; Standard Wording Diff</span>
+          ${cur.quotes.map(q => `<div class="ev-quote">${q}</div>`).join('')}
+          <div class="diff-grid">
+            <div class="diff-old"><strong>Before Consultation</strong><br>${cur.before}</div>
+            <div class="diff-new"><strong>Revised Draft</strong><br>${cur.after}</div>
+          </div>
+        </div>
+      </div>
+      ${tryHtml || ''}
+      <div class="btn-row" style="margin-bottom:0;">
+        <button class="ctrl-btn ${eConsultGroup==='all'?'active':''}" onclick="eConsultGroup='all';renderTier4()">All (n=142)</button>
+        <button class="ctrl-btn ${eConsultGroup==='patients'?'active':''}" onclick="eConsultGroup='patients';renderTier4()">Patients (58)</button>
+        <button class="ctrl-btn ${eConsultGroup==='clinicians'?'active':''}" onclick="eConsultGroup='clinicians';renderTier4()">Clinicians (46)</button>
+        <button class="ctrl-btn ${eConsultGroup==='providers'?'active':''}" onclick="eConsultGroup='providers';renderTier4()">HSE &amp; Providers (38)</button>
+      </div>
+    `;
+  }
+
+  function buildMatrixEngine(tryHtml) {
+    const w = eMatrixLens === 'wins' ? 'win-hl' : '', r = eMatrixLens === 'risks' ? 'risk-hl' : '';
+    return `
+      <div class="subcard" style="overflow-x:auto;">
+        <table class="mat">
+          <thead><tr><th>Dimension</th><th>Ireland (Current)</th><th>Finland (Findata)</th><th>Denmark</th><th>Estonia</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Unique Health ID</strong></td><td class="${r}"><strong>Individual Health Identifier (IHI) legislated, uneven IT rollout.</strong></td><td>Universal personal ID.</td><td>Universal CPR end-to-end.</td><td>Mandatory e-ID linkage.</td></tr>
+            <tr><td><strong>Patient Summary</strong></td><td class="${w}"><strong>HIQA standard updated; open FHIR-ready.</strong></td><td>Kanta live (~99%).</td><td>Shared Medication Record.</td><td>Central structured summary.</td></tr>
+            <tr><td><strong>Secondary Access</strong></td><td class="${r}"><strong>Fragmented; national permit body (HDAB) being built.</strong></td><td>Single permit authority.</td><td>Central research service.</td><td>Federated X-Road logs.</td></tr>
+            <tr><td><strong>Public Opt-Out</strong></td><td class="${w}"><strong>Strong HIQA engagement base.</strong></td><td>Transparent citizen portal.</td><td>Visible clinician logs.</td><td>Real-time access alerts.</td></tr>
+            <tr><td><strong>Enforcement</strong></td><td class="${r}"><strong>Guidance-led; Health Info Bill adds mandate.</strong></td><td>Statutory compliance.</td><td>Tied to system funding.</td><td>Strict conformance tests.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      ${tryHtml || ''}
+      <div class="btn-row" style="margin-bottom:0;">
+        <button class="ctrl-btn ${eMatrixLens==='none'?'active':''}" onclick="eMatrixLens='none';renderTier4()">Baseline View</button>
+        <button class="ctrl-btn ${eMatrixLens==='wins'?'active':''}" onclick="eMatrixLens='wins';renderTier4()">Highlight Fastest Wins</button>
+        <button class="ctrl-btn ${eMatrixLens==='risks'?'active':''}" onclick="eMatrixLens='risks';renderTier4()">Highlight High-Risk Dependencies</button>
+      </div>
+    `;
+  }
+
+  const AUD_DATA = {
+    policy: { tag: 'Dept of Health & HIQA Executive', title: 'Policy Decision: Pair Phased Data Standards With Statutory Identifier Enforcement', points: ['<strong>Decision [SRC-01]:</strong> Bind acute hospitals & GPs to a 10-field core FHIR Patient Summary in Phase 1.', '<strong>Peer proof [SRC-04]:</strong> Nordic peers only crossed 90% adoption once standards had statutory or funding teeth.', '<strong>Trust risk [SRC-11]:</strong> Launch plain-English opt-out controls before secondary data sharing scales.'] },
+    clinical: { tag: 'Clinical & Standards Advisory Group', title: 'Clinical Rationale: Safe Cross-Setting Summaries Without Extra GP Burden', points: ['<strong>Core fields [SRC-02]:</strong> Allergies, active meds, diagnoses & procedures mapped to open SNOMED CT / FHIR codes.', '<strong>Workload guard [CON-46]:</strong> Clinician feedback cut Day-1 fields from 28 to 10 with record auto-fill.', '<strong>Open question [GAP-02]:</strong> What review window should apply before sensitive lab results show in portals?'] },
+    public: { tag: 'Patients & General Public (Plain English)', title: 'What These New Health Information Standards Mean for You', points: ['<strong>Safer care [SRC-02]:</strong> Hospital and out-of-hours doctors can safely see your allergies and medicines.', '<strong>Clear visibility [CON-58]:</strong> Plain-English logs will show who viewed your health summary and why.', '<strong>Your choice [SRC-11]:</strong> Anonymised data helps research, with a simple opt-out we are consulting on.'] }
+  };
+  function buildAudienceEngine(tryHtml) {
+    const a = AUD_DATA[eAudRoom];
+    return `
+      <div class="subcard">
+        <span class="pill teal" style="margin-bottom:7px;">${a.tag}</span>
+        <h3 style="margin:2px 0 9px 0;font-size:0.98rem;color:var(--teal);">${a.title}</h3>
+        <ul style="margin:0;padding-left:20px;font-size:0.86rem;">
+          ${a.points.map(p => `<li style="margin-bottom:6px;">${p}</li>`).join('')}
+        </ul>
+      </div>
+      ${tryHtml || ''}
+      <div class="btn-row" style="margin-bottom:0;">
+        <button class="ctrl-btn ${eAudRoom==='policy'?'active':''}" onclick="eAudRoom='policy';renderTier4()">Dept of Health / Policy</button>
+        <button class="ctrl-btn ${eAudRoom==='clinical'?'active':''}" onclick="eAudRoom='clinical';renderTier4()">Clinical Advisory Group</button>
+        <button class="ctrl-btn ${eAudRoom==='public'?'active':''}" onclick="eAudRoom='public';renderTier4()">Patients (Plain English)</button>
+      </div>
+    `;
+  }
+
+  const AUDIT_CLAIMS = [
+    { claim: 'EU EHDS requires interoperable Patient Summaries under the European exchange format (EEHRxF).', src: 'EU EHDS Reg. Art. 14', status: 'pass', note: 'Verified exact match to Article 14.' },
+    { claim: 'Centralised permit bodies eliminate approval backlogs entirely.', src: 'Findata Review (2023)', status: 'fail', note: 'OVERCLAIM CAUGHT: Findata improved clarity but explicitly reported early staffing backlogs.' },
+    { claim: 'Hospital record pilot proves small care homes can adopt 28 fields in 6 months.', src: 'Acute EHR Pilot (2022)', status: 'fail', note: 'SCOPE MISMATCH CAUGHT: Cited study only covered acute hospitals, not residential social care.' },
+    { claim: 'Irish public supports health research when safeguards & opt-out are clear.', src: 'HIQA Engagement Report', status: 'pass', note: 'Verified against HIQA public findings.' },
+    { claim: 'Current Irish data sharing needs no statutory update for EU alignment.', src: 'Legacy 2018 Note', status: 'warn', note: 'STALE CITATION CAUGHT: Superseded by Health Information Bill & EHDS.' }
+  ];
+  function buildAuditEngine(tryHtml) {
+    return `
+      ${AUDIT_CLAIMS.map(c => {
+        const badge = !eAuditRan ? '<span class="pill">Pending</span>'
+          : c.status === 'pass' ? '<span class="pill green">✓ Verified</span>'
+          : c.status === 'warn' ? '<span class="pill amber">⚠ Stale</span>'
+          : '<span class="pill red">✕ Overclaim / Scope</span>';
+        return `
+          <div class="audit-row" style="${eAuditRan && c.status!=='pass' ? 'border-left:4px solid '+(c.status==='fail'?'var(--red)':'var(--amber)') : ''}">
+            <div>
+              <div style="font-weight:700;">"${c.claim}"</div>
+              <div style="font-size:0.75rem;color:var(--muted);">Source: ${c.src}</div>
+              ${eAuditRan ? `<div style="font-size:0.78rem;margin-top:3px;color:${c.status==='pass'?'var(--green)':c.status==='warn'?'var(--amber)':'var(--red)'};"><strong>${c.note}</strong></div>` : ''}
+            </div>
+            <div>${badge}</div>
+          </div>
+        `;
+      }).join('')}
+      ${tryHtml || ''}
+      <div class="btn-row" style="margin-bottom:0;">
+        <button class="ctrl-btn green-run" onclick="eAuditRan=true;renderTier4()">▶ Run Pre-Publication Audit</button>
+        <button class="ctrl-btn" onclick="eAuditRan=false;renderTier4()">Reset Claims</button>
+      </div>
+    `;
+  }
+
+  /* ==================== CLICK HANDLERS (TRUE PROGRESSIVE DISCLOSURE) ==================== */
+  function pickOrg(id) {
+    if (selOrgId === id) { selOrgId = null; selLeafId = null; selIntId = null; renderAll(); return; }
+    selOrgId = id; selLeafId = null; selIntId = null;
+    renderAll();
+    document.getElementById('tier2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function pickLeaf(id) {
+    if (selLeafId === id) { selLeafId = null; selIntId = null; renderAll(); return; }
+    selLeafId = id; selIntId = null;
+    renderAll();
+    document.getElementById('tier3').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function pickInt(id) {
+    if (selIntId === id) { selIntId = null; renderAll(); return; }
+    selIntId = id;
+    renderAll();
+    document.getElementById('tier4').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function jumpTour(orgId, leafId, intId) {
+    selOrgId = orgId; selLeafId = leafId; selIntId = intId;
+    if (intId === 'int_ncep_sub') { eNcepSplit = true; eNcepStage = 'discharge'; }
+    if (intId === 'int_audit') { eAuditRan = true; }
+    renderAll();
+    document.getElementById('tier4').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function resetAll() {
+    selOrgId = null; selLeafId = null; selIntId = null;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderAll() {
+    renderTier1(); renderTier2(); renderTier3(); renderTier4();
+  }
+  renderAll();
+</script>
+</body>
+</html>

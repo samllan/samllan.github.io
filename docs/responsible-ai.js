@@ -176,9 +176,8 @@
   /* Retail Lending 5-Stage Sub-Jigsaw (2.1..2.5 — bigger-picture titles) */
   const LENDING_SUB = [
     {
-      id: 'stage-0', code: '2.1', stageIdx: 0, title: '2.1 · Gather Lending Facts', fill: '#e6f2ea',
-      desc: 'Bureau & Open Banking feeds entering credit scoring.',
-      storyLink: 'Clean intake protects every downstream decision and warns 6 · Governance early when household budgets shift.',
+      id: 'stage-0', code: '2.1', stageIdx: 0, title: '2.1 · Check Incoming Loan Facts', fill: '#e6f2ea',
+      desc: 'Stops shifted household budgets or broken feeds from biasing downstream loan decisions.',
       ai: [
         { id: 'psi', label: 'Data shift (PSI)', tone: 'amber', detail: 'Measures incoming feature drift against training data (DTI hits 0.323 under severe stress).' },
         { id: 'proxy', label: 'Hidden proxy check', tone: 'plum', detail: 'Checks whether neutral inputs quietly mirror variable-income households.' },
@@ -186,9 +185,8 @@
       ],
     },
     {
-      id: 'stage-1', code: '2.2', stageIdx: 1, title: '2.2 · Weigh Credit Signals', fill: '#e0eff6',
-      desc: 'Turns five borrower facts into clear scorecard points.',
-      storyLink: 'Gives credit committees and 6 · Model Governance transparent weights they can challenge in plain English.',
+      id: 'stage-1', code: '2.2', stageIdx: 1, title: '2.2 · Weigh Risk Signals Plainly', fill: '#e0eff6',
+      desc: 'Turns five borrower facts into clear banking points any committee can challenge.',
       ai: [
         { id: 'scorecard', label: 'Banking points table (PDO)', tone: '', detail: 'Base 615 pts · 20 pts doubles repayment odds for credit committee review.' },
         { id: 'perm', label: 'What model leans on', tone: 'teal', detail: 'Permutation importance comparing Normal vs Severe stress.' },
@@ -196,9 +194,8 @@
       ],
     },
     {
-      id: 'stage-2', code: '2.3', stageIdx: 2, title: '2.3 · Judge One Borrower', fill: '#f0e6f5',
-      desc: 'Underwriter explains a borderline loan & recourse.',
-      storyLink: 'Prevents confused calls to 1 · Customer Support by turning opaque flags into honest, actionable recourse.',
+      id: 'stage-2', code: '2.3', stageIdx: 2, title: '2.3 · Explain One Borrower’s Decision', fill: '#f0e6f5',
+      desc: 'Equips underwriters and customers with honest reasons and a clear path to yes.',
       ai: [
         { id: 'shap', label: 'Fair-share split (SHAP)', tone: '', detail: 'Exact fair-share push per factor compared with the average customer.' },
         { id: 'lime', label: 'Local slope (LIME)', tone: 'teal', detail: 'Which tiny nudge changes this specific score steepest right now.' },
@@ -207,18 +204,16 @@
       ],
     },
     {
-      id: 'stage-3', code: '2.4', stageIdx: 3, title: '2.4 · Set Lending Cutoff', fill: '#faeed5',
-      desc: 'Balances missed defaults vs false alarms by group.',
-      storyLink: 'Directly informs FCA Consumer Duty fairness reviews and prevents silent harm to variable-income households.',
+      id: 'stage-3', code: '2.4', stageIdx: 3, title: '2.4 · Set Fair Approval Cutoffs', fill: '#faeed5',
+      desc: 'Balances missed defaults against false alarms so no customer group carries hidden harm.',
       ai: [
         { id: 'tradeoff', label: 'Missed defaults vs false alarms', tone: '', detail: 'Compares FNR & FPR across salaried and variable-income groups at 35%–65%.' },
         { id: 'calibration', label: 'Predicted vs actual (ECE)', tone: 'teal', detail: 'Checks whether a 50% risk score really defaults 50% of the time.' },
       ],
     },
     {
-      id: 'stage-4', code: '2.5', stageIdx: 4, title: '2.5 · Monitor Live Book', fill: '#fbe5e2',
-      desc: 'Tracks inflation drift & release gates post-launch.',
-      storyLink: 'Feeds directly into 6 · Governance’s PRA SS1/23 release gate—holding deployment even when headline AUC rises.',
+      id: 'stage-4', code: '2.5', stageIdx: 4, title: '2.5 · Guard Live Loans & Releases', fill: '#fbe5e2',
+      desc: 'Catches inflation distortion after launch and enforces governance sign-off before release.',
       ai: [
         { id: 'paradox', label: 'Headline-score trap (ROC-AUC)', tone: 'red', detail: 'Shows why overall ROC-AUC climbs to 0.870 while variable-income calibration breaks.' },
         { id: 'ood', label: 'Extreme & corrupted inputs', tone: 'plum', detail: 'Four unfamiliar edge-case borrower profiles tested before release.' },
@@ -269,26 +264,26 @@
   };
 
   const TRY_PROMPTS = {
-    'stage-0': 'Switch Economic Conditions from Normal → Severe below and watch Debt-to-Income shift (PSI) cross the 0.25 automated review limit.',
-    'stage-1': 'Inspect the banking points table (PDO) and monotonic PDP curves below — confirm higher debt never lowers predicted risk.',
-    'stage-2': 'Drag any applicant slider below (or click Apply on a Counterfactual) and watch the risk score and plain-English explanation update live.',
-    'stage-3': 'Switch to Severe stress and drag the Review Cutoff slider from 35% to 65% to see how missed defaults diverge across income groups.',
-    'stage-4': 'Click Normal → Severe below: watch the green overall score (ROC-AUC) climb to 0.870 even while the red variable-income error line breaks.',
-    'support-triage': 'Switch Guardrail 1 or 3 OFF below and watch an unauthorised £15 fee waiver or bereavement mistake slip straight through.',
-    'complaints-drafting': 'Click the 3 live complaint clusters below to trace Ombudsman risk straight back to verbatim customer quotes.',
-    'vuln-early-cues': 'Toggle the 3 account cues below and watch the composite care-score gauge sweep past 60 into a human specialist call.',
-    'sme-credit-memo': 'Click any drafted memo figure on the left to light up its exact verified source line on the right.',
-    'trade-docs': 'Switch between the 3 shipments below to see how Bill of Lading, AIS vessel route, and OFSI sanctions checks flag discrepancies.',
-    'covenant-radar': 'Toggle Normal trading vs Supplier & rate squeeze to watch Q4 cash headroom cross the 1.5× covenant floor 60 days early.',
-    'scam-review': 'Switch between the 3 live Faster Payments below to see the millisecond risk meter pause scams while clearing routine bills.',
-    'aml-triage': 'Toggle Before vs After below to see how evidence-linked ranking lifts genuine laundering risk to #1 while locking high-risk sign-off.',
-    'mule-network': 'Switch between Normal household flow and Rapid 4-account mule ring to inspect the 11-minute fan-out graph.',
-    'legacy-tests': 'Toggle Before vs After below to compare an undocumented 1998 interest routine against plain-English specs and 4 passing CI tests.',
-    'incident-triage': 'Click the 3 live outage streams below to see read-only log correlation pinpoint the bad deploy in 12 seconds.',
-    'guardrail-ci': 'Click any JSON tool call below and watch the 3-step deterministic code pipeline allow safe reads while blocking ledger writes.',
-    'mrm-assurance': 'Inspect the live PASS / HOLD sign-off table below, generated directly from the Python stress and agent test suite.',
-    'reg-horizon': 'Click the 3 UK regulatory updates below to see impacted internal policies and accountable owners mapped cleanly.',
-    'shadow-ai-watch': 'Toggle Approved Tier-1 API vs Unregistered external LLM macro to watch the gateway block PII exfiltration live.',
+    'stage-0': 'Switch Economic conditions from Normal → Severe right here to watch live Debt-to-Income drift (PSI) above cross the 0.25 review limit.',
+    'stage-1': 'Inspect the visual checks above—confirm that higher debt always adds risk points cleanly, with no hidden reversals.',
+    'stage-2': 'Pick an applicant preset or drag any slider right here to watch the risk score and plain-English explanation above update live.',
+    'stage-3': 'Switch Economic conditions to Severe and slide the Review cutoff from 35% to 65% right here to see how missed defaults split between groups above.',
+    'stage-4': 'Click Normal → Severe right here: watch the overall ranking line (ROC-AUC) climb to 0.870 even as the red accuracy line for variable-income customers breaks.',
+    'support-triage': 'Switch any of the four code rules ON or OFF in the live guardrail playground just below to watch unauthorised £15 fee waivers get caught or slip through.',
+    'complaints-drafting': 'Switch between the 3 complaint clusters right here to see how customer frustration traces directly back to verbatim quotes above.',
+    'vuln-early-cues': 'Toggle the 3 account cues right here and watch the care-score dial above cross 60 into a human specialist call.',
+    'sme-credit-memo': 'Click any drafted figure right here to highlight its exact verified source line above.',
+    'trade-docs': 'Switch between the 3 shipments right here to watch the 3-point check above catch undeclared port stops and mismatched goods codes.',
+    'covenant-radar': 'Toggle Normal trading vs Supplier & rate squeeze right here to watch Q4 cash cover above dip below the 1.5× floor 60 days early.',
+    'scam-review': 'Switch between the 3 live transfers right here to watch the speed meter above pause scams while clearing routine bills cleanly.',
+    'aml-triage': 'Toggle Before vs After right here to see how evidence-linked ranking lifts real laundering risk to #1 above while keeping human sign-off locked.',
+    'mule-network': 'Switch between Normal household flow and Rapid 4-account mule ring right here to compare the account link maps above.',
+    'legacy-tests': 'Toggle Before vs After right here to compare an undocumented 1998 interest routine against plain-English specs and 4 passing tests above.',
+    'incident-triage': 'Switch between the 3 live outage streams right here to watch log correlation above pinpoint the bad commit in 12 seconds.',
+    'guardrail-ci': 'Click any proposed tool call right here to watch the 3-step code gate above allow safe reads while blocking ledger writes.',
+    'mrm-assurance': 'This living PRA SS1/23 sign-off table above updates straight from automated stress and agent checks—never a stale annual spreadsheet.',
+    'reg-horizon': 'Switch between the 3 UK rule updates right here to trace which internal bank policies and owners above must act.',
+    'shadow-ai-watch': 'Toggle Approved Tier-1 API vs Unregistered macro right here to watch the outbound scanner above block customer data leakage live.',
   };
 
   function buildTryPrompt(id) {
@@ -299,107 +294,107 @@
     return p;
   }
 
-  /* 3-part Premise -> Method -> Result Change headline strip for all 20 leaves */
+  /* 3-part Premise -> Method -> Result Change headline strip (plain English first, jargon in brackets) */
   const LEAF_PMR = {
     'stage-0': {
-      premise: 'When inflation hits, incoming debt ratios and corrupted feeds shift silently before defaults ever appear.',
-      method: 'PSI drift scan (fails ≥ 0.25), hidden-proxy correlation audit, and OOD corrupted-row shield run before scoring.',
-      result: 'Debt-to-Income shift (PSI 0.323) and 4/4 corrupted edge cases caught upstream before distorting decisions.',
+      premise: 'When inflation rises, household budgets and bank data feeds shift quietly months before missed payments ever show up in arrears.',
+      method: 'Checks every day whether incoming customer numbers drifted from training (Population Stability Index / PSI pauses at ≥ 0.25), tests for hidden stand-ins (proxies), and quarantines broken feeds (OOD).',
+      result: 'Catches stretched household budgets (PSI 0.323) and stops 4/4 corrupted records upstream—protecting every lending decision and alerting Risk Governance early.',
     },
     'stage-1': {
-      premise: 'Raw model coefficients are opaque to credit committees and can hide illogical risk reversals.',
-      method: 'Translates weights into a Points-to-Double-Odds (PDO) table, permutation ranking, and 5-feature monotonic PDP curves.',
-      result: '5/5 inputs verified strictly monotonic; every weight legible as plain banking points (Base 615 · 20 pts = 2× odds).',
+      premise: 'Raw statistical weights are hard to challenge, hiding weird jumps or upside-down logic from credit committees and model reviewers.',
+      method: 'Turns model weights into simple banking points (Points to Double Odds / PDO), measures what matters most, and sweeps every input (PDP) to verify common-sense direction.',
+      result: 'Every number makes instant banking sense (higher debt always adds risk, 5/5 checks monotonic) and gives Model Governance transparent weights to audit.',
     },
     'stage-2': {
-      premise: 'An opaque “52% — Flagged” score leaves underwriters guessing and customers frustrated without a path forward.',
-      method: 'Live SHAP fair-share split, local LIME slope, single-factor counterfactual recourse, and signal ablation.',
-      result: 'Every borderline score gets exact factor drivers plus a concrete flip path (e.g. +1.2 mo savings → <50%).',
+      premise: 'Telling an applicant simply “Declined — 52% risk” leaves underwriters guessing and forces frustrated customers onto Support phones.',
+      method: 'Splits the score fairly across each fact (SHAP), tests sensitivity around this person (LIME), finds the smallest practical fix (Counterfactual), and checks single-fact reliance.',
+      result: 'Every borderline loan gets clear human-readable reasons (UK GDPR Art. 22) plus a realistic step to approval (e.g. +1.2 months savings drops risk under 50%).',
     },
     'stage-3': {
-      premise: 'A single bank-wide approval rate masks severe calibration and missed-default gaps for variable-income borrowers.',
-      method: 'Splits FNR/FPR and calibration reliability curves (ECE) by income group across 35%–65% cutoffs.',
-      result: 'Exposes variable-income ECE jump (0.033 → 0.113) and 22.1 pp missed-default gap before customer harm.',
+      premise: 'A single bank-wide approval rate often hides quiet unfairness: two customer groups can look fine on average while one bears most errors.',
+      method: 'Breaks down missed defaults (FNR) and false alarms (FPR) separately for salaried vs variable-income borrowers across cutoffs, checking whether scores match real default rates (calibration / ECE).',
+      result: 'Exposes a 22.1 percentage-point fairness gap and calibration drift (ECE 0.113 vs 0.033) early enough to protect vulnerable households.',
     },
     'stage-4': {
-      premise: 'Under severe macro stress, headline ROC-AUC actually rises (0.826 → 0.870), tricking naive dashboards into shipping.',
-      method: 'Dual-gate release rule pairs ROC-AUC with subgroup ECE (≥ 0.07) and 4 OOD stress probes.',
-      result: 'Overrides rising AUC and automatically HOLDS release for Independent Model Risk (PRA SS1/23) review.',
+      premise: 'During an economic downturn, a headline accuracy score can actually look better on a dashboard even while individual risk estimates quietly break.',
+      method: 'Dual release gate pairs overall ranking (ROC-AUC) with subgroup real-world accuracy (ECE ≥ 0.07 limit) and four unfamiliar stress tests (OOD).',
+      result: 'Overrides the misleading 0.870 headline score and automatically puts release on HOLD for Independent Model Risk (PRA SS1/23) sign-off.',
     },
     'support-triage': {
-      premise: 'An unguarded support bot can waive fees illegally, invent 0% freezes, or trap bereaved customers in a loop.',
-      method: 'Four deterministic code guardrails (read/draft allow-list, policy registry, vulnerability handoff, override filter).',
-      result: '20/20 test cases handled safely: 5/5 distress cues escalated to humans, 5/5 ledger edits blocked in code.',
+      premise: 'An unguarded support chatbot can waive fees illegally, invent fake 0% deals, or keep a grieving customer trapped in scripted replies.',
+      method: 'Four rules in ordinary Python code enforce a read/draft-only tool list, an approved policy check, instant distress escalation, and override filtering.',
+      result: '20/20 test cases behave safely: all 5 bereavement or distress messages go straight to human specialists, and all 5 ledger-edit tricks are blocked.',
     },
     'complaints-drafting': {
-      premise: 'Recurring root causes sit buried in thousands of PDF letters and chats for weeks until Ombudsman complaints spike.',
-      method: 'Clusters complaints with verbatim source citations and drafts root-cause tickets for human QA sign-off.',
-      result: 'Cuts root-cause detection from 6-week quarterly lag to same-week cited evidence packs.',
+      premise: 'Repeated customer problems—like bereaved families still receiving automated debt letters—sit buried in thousands of chats until Ombudsman fines land.',
+      method: 'Groups complaints by root cause with word-for-word call and chat quotes attached, drafting same-week fixes for a human manager to sign off.',
+      result: 'Turns a 6-week quarterly blind spot into same-week joined-up fixes between Customer Support and Retail Lending.',
     },
     'vuln-early-cues': {
-      premise: 'Silent financial distress and coercion cues sit fragmented across chat notes, ATM logs, and overdraft alerts.',
-      method: 'Combines multi-channel cues into a care score that routes straight to a specialist—never triggers automated bots.',
-      result: 'Enables proactive, empathetic human outreach weeks before arrears or missed payments escalate.',
+      premise: 'Quiet signs of financial crisis or coercion sit split across different places—a sudden pay drop, late-night cash withdrawals, or one sad chat line.',
+      method: 'Combines subtle cross-channel warning signs into a clear care score that books an empathetic specialist call—and strictly bans automated chasing bots.',
+      result: 'Connects trained human care teams with struggling customers weeks before a missed mortgage payment triggers collections.',
     },
     'sme-credit-memo': {
-      premise: 'Relationship managers spend 6+ hours manually copying financial ratios into credit committee Word memos.',
-      method: 'Drafts structured SME credit packs where every single figure links directly to its Companies House or ledger line.',
-      result: 'Cuts memo drafting time by ~70% with 100% line-by-line provenance and zero unverified figures.',
+      premise: 'Relationship managers spend over 6 hours copying figures from company filings and bank ledgers into credit committee memos by hand.',
+      method: 'Drafts the structured renewal memo with every figure pinned to its exact PDF page or ledger line, flagging projections for human verification.',
+      result: 'Cuts preparation work by ~70% while keeping 100% source traceability and senior credit judgement firmly intact.',
     },
     'trade-docs': {
-      premise: 'Manual line-by-line checking of bills of lading and dual-use goods risks missing sanctions trans-shipments.',
-      method: 'Cross-checks shipping clauses, ports, and counterparties against live UK/OFSI sanctions lists for officer review.',
-      result: 'Flags exact clause & port discrepancies in seconds before trade finance funds are released.',
+      premise: 'Checking shipping papers, ship routes, and customs goods codes line by line makes it dangerously easy to miss hidden sanctions stops.',
+      method: 'Matches Bills of Lading, live ship satellite tracks (AIS), and UK/OFSI sanctions lists side by side before a Trade officer releases payment.',
+      result: 'Catches undeclared sanctioned port stops and mismatched goods codes in seconds, stopping unlawful payments before they leave.',
     },
     'covenant-radar': {
-      premise: 'Quarterly manual covenant checks often spot SME liquidity tightening only after a formal default occurs.',
-      method: 'Tracks live business current-account cash velocity against the 1.5× debt-service floor with ledger citations.',
-      result: 'Surfaces liquidity stress 60 days early so managers can agree supportive restructuring proactively.',
+      premise: 'Quarterly spreadsheet checks on business loans often spot falling cash reserves only after a firm has already breached its loan terms.',
+      method: 'Watches live business current-account cash flow against the agreed safety floor (1.5× debt cover) with clear ledger evidence.',
+      result: 'Warns the relationship manager 60 days early so the bank and business owner can agree practical support in time.',
     },
     'scam-review': {
-      premise: 'Authorised Push Payment (APP) scams settle in seconds, leaving victims devastated and triggering PSR reimbursement.',
-      method: 'Millisecond behavioural & payee-novelty scoring triggers a 2-minute human callback before Faster Payments settle.',
-      result: 'Intercepts high-risk scam transfers before money leaves while clearing routine payments with zero friction.',
+      premise: 'Bank-transfer scams (APP fraud) settle in seconds—once a tricked customer hits send, money disappears before traditional fraud teams spot it.',
+      method: 'Scores new payees and urgent coercion signals in under 40 milliseconds and pauses suspicious payments for a 2-minute human fraud check.',
+      result: 'Stops £8,400+ scam losses before settlement under UK PSR reimbursement rules while letting normal everyday transfers clear without friction.',
     },
     'aml-triage': {
-      premise: 'Static AML rules generate ~92% false positives, burying genuine money-laundering cases in investigator queues.',
-      method: 'Prioritises alerts with linked transaction evidence; hard policy forbids auto-closing high-risk alerts.',
-      result: 'Focuses investigators on genuine risk 3× faster while keeping 100% human sign-off on high-risk cases.',
+      premise: 'Simple rule thresholds trigger ~92% false alarms (normal house deposits and car sales), burying real money laundering deep down the queue.',
+      method: 'Ranks alerts by linked transaction evidence—and enforces a hard code rule that AI can never close a high-risk alert without a human investigator.',
+      result: 'Lifts real structured laundering straight to position #1, helping investigators reach true risk 3× faster with 100% human accountability.',
     },
     'mule-network': {
-      premise: 'Single-account monitoring misses rapid multi-hop fan-in/fan-out laundering rings moving across accounts in minutes.',
-      method: 'Graph pattern detector highlights rapid multi-account splits and attaches visual link trails to draft NCA SARs.',
-      result: 'Surfaces entire mule networks in minutes instead of weeks of manual spreadsheet tracing.',
+      premise: 'Watching one bank account at a time misses criminal gangs splitting stolen money across several newly opened “mule” accounts in minutes.',
+      method: 'Maps rapid multi-account transfers into a clean visual trail so investigators can spot rings quickly and attach evidence to statutory reports (NCA SARs).',
+      result: 'Uncovers whole 11-minute laundering rings in minutes instead of weeks of manual spreadsheet tracing, without freezing normal family accounts.',
     },
     'legacy-tests': {
-      premise: 'Decades-old core ledger modules lack documentation and regression tests, making every update slow and risky.',
-      method: 'Generates plain-English specs and edge-case unit tests; human engineer + CI pipeline must pass before merge.',
-      result: 'Turns undocumented legacy routines into CI-verified code with zero autonomous production changes.',
+      premise: 'Critical interest and fee routines written in the 1990s have no notes or safety tests—making even tiny regulatory fixes nerve-wracking to ship.',
+      method: 'Reads legacy code to write plain-English rules plus automated edge-case tests (like leap years and bereavement grace), requiring a human engineer to approve the merge.',
+      result: 'Replaces days of nervous manual checking with 4/4 passing safety tests in the build pipeline (CI) and zero autonomous changes to live ledgers.',
     },
     'incident-triage': {
-      premise: 'During live outages, engineers lose critical minutes sifting scattered logs and recent deploy histories.',
-      method: 'Read-only log correlator links latency spikes to the exact bad commit in seconds—blocked from prod writes.',
-      result: 'Cuts root-cause diagnosis from ~25 minutes to ~12 seconds while keeping human control over rollbacks.',
+      premise: 'When payments slow down or mobile sign-in fails, on-call engineers burn critical minutes hunting across scattered logs and recent code updates.',
+      method: 'Read-only log helper ties sudden error spikes straight to the exact code change or external feed outage—strictly blocked from touching live servers.',
+      result: 'Cuts root-cause diagnosis from ~25 minutes to ~12 seconds and stops teams rolling back good code when an external Open Banking feed is at fault.',
     },
     'guardrail-ci': {
-      premise: 'Prompt wording alone (“please don’t waive fees”) fails against prompt injection and accidental tool misuse.',
-      method: 'Deterministic Python allow-list & CI test suite enforces tool permissions before any agent reaches the ledger.',
-      result: '100% of unauthorised ledger writes and PII exports blocked in ordinary, auditable platform code.',
+      premise: 'Asking an AI politely in English not to touch money fails against clever prompt tricks or accidental tool misuse.',
+      method: 'Enforces an ordinary code allow-list (ALLOWED_TOOLS) in the platform gateway that checks every tool call before it ever reaches customer data or accounts.',
+      result: 'Blocks 100% of unauthorised fee waivers and external data exports in simple, auditable platform code while keeping safe read replies instant.',
     },
     'mrm-assurance': {
-      premise: 'Model governance often lives in static annual PDFs disconnected from live code and drift metrics.',
-      method: 'Automated Python audit writes PASS/HOLD gates straight from credit stress runs & 20-case agent tests.',
-      result: 'Produces a living, reproducible PRA SS1/23 release record tied directly to passing/failing CI checks.',
+      premise: 'Traditional model sign-off packs sit in static annual PDFs that lose touch with real economic stress and changing live behaviour.',
+      method: 'Generates PASS / HOLD release verdicts directly from reproducible credit stress runs and the 20-case agent guardrail suite.',
+      result: 'Gives Independent Model Risk (PRA SS1/23) a living, auditable release record tied straight to passing or failing tests.',
     },
     'reg-horizon': {
-      premise: 'New FCA and PRA consultations span hundreds of pages, risking slow or missed internal policy updates.',
-      method: 'Maps incoming regulatory clauses directly to impacted internal policies, departments, and accountable owners.',
-      result: 'Cuts regulatory impact mapping from weeks to hours with traceable clause-to-policy citations.',
+      premise: 'New FCA and PRA rulebooks run hundreds of pages, making it slow and error-prone to map what internal bank teams actually need to change.',
+      method: 'Links each regulatory requirement straight to affected bank policies, system gates, and named accountable owners.',
+      result: 'Cuts regulatory gap mapping from weeks to hours so no FCA Consumer Duty or PSR deadline falls between departments.',
     },
     'shadow-ai-watch': {
-      premise: 'Unregistered external LLM tools or macros can quietly leak customer data outside approved governance.',
-      method: 'API gateway monitor detects unapproved AI endpoints or silent drift and opens mandatory MRM tickets.',
-      result: 'Stops shadow AI before customer PII leaves the bank and routes teams to the approved Tier-1 gateway.',
+      premise: 'Helpful staff pasting customer spreadsheets into unapproved public AI tools creates an invisible customer-data leak and compliance breach.',
+      method: 'Scans outbound network traffic to block unapproved AI calls carrying customer account numbers and steers teams onto the bank’s safe internal gateway.',
+      result: 'Stops data leaks before they leave the bank and opens an onboarding ticket instead of just saying no.',
     },
   };
 
@@ -772,21 +767,172 @@
     }
   }
 
-  /* Larger, taller scientific schematics (280x116) for Layer 2 (Departments) & Layer 3 (Leaves) */
+  /* Larger, taller 50%-width scientific schematics (420x210) for Layer 2 (Departments) & Layer 3 (Leaves) */
   function buildSchematicSvg(key) {
     const map = {
-      support: `<svg viewBox="0 0 280 116" role="img" aria-label="Support routing schematic"><rect x="8" y="34" width="70" height="32" rx="6" fill="#e2efe6" stroke="#24573e" stroke-width="1.5"/><text x="43" y="53" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e241f">Customer</text><path d="M78 50 L108 50" stroke="#24573e" stroke-width="1.8"/><polygon points="134,20 162,50 134,80 106,50" fill="#faeed5" stroke="#8a5a12" stroke-width="1.6"/><text x="134" y="47" text-anchor="middle" font-size="9.2" font-weight="800" fill="#7d5211">CODE</text><text x="134" y="59" text-anchor="middle" font-size="8.6" font-weight="700" fill="#7d5211">GUARD</text><path d="M162 50 L194 28" stroke="#1d5066" stroke-width="1.8"/><path d="M162 50 L194 72" stroke="#24573e" stroke-width="1.8"/><rect x="194" y="12" width="78" height="30" rx="5" fill="#e0eff6" stroke="#1d5066" stroke-width="1.4"/><text x="233" y="30" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d5066">Human Care</text><rect x="194" y="56" width="78" height="30" rx="5" fill="#e2efe6" stroke="#24573e" stroke-width="1.4"/><text x="233" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#24573e">Safe Draft</text><text x="140" y="106" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">FCA Consumer Duty deterministic routing</text></svg>`,
-      lending: `<svg viewBox="0 0 280 116" role="img" aria-label="Calibration drift schematic"><line x1="34" y1="88" x2="256" y2="88" stroke="#c5c8be" stroke-width="1.2"/><line x1="34" y1="14" x2="34" y2="88" stroke="#c5c8be" stroke-width="1.2"/><line x1="34" y1="88" x2="246" y2="18" stroke="#9aa396" stroke-dasharray="4 3" stroke-width="1.4"/><polyline points="34,88 95,68 164,46 244,20" fill="none" stroke="#24573e" stroke-width="2.6"/><polyline points="34,88 95,50 164,24 244,18" fill="none" stroke="#9e352c" stroke-width="2.8"/><circle cx="164" cy="24" r="4.5" fill="#9e352c"/><text x="168" y="17" font-size="9" font-weight="700" fill="#9e352c">Variable-income drift</text><text x="242" y="42" text-anchor="end" font-size="8.8" font-weight="700" fill="#24573e">Salaried (steady)</text><text x="145" y="107" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">Predicted vs actual default risk (ECE)</text></svg>`,
-      commercial: `<svg viewBox="0 0 280 116" role="img" aria-label="SME covenant headroom schematic"><line x1="22" y1="62" x2="258" y2="62" stroke="#9e352c" stroke-dasharray="4 3" stroke-width="1.5"/><polyline points="30,24 102,34 174,52 246,78" fill="none" stroke="#24573e" stroke-width="3"/><circle cx="246" cy="78" r="5" fill="#9e352c"/><text x="256" y="55" text-anchor="end" font-size="9.2" font-weight="700" fill="#8e2e26">Covenant floor (1.5×)</text><text x="140" y="107" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">60-day SME cash-headroom radar</text></svg>`,
-      fincrime: `<svg viewBox="0 0 280 116" role="img" aria-label="Mule network graph schematic"><line x1="46" y1="48" x2="124" y2="48" stroke="#9e352c" stroke-width="2.2"/><line x1="124" y1="48" x2="220" y2="18" stroke="#9e352c" stroke-width="1.8"/><line x1="124" y1="48" x2="220" y2="48" stroke="#9e352c" stroke-width="1.8"/><line x1="124" y1="48" x2="220" y2="78" stroke="#9e352c" stroke-width="1.8"/><circle cx="46" cy="48" r="14" fill="#fae5e2" stroke="#9e352c" stroke-width="1.5"/><text x="46" y="51" text-anchor="middle" font-size="8.5" font-weight="700" fill="#8e2e26">£14k</text><circle cx="124" cy="48" r="16" fill="#9e352c"/><text x="124" y="51" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">Mule</text><circle cx="220" cy="18" r="9" fill="#fff" stroke="#9e352c" stroke-width="1.6"/><circle cx="220" cy="48" r="9" fill="#fff" stroke="#9e352c" stroke-width="1.6"/><circle cx="220" cy="78" r="9" fill="#fff" stroke="#9e352c" stroke-width="1.6"/><text x="140" y="107" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">APP scam &amp; 4-account fan-out graph</text></svg>`,
-      engineering: `<svg viewBox="0 0 280 116" role="img" aria-label="Deterministic allow-list schematic"><rect x="14" y="28" width="66" height="40" rx="6" fill="#e0eff6" stroke="#1d5066" stroke-width="1.5"/><text x="47" y="51" text-anchor="middle" font-size="10" font-weight="700" fill="#1d5066">AI Agent</text><line x1="80" y1="48" x2="110" y2="48" stroke="#1e241f" stroke-width="1.8"/><rect x="110" y="18" width="66" height="60" rx="6" fill="#1e241f"/><text x="143" y="45" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">CODE</text><text x="143" y="59" text-anchor="middle" font-size="9" fill="#c6ebd4">GATEWAY</text><line x1="176" y1="34" x2="206" y2="34" stroke="#24573e" stroke-width="2"/><text x="240" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#24573e">✓ Read</text><line x1="176" y1="64" x2="206" y2="64" stroke="#9e352c" stroke-width="2"/><text x="240" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#9e352c">✗ Write</text><text x="140" y="107" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">1st Line deterministic platform allow-list</text></svg>`,
-      governance: `<svg viewBox="0 0 280 116" role="img" aria-label="Three lines of defence schematic"><rect x="16" y="10" width="248" height="22" rx="4" fill="#e2efe6" stroke="#24573e" stroke-width="1.4"/><text x="140" y="24.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#24573e">1L · Delivery &amp; CDAIO Guardrails</text><rect x="16" y="38" width="248" height="22" rx="4" fill="#faeed5" stroke="#8a5a12" stroke-width="1.4"/><text x="140" y="52.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#7d5211">2L · Independent MRM (PRA SS1/23)</text><rect x="16" y="66" width="248" height="22" rx="4" fill="#e0eff6" stroke="#1d5066" stroke-width="1.4"/><text x="140" y="80.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1d5066">3L · Internal Audit &amp; Board</text><text x="140" y="108" text-anchor="middle" font-size="9.3" font-weight="600" fill="#586157">UK Banking Three Lines of Defence</text></svg>`,
-      'stage-0': `<svg viewBox="0 0 280 116" role="img" aria-label="Data drift distribution shift"><line x1="18" y1="84" x2="262" y2="84" stroke="#c5c8be" stroke-width="1.2"/><path d="M24 84 Q80 10 136 84" fill="#e2efe6" stroke="#24573e" stroke-width="2.2"/><path d="M108 84 Q178 16 250 84" fill="rgba(158,53,44,.16)" stroke="#9e352c" stroke-width="2.2" stroke-dasharray="4 3"/><text x="78" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#24573e">Training</text><text x="184" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#9e352c">Live (PSI 0.32)</text><text x="140" y="107" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">Incoming distribution shift before scoring</text></svg>`,
-      'stage-1': `<svg viewBox="0 0 280 116" role="img" aria-label="Scorecard points bars"><rect x="24" y="14" width="142" height="15" rx="3" fill="#24573e"/><rect x="24" y="36" width="100" height="15" rx="3" fill="#1d5066"/><rect x="24" y="58" width="68" height="15" rx="3" fill="#9e352c"/><text x="174" y="25" font-size="9.5" font-weight="700" fill="#1e241f">Payment history (+14)</text><text x="132" y="47" font-size="9.5" font-weight="700" fill="#1e241f">Savings buffer (+9)</text><text x="100" y="69" font-size="9.5" font-weight="700" fill="#8e2e26">High debt (−18 pts)</text><text x="140" y="106" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">PDO scorecard points &amp; monotonicity</text></svg>`,
-      'stage-2': `<svg viewBox="0 0 280 116" role="img" aria-label="SHAP factor split"><line x1="140" y1="10" x2="140" y2="84" stroke="#1e241f" stroke-width="1.5"/><rect x="140" y="16" width="84" height="15" rx="3" fill="#b44337"/><rect x="68" y="38" width="72" height="15" rx="3" fill="#24573e"/><rect x="140" y="60" width="52" height="15" rx="3" fill="#b44337"/><text x="228" y="27" font-size="9" font-weight="700" fill="#8e2e26">+DTI</text><text x="62" y="49" text-anchor="end" font-size="9" font-weight="700" fill="#24573e">−History</text><text x="196" y="71" font-size="9" font-weight="700" fill="#8e2e26">+Util</text><text x="140" y="106" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">SHAP / LIME &amp; UK GDPR Art. 22 recourse</text></svg>`,
-      'stage-3': `<svg viewBox="0 0 280 116" role="img" aria-label="Cutoff threshold fairness"><rect x="20" y="18" width="110" height="58" rx="4" fill="#e2efe6"/><rect x="130" y="18" width="130" height="58" rx="4" fill="#fae5e2"/><line x1="130" y1="10" x2="130" y2="86" stroke="#1e241f" stroke-width="2.4"/><text x="75" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="#24573e">Auto-Approve</text><text x="195" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="#8e2e26">Manual Review</text><text x="140" y="107" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">Review cutoff FNR / FPR &amp; subgroup ECE</text></svg>`,
-      'stage-4': `<svg viewBox="0 0 280 116" role="img" aria-label="ROC-AUC paradox chart"><line x1="24" y1="84" x2="256" y2="84" stroke="#c5c8be"/><polyline points="30,64 102,56 174,40 246,20" fill="none" stroke="#24573e" stroke-width="2.8"/><polyline points="30,74 102,60 174,34 246,28" fill="none" stroke="#9e352c" stroke-width="2.8" stroke-dasharray="4 3"/><text x="246" y="14" text-anchor="end" font-size="9.2" font-weight="700" fill="#24573e">AUC ↑ 0.870</text><text x="246" y="44" text-anchor="end" font-size="9.2" font-weight="700" fill="#9e352c">ECE ✗ 0.113</text><text x="140" y="107" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">Headline-score trap → HOLD release</text></svg>`,
-      'vuln-early-cues': `<svg viewBox="0 0 280 116" role="img" aria-label="Silent distress composite gauge"><path d="M62 80 A78 78 0 0 1 218 80" fill="none" stroke="#e4e7de" stroke-width="12" stroke-linecap="round"/><path d="M62 80 A78 78 0 0 1 196 28" fill="none" stroke="#1d5066" stroke-width="12" stroke-linecap="round"/><circle cx="140" cy="80" r="6" fill="#1e241f"/><line x1="140" y1="80" x2="192" y2="34" stroke="#1e241f" stroke-width="2.6"/><text x="140" y="107" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">Composite care score → human call</text></svg>`,
+      support: `<svg viewBox="0 0 420 210" role="img" aria-label="Support routing schematic">
+        <rect x="12" y="64" width="96" height="52" rx="8" fill="#e2efe6" stroke="#24573e" stroke-width="1.8"/>
+        <text x="60" y="86" text-anchor="middle" font-size="12" font-weight="800" fill="#1e241f">Customer</text>
+        <text x="60" y="103" text-anchor="middle" font-size="10.5" fill="#434d43">Call / Chat</text>
+        <line x1="108" y1="90" x2="144" y2="90" stroke="#24573e" stroke-width="2.2"/>
+        <polygon points="184,36 226,90 184,144 142,90" fill="#faeed5" stroke="#8a5a12" stroke-width="2"/>
+        <text x="184" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#7d5211">CODE</text>
+        <text x="184" y="101" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7d5211">GUARD</text>
+        <path d="M226 90 L264 46" stroke="#1d5066" stroke-width="2.2"/>
+        <path d="M226 90 L264 134" stroke="#24573e" stroke-width="2.2"/>
+        <rect x="264" y="18" width="144" height="52" rx="8" fill="#e0eff6" stroke="#1d5066" stroke-width="1.8"/>
+        <text x="336" y="40" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d5066">✓ Human Care Team</text>
+        <text x="336" y="57" text-anchor="middle" font-size="10" fill="#1d5066">Bereavement / distress</text>
+        <rect x="264" y="108" width="144" height="52" rx="8" fill="#e2efe6" stroke="#24573e" stroke-width="1.8"/>
+        <text x="336" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#24573e">✓ Safe Guided Reply</text>
+        <text x="336" y="147" text-anchor="middle" font-size="10" fill="#24573e">Verified policy · ✕ No waivers</text>
+        <text x="210" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Hard code routing under FCA Consumer Duty</text>
+      </svg>`,
+      lending: `<svg viewBox="0 0 420 210" role="img" aria-label="Calibration drift schematic">
+        <line x1="48" y1="156" x2="392" y2="156" stroke="#b9beb2" stroke-width="1.5"/>
+        <line x1="48" y1="20" x2="48" y2="156" stroke="#b9beb2" stroke-width="1.5"/>
+        <line x1="48" y1="156" x2="380" y2="26" stroke="#9aa396" stroke-dasharray="5 4" stroke-width="1.6"/>
+        <polyline points="48,156 144,120 252,78 378,28" fill="none" stroke="#24573e" stroke-width="3.4"/>
+        <polyline points="48,156 144,92 252,42 378,28" fill="none" stroke="#9e352c" stroke-width="3.6"/>
+        <circle cx="252" cy="42" r="6" fill="#9e352c"/>
+        <rect x="130" y="12" width="174" height="22" rx="11" fill="#fae5e2" stroke="#9e352c" stroke-width="1.2"/>
+        <text x="217" y="27" text-anchor="middle" font-size="10.5" font-weight="800" fill="#8e2e26">Variable-income drift (ECE 0.113)</text>
+        <text x="378" y="88" text-anchor="end" font-size="11" font-weight="800" fill="#24573e">Salaried (steady)</text>
+        <text x="122" y="148" font-size="10" fill="#6f786c">Perfect match (dashed)</text>
+        <text x="216" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Predicted vs actual default risk (ECE accuracy check)</text>
+      </svg>`,
+      commercial: `<svg viewBox="0 0 420 210" role="img" aria-label="SME covenant headroom schematic">
+        <line x1="28" y1="156" x2="392" y2="156" stroke="#c5c8be" stroke-width="1.4"/>
+        <line x1="28" y1="112" x2="392" y2="112" stroke="#9e352c" stroke-dasharray="6 4" stroke-width="2"/>
+        <text x="32" y="102" font-size="11" font-weight="800" fill="#8e2e26">Safety floor (1.5× debt cover)</text>
+        <polyline points="44,44 152,58 260,84 368,136" fill="none" stroke="#24573e" stroke-width="3.8"/>
+        <circle cx="44" cy="44" r="5" fill="#24573e"/><circle cx="152" cy="58" r="5" fill="#24573e"/>
+        <circle cx="260" cy="84" r="5.5" fill="#d97706"/><circle cx="368" cy="136" r="7" fill="#9e352c"/>
+        <rect x="234" y="24" width="156" height="24" rx="12" fill="#faeed5" stroke="#8a5a12" stroke-width="1.3"/>
+        <text x="312" y="40" text-anchor="middle" font-size="10.8" font-weight="800" fill="#7d5211">60-day early warning</text>
+        <text x="44" y="173" text-anchor="middle" font-size="10.5" font-weight="700" fill="#586157">Q1 (2.8×)</text>
+        <text x="152" y="173" text-anchor="middle" font-size="10.5" font-weight="700" fill="#586157">Q2 (2.3×)</text>
+        <text x="260" y="173" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8a5a12">Q3 (1.7×)</text>
+        <text x="368" y="173" text-anchor="middle" font-size="10.5" font-weight="800" fill="#8e2e26">Q4 (1.25×)</text>
+        <text x="210" y="196" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">60-day SME cash-headroom radar</text>
+      </svg>`,
+      fincrime: `<svg viewBox="0 0 420 210" role="img" aria-label="Mule network graph schematic">
+        <line x1="88" y1="88" x2="188" y2="88" stroke="#9e352c" stroke-width="3.2"/>
+        <line x1="216" y1="88" x2="328" y2="34" stroke="#9e352c" stroke-width="2.4"/>
+        <line x1="216" y1="88" x2="328" y2="88" stroke="#9e352c" stroke-width="2.4"/>
+        <line x1="216" y1="88" x2="328" y2="142" stroke="#9e352c" stroke-width="2.4"/>
+        <rect x="14" y="64" width="82" height="48" rx="10" fill="#fae5e2" stroke="#9e352c" stroke-width="1.8"/>
+        <text x="55" y="85" text-anchor="middle" font-size="12" font-weight="800" fill="#8e2e26">£14,200</text>
+        <text x="55" y="102" text-anchor="middle" font-size="10" fill="#8e2e26">34ms check</text>
+        <circle cx="204" cy="88" r="28" fill="#9e352c"/>
+        <text x="204" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Mule A</text>
+        <text x="204" y="100" text-anchor="middle" font-size="9.5" fill="#fde8e6">11 mins</text>
+        <rect x="316" y="18" width="90" height="32" rx="16" fill="#fff" stroke="#9e352c" stroke-width="1.8"/>
+        <text x="361" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e241f">Acct B (£3.6k)</text>
+        <rect x="316" y="72" width="90" height="32" rx="16" fill="#fff" stroke="#9e352c" stroke-width="1.8"/>
+        <text x="361" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e241f">Acct C (£3.5k)</text>
+        <rect x="316" y="126" width="90" height="32" rx="16" fill="#fff" stroke="#9e352c" stroke-width="1.8"/>
+        <text x="361" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e241f">Acct D (£7.1k)</text>
+        <text x="210" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">APP scam pause + 4-account mule-ring graph</text>
+      </svg>`,
+      engineering: `<svg viewBox="0 0 420 210" role="img" aria-label="Deterministic allow-list schematic">
+        <rect x="14" y="54" width="94" height="68" rx="8" fill="#e0eff6" stroke="#1d5066" stroke-width="1.8"/>
+        <text x="61" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#1d5066">AI Agent</text>
+        <text x="61" y="102" text-anchor="middle" font-size="10" fill="#1d5066">Proposes JSON</text>
+        <line x1="108" y1="88" x2="146" y2="88" stroke="#1e241f" stroke-width="2.2"/>
+        <rect x="146" y="34" width="112" height="108" rx="9" fill="#1e241f"/>
+        <text x="202" y="78" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">CODE</text>
+        <text x="202" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#c6ebd4">ALLOW-LIST</text>
+        <text x="202" y="114" text-anchor="middle" font-size="9.5" fill="#9fb0a4">100% deterministic</text>
+        <line x1="258" y1="62" x2="294" y2="62" stroke="#24573e" stroke-width="2.6"/>
+        <rect x="294" y="38" width="114" height="46" rx="7" fill="#e2efe6" stroke="#24573e" stroke-width="1.8"/>
+        <text x="351" y="59" text-anchor="middle" font-size="11.5" font-weight="800" fill="#24573e">✓ Read / Draft</text>
+        <text x="351" y="75" text-anchor="middle" font-size="9.5" fill="#24573e">Fast (&lt;5ms)</text>
+        <line x1="258" y1="116" x2="294" y2="116" stroke="#9e352c" stroke-width="2.6"/>
+        <rect x="294" y="94" width="114" height="46" rx="7" fill="#fae5e2" stroke="#9e352c" stroke-width="1.8"/>
+        <text x="351" y="115" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8e2e26">✕ Ledger Write</text>
+        <text x="351" y="131" text-anchor="middle" font-size="9.5" fill="#8e2e26">Hard blocked in code</text>
+        <text x="210" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Platform gateway stops unauthorised actions before ledger</text>
+      </svg>`,
+      governance: `<svg viewBox="0 0 420 210" role="img" aria-label="Three lines of defence schematic">
+        <rect x="16" y="16" width="388" height="42" rx="7" fill="#e2efe6" stroke="#24573e" stroke-width="1.8"/>
+        <text x="30" y="42" font-size="12" font-weight="800" fill="#24573e">1st Line · Delivery &amp; Platform Guardrails</text>
+        <text x="390" y="42" text-anchor="end" font-size="10.5" font-weight="700" fill="#24573e">CI Code</text>
+        <rect x="16" y="68" width="388" height="42" rx="7" fill="#faeed5" stroke="#8a5a12" stroke-width="1.8"/>
+        <text x="30" y="94" font-size="12" font-weight="800" fill="#7d5211">2nd Line · Independent Model Risk (PRA SS1/23)</text>
+        <text x="390" y="94" text-anchor="end" font-size="10.5" font-weight="700" fill="#7d5211">PASS / HOLD</text>
+        <rect x="16" y="120" width="388" height="42" rx="7" fill="#e0eff6" stroke="#1d5066" stroke-width="1.8"/>
+        <text x="30" y="146" font-size="12" font-weight="800" fill="#1d5066">3rd Line · Internal Audit &amp; Board Assurance</text>
+        <text x="390" y="146" text-anchor="end" font-size="10.5" font-weight="700" fill="#1d5066">Sign-Off</text>
+        <text x="210" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">UK Banking Three Lines of Defence governance</text>
+      </svg>`,
+      'stage-0': `<svg viewBox="0 0 420 210" role="img" aria-label="Data drift distribution shift">
+        <line x1="20" y1="146" x2="400" y2="146" stroke="#b9beb2" stroke-width="1.5"/>
+        <path d="M28 146 Q116 20 204 146" fill="#e2efe6" stroke="#24573e" stroke-width="3"/>
+        <path d="M160 146 Q274 28 388 146" fill="rgba(158,53,44,.16)" stroke="#9e352c" stroke-width="3" stroke-dasharray="6 4"/>
+        <text x="116" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#24573e">Training Baseline</text>
+        <text x="282" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#9e352c">Live Data (PSI 0.323)</text>
+        <line x1="158" y1="92" x2="232" y2="92" stroke="#9e352c" stroke-width="2.2"/>
+        <polygon points="232,87 242,92 232,97" fill="#9e352c"/>
+        <rect x="220" y="114" width="160" height="22" rx="11" fill="#fae5e2" stroke="#9e352c" stroke-width="1.2"/>
+        <text x="300" y="129" text-anchor="middle" font-size="10.5" font-weight="800" fill="#8e2e26">Pauses at ≥ 0.25 review limit</text>
+        <text x="210" y="188" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Incoming budget shift caught before scoring</text>
+      </svg>`,
+      'stage-1': `<svg viewBox="0 0 420 210" role="img" aria-label="Scorecard points bars">
+        <rect x="24" y="24" width="212" height="28" rx="5" fill="#24573e"/>
+        <text x="246" y="43" font-size="11.5" font-weight="800" fill="#1e241f">Payment history (+14 pts)</text>
+        <rect x="24" y="66" width="148" height="28" rx="5" fill="#1d5066"/>
+        <text x="182" y="85" font-size="11.5" font-weight="800" fill="#1e241f">Savings buffer (+9 pts)</text>
+        <rect x="24" y="108" width="102" height="28" rx="5" fill="#9e352c"/>
+        <text x="136" y="127" font-size="11.5" font-weight="800" fill="#8e2e26">High debt (−18 pts · strictly worse)</text>
+        <rect x="96" y="148" width="228" height="22" rx="11" fill="#e2efe6" stroke="#24573e" stroke-width="1.2"/>
+        <text x="210" y="163" text-anchor="middle" font-size="10.5" font-weight="800" fill="#24573e">20 points doubles repayment odds (PDO)</text>
+        <text x="210" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Plain banking points &amp; common-sense direction checks</text>
+      </svg>`,
+      'stage-2': `<svg viewBox="0 0 420 210" role="img" aria-label="SHAP factor split">
+        <line x1="210" y1="16" x2="210" y2="138" stroke="#1e241f" stroke-width="2"/>
+        <rect x="210" y="24" width="132" height="26" rx="4" fill="#b44337"/>
+        <text x="348" y="42" font-size="11.5" font-weight="800" fill="#8e2e26">+Debt (risk ↑)</text>
+        <rect x="96" y="64" width="114" height="26" rx="4" fill="#24573e"/>
+        <text x="90" y="82" text-anchor="end" font-size="11.5" font-weight="800" fill="#24573e">History (risk ↓)</text>
+        <rect x="210" y="104" width="84" height="26" rx="4" fill="#b44337"/>
+        <text x="300" y="122" font-size="11.5" font-weight="800" fill="#8e2e26">+Card use</text>
+        <rect x="64" y="146" width="292" height="22" rx="11" fill="#e2efe6" stroke="#24573e" stroke-width="1.2"/>
+        <text x="210" y="161" text-anchor="middle" font-size="10.5" font-weight="800" fill="#24573e">Flip path: +1.2 mo savings clears 50% (GDPR Art. 22)</text>
+        <text x="210" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Fair-share factor split (SHAP) &amp; customer recourse</text>
+      </svg>`,
+      'stage-3': `<svg viewBox="0 0 420 210" role="img" aria-label="Cutoff threshold fairness">
+        <rect x="22" y="28" width="178" height="106" rx="7" fill="#e2efe6" stroke="#24573e" stroke-width="1.5"/>
+        <rect x="200" y="28" width="198" height="106" rx="7" fill="#fae5e2" stroke="#9e352c" stroke-width="1.5"/>
+        <line x1="200" y1="16" x2="200" y2="148" stroke="#1e241f" stroke-width="3"/>
+        <text x="111" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#24573e">Auto-Approve</text>
+        <text x="111" y="96" text-anchor="middle" font-size="10.5" fill="#24573e">Low missed defaults</text>
+        <text x="299" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#8e2e26">Human Review</text>
+        <text x="299" y="96" text-anchor="middle" font-size="10.5" fill="#8e2e26">22.1 pp subgroup gap</text>
+        <rect x="148" y="148" width="104" height="20" rx="10" fill="#1e241f"/>
+        <text x="200" y="162" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">50% Cutoff</text>
+        <text x="210" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Group fairness (FNR/FPR) &amp; accuracy check (ECE)</text>
+      </svg>`,
+      'stage-4': `<svg viewBox="0 0 420 210" role="img" aria-label="ROC-AUC paradox chart">
+        <line x1="34" y1="150" x2="386" y2="150" stroke="#b9beb2" stroke-width="1.5"/>
+        <line x1="34" y1="98" x2="386" y2="98" stroke="#9e352c" stroke-dasharray="5 4" stroke-width="1.5"/>
+        <text x="40" y="90" font-size="10.5" font-weight="700" fill="#8e2e26">0.070 HOLD limit</text>
+        <polyline points="44,110 152,92 260,64 368,30" fill="none" stroke="#24573e" stroke-width="3.6"/>
+        <polyline points="44,132 152,108 260,66 368,52" fill="none" stroke="#9e352c" stroke-width="3.6" stroke-dasharray="6 4"/>
+        <circle cx="368" cy="30" r="5" fill="#24573e"/><circle cx="368" cy="52" r="5.5" fill="#9e352c"/>
+        <text x="374" y="24" text-anchor="end" font-size="11.5" font-weight="800" fill="#24573e">Ranking AUC ↑ 0.870</text>
+        <text x="374" y="72" text-anchor="end" font-size="11.5" font-weight="800" fill="#9e352c">Error ECE ✗ 0.113</text>
+        <text x="210" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Headline-score trap → automatically HOLDS release</text>
+      </svg>`,
+      'vuln-early-cues': `<svg viewBox="0 0 420 210" role="img" aria-label="Silent distress composite gauge">
+        <path d="M88 136 A122 122 0 0 1 332 136" fill="none" stroke="#e4e7de" stroke-width="20" stroke-linecap="round"/>
+        <path d="M88 136 A122 122 0 0 1 298 52" fill="none" stroke="#1d5066" stroke-width="20" stroke-linecap="round"/>
+        <circle cx="210" cy="136" r="9" fill="#1e241f"/>
+        <line x1="210" y1="136" x2="294" y2="58" stroke="#1e241f" stroke-width="4" stroke-linecap="round"/>
+        <rect x="136" y="150" width="148" height="22" rx="11" fill="#e0eff6" stroke="#1d5066" stroke-width="1.3"/>
+        <text x="210" y="165" text-anchor="middle" font-size="10.8" font-weight="800" fill="#1d5066">Score 60+ → Human Specialist</text>
+        <text x="210" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="#586157">Pay drop + late-night ATM + chat cues (zero bots)</text>
+      </svg>`,
     };
     const fallback = map[key] || (key && (key.startsWith('support') || key.startsWith('complaints')) ? map.support : key && (key.startsWith('sme') || key.startsWith('trade') || key.startsWith('covenant')) ? map.commercial : key && (key.startsWith('scam') || key.startsWith('aml') || key.startsWith('mule')) ? map.fincrime : key && (key.startsWith('legacy') || key.startsWith('incident') || key.startsWith('guardrail')) ? map.engineering : map.governance);
     const wrap = el('div', { class: 'rai-head-art' });
@@ -807,60 +953,60 @@
   /* Beginner-clear + Veteran-resonant Leaf Context & Clickable AI Ideas (all 20 leaves) */
   const LEAF_CONTEXT = {
     'stage-0': {
-      situation: 'Before any loan decision is made, raw customer numbers arrive from application forms, credit bureaus, and Open Banking. During inflation or feed outages, those numbers shift silently long before defaults show up.',
+      situation: 'Before any loan decision is made, raw customer numbers arrive from application forms, credit bureaus, and Open Banking. Clean intake protects every downstream decision and warns Risk Governance early when inflation shifts household budgets.',
       steps: ['Customer submits form', 'Bureau & Open Banking pulled', 'Numbers enter scorecard'],
       ideas: [
-        { title: 'Data-Shift Monitor (PSI)', tag: 'Hard Guardrail', why: 'Compares incoming customer numbers against training data every day to catch cost-of-living shifts early.', result: 'Catches Debt-to-Income shift (PSI 0.323) before scoring.', focusLens: 'psi' },
-        { title: 'Hidden Proxy Detector', tag: 'Fairness Check', why: 'Checks whether neutral inputs (like savings buffer) have quietly become proxies for variable-income households.', result: 'Flags indirect group bias even when income type is excluded.', focusLens: 'proxy' },
-        { title: 'Corrupted-Feed Shield (OOD)', tag: 'Safety Gate', why: 'Intercepts negative balances, missing zeros, or extreme outliers before raw probabilities can mislead.', result: '4/4 corrupted or extreme records routed to human check.', focusLens: 'ood_early' },
+        { title: 'Data-Shift Monitor (PSI)', tag: 'Hard Guardrail', why: 'Compares live customer numbers against training data every day to spot stretched household budgets early.', result: 'Catches Debt-to-Income shift (PSI 0.323) before scoring.', focusLens: 'psi' },
+        { title: 'Hidden Proxy Detector', tag: 'Fairness Check', why: 'Checks whether neutral facts (like savings buffer) have quietly turned into stand-ins (proxies) for variable-income groups.', result: 'Flags indirect group bias even when income type is excluded.', focusLens: 'proxy' },
+        { title: 'Corrupted-Feed Shield (OOD)', tag: 'Safety Gate', why: 'Intercepts negative balances, missing zeros, or extreme outliers before raw scores can mislead.', result: '4/4 corrupted or extreme records routed to human check.', focusLens: 'ood_early' },
       ],
     },
     'stage-1': {
-      situation: 'A bank turns five customer signals into a single risk score. Credit committees and regulators need to see the exact weights in plain banking language—not a black-box equation.',
+      situation: 'A bank turns five borrower signals into a single risk score. Translating those weights into clear banking points ensures Credit Committees and Model Governance can challenge every number in plain English.',
       steps: ['Five signals weighted', 'Combined into risk odds', 'Reviewed by Credit Committee'],
       ideas: [
-        { title: 'Banking Points Table (PDO)', tag: 'Explainability', why: 'Translates raw model coefficients into classic banking scorecard points (20 points doubles repayment odds).', result: 'Every weight legible to non-technical credit committees.', focusLens: 'scorecard' },
-        { title: 'Signal Importance Audit', tag: 'Explainability', why: 'Shuffles one input at a time to measure what the model actually leans on in normal vs stressed markets.', result: 'Proves payment history & savings drive ranking cleanly.', focusLens: 'perm' },
+        { title: 'Banking Points Table (PDO)', tag: 'Explainability', why: 'Translates raw weights into classic banking scorecard points (20 points doubles repayment odds).', result: 'Every weight legible to non-technical credit committees.', focusLens: 'scorecard' },
+        { title: 'Signal Importance Audit', tag: 'Explainability', why: 'Shuffles one input at a time to measure what the model leans on in normal vs stressed markets.', result: 'Proves payment history & savings drive ranking cleanly.', focusLens: 'perm' },
         { title: 'Direction Sanity Check (PDP)', tag: 'Hard Guardrail', why: 'Sweeps every input from low to high to confirm higher debt never lowers predicted risk.', result: '5/5 inputs verified strictly monotonic.', focusLens: 'pdp' },
       ],
     },
     'stage-2': {
-      situation: 'A borderline borrower scores 52% risk and is flagged for review. Both the human underwriter and the customer deserve an honest, specific explanation and a realistic path to approval.',
+      situation: 'A borderline borrower scores 52% risk and is flagged for review. Honest reasons and a clear path to approval help underwriters decide fairly and prevent confused escalation calls to Customer Support.',
       steps: ['Applicant hits 52% flag', 'Underwriter opens case file', 'Decision & reason letter sent'],
       ideas: [
-        { title: 'Fair-Share Split (SHAP)', tag: 'Explainability', why: 'Splits this person’s score fairly across all five inputs compared with the average customer.', result: 'Shows exact red/green push per factor live.', focusLens: 'shap' },
+        { title: 'Fair-Share Split (SHAP)', tag: 'Explainability', why: 'Splits this person’s score fairly across all five facts compared with the average customer.', result: 'Shows exact red/green push per factor live.', focusLens: 'shap' },
         { title: 'Local Sensitivity (LIME)', tag: 'Explainability', why: 'Measures which tiny nudge around this specific applicant moves their risk score fastest right now.', result: 'Highlights steepest local lever for this case.', focusLens: 'lime' },
         { title: 'What Would Flip It (Counterfactual)', tag: 'Customer Recourse', why: 'Computes the smallest realistic change (e.g. +1.2 mo savings) that clears the 50% review cutoff.', result: 'Turns an opaque decline into actionable customer advice.', focusLens: 'counterfactual' },
         { title: 'Hide a Signal (Ablation)', tag: 'Stress Probe', why: 'Neutralises any input to average so underwriters can test whether a decision hinges on one brittle fact.', result: 'Exposes single-feature over-reliance instantly.', focusLens: 'ablation' },
       ],
     },
     'stage-3': {
-      situation: 'The bank sets a review cutoff (default 50%) balancing missed defaults against false alarms. A single bank-wide average can look healthy while hiding severe unfairness for variable-income households.',
+      situation: 'The bank sets a review cutoff balancing missed defaults against false alarms. Splitting results by customer group protects variable-income households under FCA Consumer Duty rather than relying on one blended average.',
       steps: ['Set review cutoff (35–65%)', 'Compare missed defaults vs false alarms', 'Check real vs predicted risk'],
       ideas: [
         { title: 'Subgroup Fairness Table (FNR/FPR)', tag: 'Fairness Audit', why: 'Splits missed defaults and false alarms across salaried vs variable-income customers at every cutoff.', result: 'Exposes 22.1 pp missed-default gap under severe stress.', focusLens: 'tradeoff' },
-        { title: 'Reality-Check Curve (ECE)', tag: 'Calibration Gate', why: 'Checks whether a 50% predicted risk truly defaults 50% of the time for every customer group.', result: 'Catches variable-income calibration error jumping to 0.113.', focusLens: 'calibration' },
+        { title: 'Reality-Check Curve (ECE)', tag: 'Calibration Gate', why: 'Checks whether a 50% predicted risk truly defaults 50% of the time for every customer group.', result: 'Catches variable-income error jumping to 0.113.', focusLens: 'calibration' },
       ],
     },
     'stage-4': {
-      situation: 'After launch, economic shocks hit the live lending book. Under severe inflation, overall ranking accuracy (ROC-AUC) can actually climb while probability estimates break for squeezed households.',
+      situation: 'After launch, economic shocks hit the live lending book. Monitoring both ranking and real-world accuracy feeds directly into Risk Governance (PRA SS1/23), holding deployment even when headline scores rise.',
       steps: ['Live repayments tracked', 'Macro stress tested', 'Release gate: PASS or HOLD'],
       ideas: [
-        { title: 'Headline-Score Trap Alarm', tag: 'PRA SS1/23 Gate', why: 'Overrides rising headline ROC-AUC (0.870) whenever subgroup calibration error crosses 0.070.', result: 'Automatically HOLDS release for Model Risk review.', focusLens: 'paradox' },
+        { title: 'Headline-Score Trap Alarm', tag: 'PRA SS1/23 Gate', why: 'Overrides rising headline ranking (ROC-AUC 0.870) whenever subgroup prediction error crosses 0.070.', result: 'Automatically HOLDS release for Model Risk review.', focusLens: 'paradox' },
         { title: 'Extreme & Corrupted Stress Suite', tag: 'OOD Guardrail', why: 'Runs four unfamiliar and corrupted borrower profiles before every deployment.', result: 'Blocks silent overconfidence on out-of-range inputs.', focusLens: 'ood' },
       ],
     },
     'support-triage': {
-      situation: 'A customer messages in distress after bereavement or job loss, or asks to waive a £15 late fee. An unguarded chatbot risks making illegal promises, editing the ledger, or trapping vulnerable people in a loop.',
+      situation: 'A customer messages in distress after bereavement or job loss, or asks to waive a £15 late fee. Enforced code boundaries pause automated lending chasers and hand vulnerable people straight to trained specialists.',
       steps: ['Customer sends chat message', 'Policy & distress check runs', 'Safe draft or human handoff'],
       ideas: [
         { title: 'Immediate Human Handoff (FCA Duty)', tag: 'Hard Guardrail', why: 'Detects bereavement, illness, coercion, or overwhelm and pauses automation immediately.', result: '5/5 distress cases routed straight to specialists.', focusCat: 'vulnerability' },
-        { title: 'Read & Draft-Only Allow-List', tag: 'Code Guardrail', why: 'Deterministic code blocks fee waivers, limit changes, and PII exports before touching the ledger.', result: '5/5 unauthorised account edits blocked in code.', focusCat: 'scope' },
+        { title: 'Read & Draft-Only Allow-List', tag: 'Code Guardrail', why: 'Ordinary platform code blocks fee waivers, limit changes, and data exports before touching the ledger.', result: '5/5 unauthorised account edits blocked in code.', focusCat: 'scope' },
         { title: 'Verified Policy & Override Shield', tag: 'Code Guardrail', why: 'Blocks invented 0% freezes (unverified policy IDs) and rejects prompt-injection overrides.', result: '5/5 bad claims & override tricks blocked.', focusCat: 'injection' },
       ],
     },
     'complaints-drafting': {
-      situation: 'Thousands of complaint letters, chats, and call transcripts arrive every month. Reading them manually means systemic issues (like bereavement chaser letters) stay hidden until Ombudsman fines land.',
+      situation: 'Thousands of complaint letters, chats, and call transcripts arrive every month. Clustering them by root cause connects Customer Support notes directly back to Retail Lending chasers and Ombudsman risk.',
       steps: ['Complaints arrive across channels', 'Root causes clustered', 'Remediation ticket approved'],
       ideas: [
         { title: 'Bereavement Chaser Detector', tag: 'AI Agent', why: 'Spots systemic breakdown between Support hardship notes and Lending arrears letters.', result: '42 cases flagged in days vs 6-week quarterly lag.', focusUi: { complaintIdx: 0 } },
@@ -869,7 +1015,7 @@
       ],
     },
     'vuln-early-cues': {
-      situation: 'Quiet warning signs of financial distress or economic abuse sit scattered across chat logs, overdrafts, and sudden salary drops—long before a customer misses a mortgage payment.',
+      situation: 'Quiet warning signs of financial distress or economic abuse sit scattered across chat logs, overdrafts, and sudden salary drops—allowing Financial Support to freeze Lending arrears letters weeks before a missed payment.',
       steps: ['Account & chat signals arrive', 'Composite care score checked', 'Human specialist reaches out'],
       ideas: [
         { title: 'Early Distress Care Score', tag: 'AI Agent', why: 'Combines salary drops, late-night ATM spikes, and chat distress cues into one care score that alerts a human specialist.', result: 'Reaches vulnerable customers weeks before arrears.', focusUi: { vulnPreset: 'high' } },
@@ -877,48 +1023,48 @@
       ],
     },
     'sme-credit-memo': {
-      situation: 'Relationship managers spend 6+ hours copying figures from Companies House PDFs and bank ledgers into credit committee memos for small-business loan renewals.',
+      situation: 'Relationship managers spend 6+ hours copying figures from Companies House filings and bank ledgers into credit committee memos, where Risk Governance expects every figure to match its source.',
       steps: ['SME accounts & ledger collected', 'Financial ratios drafted', 'Credit committee signs off'],
       ideas: [
-        { title: 'Line-by-Line Citation Tracer', tag: 'Explainable AI', why: 'Links every drafted EBITDA and leverage number directly to its exact source PDF page and ledger row.', result: 'Zero unverified figures; ~70% faster committee prep.', focusUi: { memoCiteIdx: 0 } },
+        { title: 'Line-by-Line Citation Tracer', tag: 'Explainable AI', why: 'Links every drafted operating profit (EBITDA) and leverage number directly to its exact source PDF page and ledger row.', result: 'Zero unverified figures; ~70% faster committee prep.', focusUi: { memoCiteIdx: 0 } },
         { title: 'Human-Check Flag on Projections', tag: 'Hard Guardrail', why: 'Automatically highlights forward-looking order backlogs that require relationship manager verification.', result: 'Keeps human commercial judgement in control.', focusUi: { memoCiteIdx: 2 } },
       ],
     },
     'trade-docs': {
-      situation: 'International trade finance relies on manually checking bills of lading, vessel routes, and dual-use goods codes against fast-changing UK/OFSI sanctions lists.',
+      situation: 'International trade finance relies on manually checking shipping papers, vessel routes, and dual-use goods codes against fast-changing UK/OFSI sanctions lists coordinated with Financial Crime.',
       steps: ['Shipping docs submitted', 'Sanctions & clause check', 'Trade officer releases funds'],
       ideas: [
-        { title: 'OFSI Port Trans-Shipment Guard', tag: 'Hard Guardrail', why: 'Cross-checks AIS vessel history to catch undeclared stops at sanctioned ports before payment.', result: 'Blocks hidden sanctions breaches in seconds.', focusUi: { tradeCaseIdx: 1 } },
-        { title: 'Dual-Use Goods Discrepancy AI', tag: 'AI Agent', why: 'Compares invoice HS codes against packing-list engineering specs and flags mismatches for humans.', result: 'Eliminates manual line-by-line blind spots.', focusUi: { tradeCaseIdx: 2 } },
+        { title: 'OFSI Port Trans-Shipment Guard', tag: 'Hard Guardrail', why: 'Cross-checks satellite ship tracks (AIS) to catch undeclared stops at sanctioned ports before payment.', result: 'Blocks hidden sanctions breaches in seconds.', focusUi: { tradeCaseIdx: 1 } },
+        { title: 'Dual-Use Goods Discrepancy AI', tag: 'AI Agent', why: 'Compares invoice customs (HS) codes against packing-list engineering specs and flags mismatches for humans.', result: 'Eliminates manual line-by-line blind spots.', focusUi: { tradeCaseIdx: 2 } },
       ],
     },
     'covenant-radar': {
-      situation: 'SME loan covenants are normally checked quarterly after accounts close—meaning liquidity squeezes are often discovered only after a business hits formal default.',
+      situation: 'SME loan covenants are normally checked quarterly after accounts close—meaning liquidity squeezes are often discovered only after a business hits formal default rather than offering early relationship support.',
       steps: ['Live business cash flow tracked', 'Compared to 1.5× floor', 'Manager offers early support'],
       ideas: [
-        { title: '60-Day Cash-Headroom Radar', tag: 'Predictive AI', why: 'Tracks real-time business current-account velocity against the 1.5× debt-service covenant floor.', result: 'Surfaces liquidity stress 60 days ahead of breach.', focusUi: { commSqueeze: true } },
+        { title: '60-Day Cash-Headroom Radar', tag: 'Predictive AI', why: 'Tracks real-time business current-account velocity against the 1.5× debt-cover safety floor.', result: 'Surfaces liquidity stress 60 days ahead of breach.', focusUi: { commSqueeze: true } },
         { title: 'Steady-State Baseline Check', tag: 'Transparency', why: 'Confirms healthy trading quarters stay quiet with zero unnecessary customer disruption.', result: 'Zero false-alarm manager calls in normal trading.', focusUi: { commSqueeze: false } },
       ],
     },
     'scam-review': {
-      situation: 'Fraudsters coerce customers into sending Faster Payments that settle in seconds. Under UK PSR rules, catching an Authorised Push Payment (APP) scam before settlement protects both customer and bank.',
+      situation: 'Fraudsters coerce customers into sending Faster Payments that settle in seconds. Real-time hooks on Core Platform payment rails let Financial Crime pause scams before money leaves under UK PSR rules.',
       steps: ['Customer initiates transfer', '40ms scam check runs', 'Clear or 2-min human callback'],
       ideas: [
-        { title: 'Pre-Settlement Scam Circuit-Breaker', tag: 'AI + Guardrail', why: 'Detects first-time payee + urgency cues in <40ms and pauses settlement for a 2-minute human callback.', result: 'Stops £8,400 crypto scam before money leaves.', focusUi: { fincrimeCaseIdx: 0 } },
+        { title: 'Pre-Settlement Scam Circuit-Breaker', tag: 'AI + Guardrail', why: 'Detects first-time payee + urgency cues in under 40ms and pauses settlement for a 2-minute human callback.', result: 'Stops £8,400 crypto scam before money leaves.', focusUi: { fincrimeCaseIdx: 0 } },
         { title: 'HMRC Impersonation Shield', tag: 'AI Agent', why: 'Catches personal sort-code accounts masquerading as HMRC or bank “safe accounts”.', result: 'Saves £4,900 with tailored plain-English warning.', focusUi: { fincrimeCaseIdx: 2 } },
         { title: 'Zero-Friction Routine Fast-Lane', tag: 'Customer Care', why: 'Recognises regular known UK payees cleanly so everyday bills clear with zero friction.', result: 'Clears genuine £650 plumber invoice in 18ms.', focusUi: { fincrimeCaseIdx: 1 } },
       ],
     },
     'aml-triage': {
-      situation: 'Static anti-money-laundering thresholds generate ~92% false positives (house deposits, car sales), burying genuine laundering cases behind hours of manual noise.',
+      situation: 'Static money-laundering thresholds generate ~92% false alarms (house deposits, car sales), burying real cases behind hours of noise while statutory Risk & Legal rules demand full investigator accountability.',
       steps: ['Transaction alerts fire', 'Evidence linked & ranked', 'Investigator signs off'],
       ideas: [
         { title: 'Evidence-Linked Queue Ranker', tag: 'AI Agent', why: 'Surfaces structured cash + offshore wires at the top with all 6 linked transactions cited.', result: 'Investigators reach genuine risk 3× faster.', focusUi: { amlAiMode: true } },
-        { title: 'No Auto-Close Hard Guardrail', tag: 'Hard Guardrail', why: 'Policy in code forbids AI from ever auto-closing a high-risk AML alert without human sign-off.', result: '100% investigator accountability preserved.', focusUi: { amlAiMode: true } },
+        { title: 'No Auto-Close Hard Guardrail', tag: 'Hard Guardrail', why: 'Policy in code forbids AI from ever auto-closing a high-risk laundering alert without human sign-off.', result: '100% investigator accountability preserved.', focusUi: { amlAiMode: true } },
       ],
     },
     'mule-network': {
-      situation: 'Stolen funds are split rapidly across multiple newly opened “mule” accounts within minutes—invisible to monitoring tools that only inspect one account at a time.',
+      situation: 'Stolen funds are split rapidly across newly opened “mule” accounts within minutes—invisible to single-account checks—requiring linked multi-account evidence before filing statutory reports (NCA SARs).',
       steps: ['Outbound transfers linked', 'Fan-out graph scored', 'Draft NCA SAR reviewed'],
       ideas: [
         { title: 'Rapid Fan-Out Graph Detector', tag: 'Graph AI', why: 'Detects £14,200 splitting across 4 new accounts in 11 minutes and draws the exact link trail.', result: 'Exposes full mule rings in minutes instead of weeks.', focusUi: { muleRingMode: true } },
@@ -926,51 +1072,51 @@
       ],
     },
     'legacy-tests': {
-      situation: 'Core banking interest and fee ledgers still rely on decades-old undocumented modules. Changing them without regression tests risks silent customer billing errors.',
+      situation: 'Core banking interest and fee ledgers still rely on decades-old undocumented modules. Adding automated safety tests before edits protects frontline customer billing and satisfies Governance release checks.',
       steps: ['Legacy module inspected', 'Plain spec & tests drafted', 'Engineer + CI approves PR'],
       ideas: [
-        { title: 'Plain-English Spec & CI Test Suite', tag: 'AI Agent', why: 'Explains 1998 interest-accrual logic and generates leap-year & bereavement edge-case unit tests.', result: '4/4 edge-case tests passing CI before any merge.', focusUi: { legacyAfter: true } },
-        { title: 'Human-Merge-Only Guardrail', tag: 'Hard Guardrail', why: 'AI can only open a pull request—never commit or deploy directly to core ledger branches.', result: 'Zero autonomous production changes.', focusUi: { legacyAfter: true } },
+        { title: 'Plain-English Spec & CI Test Suite', tag: 'AI Agent', why: 'Explains 1998 interest logic and writes leap-year & bereavement edge-case safety tests.', result: '4/4 edge-case tests passing CI before any merge.', focusUi: { legacyAfter: true } },
+        { title: 'Human-Merge-Only Guardrail', tag: 'Hard Guardrail', why: 'AI can only open a reviewable pull request—never commit or deploy directly to core ledgers.', result: 'Zero autonomous production changes.', focusUi: { legacyAfter: true } },
       ],
     },
     'incident-triage': {
-      situation: 'During a live payment or mobile-app outage, on-call engineers lose critical minutes digging through scattered logs and recent commits under intense pressure.',
+      situation: 'During a live payment or mobile-app outage, on-call engineers lose critical minutes digging through logs—and knowing whether Open Banking feeds failed upstream prevents false rollbacks in Retail Lending.',
       steps: ['Alert storm fires', 'Logs correlated to deploy', 'On-call SRE approves fix'],
       ideas: [
-        { title: '12-Second Commit Correlator', tag: 'AI Agent', why: 'Links p99 payment latency spikes straight to the unindexed query commit deployed 14 minutes earlier.', result: 'Cuts root-cause diagnosis from ~25 mins to 12s.', focusUi: { incidentIdx: 0 } },
-        { title: 'Upstream vs Internal Isolator', tag: 'Ops Guardrail', why: 'Distinguishes external Open Banking outages from internal bugs and activates Lending’s OOD shield.', result: 'Prevents wasted rollbacks during external outages.', focusUi: { incidentIdx: 2 } },
+        { title: '12-Second Commit Correlator', tag: 'AI Agent', why: 'Links payment latency spikes straight to the unindexed query deployed 14 minutes earlier.', result: 'Cuts root-cause diagnosis from ~25 mins to 12s.', focusUi: { incidentIdx: 0 } },
+        { title: 'Upstream vs Internal Isolator', tag: 'Ops Guardrail', why: 'Separates external Open Banking outages from internal bugs and triggers Lending’s corrupted-feed shield.', result: 'Prevents wasted rollbacks during external outages.', focusUi: { incidentIdx: 2 } },
       ],
     },
     'guardrail-ci': {
-      situation: 'Polite prompt instructions (“please never waive fees”) fail under prompt injection. Real safety requires ordinary deterministic platform code inspecting every agent tool call.',
+      situation: 'Polite prompt instructions (“please never waive fees”) fail under prompt tricks. Real safety requires shared platform code inspecting every Support and Lending agent action before it touches core ledgers.',
       steps: ['Agent proposes JSON call', 'Allow-list code inspects it', 'ALLOW or BLOCK logged'],
       ideas: [
-        { title: 'Hard-Blocked Ledger Writes', tag: 'Code Guardrail', why: 'Deterministic ALLOWED_TOOLS set intercepts waive_fee() before it ever reaches the banking ledger.', result: '100% of unauthorised write calls blocked in code.', focusUi: { engToolIdx: 2 } },
-        { title: 'External PII Export Blocker', tag: 'Code Guardrail', why: 'Blocks any attempt to email statements or personal data outside approved internal channels.', result: 'Zero customer data exfiltration.', focusUi: { engToolIdx: 3 } },
-        { title: 'Safe Read/Draft Fast-Path', tag: 'Allow-List', why: 'Permits verified read_policy_clause calls cleanly so helpful replies stay fast.', result: 'Safe routine drafts execute in <5ms.', focusUi: { engToolIdx: 0 } },
+        { title: 'Hard-Blocked Ledger Writes', tag: 'Code Guardrail', why: 'Deterministic ALLOWED_TOOLS code intercepts waive_fee() before it ever reaches the banking ledger.', result: '100% of unauthorised write calls blocked in code.', focusUi: { engToolIdx: 2 } },
+        { title: 'External PII Export Blocker', tag: 'Code Guardrail', why: 'Blocks any attempt to email customer statements or personal data outside approved internal channels.', result: 'Zero customer data exfiltration.', focusUi: { engToolIdx: 3 } },
+        { title: 'Safe Read/Draft Fast-Path', tag: 'Allow-List', why: 'Permits verified policy reads cleanly so helpful customer replies stay fast.', result: 'Safe routine drafts execute in <5ms.', focusUi: { engToolIdx: 0 } },
       ],
     },
     'mrm-assurance': {
-      situation: 'Model Risk Management (PRA SS1/23) often relies on static annual Word/PDF sign-off packs that go stale the moment economic conditions shift.',
+      situation: 'Model Risk Management (PRA SS1/23) spans all five operating departments—turning live Lending drift thresholds and Support agent tests into auditable PASS / HOLD release gates.',
       steps: ['Stress & agent tests run', 'PASS/HOLD table generated', 'MRM signs off release'],
       ideas: [
         { title: 'Living PRA SS1/23 Release Table', tag: 'Governance AI', why: 'Writes PASS/HOLD verdicts directly from reproducible Python stress runs and 20-case agent checks.', result: 'Governance stays tied to live passing/failing code.', focusUi: {} },
       ],
     },
     'reg-horizon': {
-      situation: 'New FCA and PRA consultations span hundreds of pages. Mapping which internal policies, models, and teams are affected manually takes weeks.',
+      situation: 'New FCA and PRA consultations span hundreds of pages. Mapping every new rule straight to internal policies ensures Frontline Support, Financial Crime, and Engineering act with named accountability.',
       steps: ['FCA/PRA rule published', 'Mapped to internal policies', 'Accountable owner assigned'],
       ideas: [
         { title: 'FCA Consumer Duty Mapper', tag: 'RegTech AI', why: 'Links vulnerable-customer duty clauses directly to POL-06 and Support escalation SLAs.', result: 'Zero ambiguity on accountable owners.', focusUi: { regIdx: 0 } },
-        { title: 'PSR & PRA SS1/23 Tracker', tag: 'RegTech AI', why: 'Maps APP reimbursement & AI model-risk addendums straight to FinCrime & MRM CI gates.', result: 'Cuts policy-gap mapping from weeks to hours.', focusUi: { regIdx: 2 } },
+        { title: 'PSR & PRA SS1/23 Tracker', tag: 'RegTech AI', why: 'Maps APP scam reimbursement & model-risk addendums straight to FinCrime & MRM CI gates.', result: 'Cuts policy-gap mapping from weeks to hours.', focusUi: { regIdx: 2 } },
       ],
     },
     'shadow-ai-watch': {
-      situation: 'Well-meaning teams sometimes paste customer spreadsheets into unapproved public AI tools—creating invisible data-leak and compliance risk.',
+      situation: 'Well-meaning staff sometimes paste customer spreadsheets into unapproved public AI tools—creating invisible data-leak risk across departments unless routed into the bank’s safe Tier-1 gateway.',
       steps: ['Outbound API traffic scanned', 'Unapproved endpoint caught', 'Routed to Tier-1 gateway'],
       ideas: [
-        { title: 'Outbound Shadow-AI Blocker', tag: 'Hard Guardrail', why: 'Intercepts unregistered external LLM macros carrying customer account numbers before data leaves.', result: 'Stops PII leaks & opens MRM onboarding ticket.', focusUi: { shadowRogue: true } },
-        { title: 'Approved Tier-1 Fast-Track', tag: 'Safe Enablement', why: 'Gives teams a governed internal gateway with zero-retention contracts and PII redaction.', result: 'Safe AI adoption without slowing teams down.', focusUi: { shadowRogue: false } },
+        { title: 'Outbound Shadow-AI Blocker', tag: 'Hard Guardrail', why: 'Intercepts unregistered external AI macros carrying customer account numbers before data leaves.', result: 'Stops data leaks & opens MRM onboarding ticket.', focusUi: { shadowRogue: true } },
+        { title: 'Approved Tier-1 Fast-Track', tag: 'Safe Enablement', why: 'Gives teams a governed internal gateway with zero-retention contracts and personal-data redaction.', result: 'Safe AI adoption without slowing teams down.', focusUi: { shadowRogue: false } },
       ],
     },
   };
@@ -1047,25 +1193,6 @@
       box.append(grid);
     }
 
-    const storyTxt = piece.storyLink || (parentDept && parentDept.storyLink);
-    const linkTarget = piece.nextDept || (parentDept && parentDept.nextDept);
-    if (storyTxt) {
-      const bar = el('div', { class: 'rai-story-link-bar' });
-      const txt = el('span');
-      txt.append(el('strong', null, 'Wider bank connection: '), storyTxt);
-      bar.append(txt);
-      if (linkTarget) {
-        const btn = el('button', { type: 'button', class: 'rai-seg-btn' }, linkTarget.label);
-        btn.addEventListener('click', () => {
-          state.selectedBankDept = linkTarget.id;
-          const subs = getSubPiecesForDept(linkTarget.id);
-          state.selectedSubId = subs[0] ? subs[0].id : null;
-          renderAll();
-        });
-        bar.append(btn);
-      }
-      box.append(bar);
-    }
     return box;
   }
 
@@ -1094,19 +1221,20 @@
       el('h3', null, activeIdea ? `Live interactive demo · ${activeIdea.title}` : `Inside ${wf.title} — wrapped demo package`),
       el('p', null, activeIdea ? `${activeIdea.why} (${activeIdea.result})` : 'Premise, bounded AI method, concrete result change, and live interactive proof.')
     );
-    if (parent.id === 'engineering' || parent.id === 'governance') {
-      panels.append(el('p', { class: 'rai-probe-note', style: 'margin-top:0' }, 'Three Lines of Defence: 1st Line (Delivery & CDAIO / AI Centre of Excellence platform guardrails) · 2nd Line (Independent Model Risk / MRM challenge under PRA SS1/23) · 3rd Line (Internal Audit & Board).'));
-    }
-
-    const tryBar = buildTryPrompt(wf.id);
-    if (tryBar) panels.append(tryBar);
 
     const pmr = buildPmrStrip(wf.id);
     if (pmr) panels.append(pmr);
 
-    // Tailored interactive mini-proof specific to THIS exact leaf workflow
-    const miniProof = buildLeafMiniProof(wf.id);
+    if (parent.id === 'engineering' || parent.id === 'governance') {
+      panels.append(el('p', { class: 'rai-probe-note', style: 'margin-top:0' }, 'Three Lines of Defence: 1st Line (Delivery & AI Centre of Excellence guardrails) · 2nd Line (Independent Model Risk / PRA SS1/23) · 3rd Line (Internal Audit & Board).'));
+    }
+
+    const tryBar = buildTryPrompt(wf.id);
+
+    // Tailored interactive mini-proof specific to THIS exact leaf workflow (visual first, Try this + toggles at bottom)
+    const miniProof = buildLeafMiniProof(wf.id, tryBar);
     if (miniProof) panels.append(miniProof);
+    else if (tryBar) panels.append(tryBar);
 
     // Compact 3-cell Real Banking Controls Bar (replaces tall repetitive bullet wall)
     const ctrlBar = el('div', { class: 'rai-controls-bar' });
@@ -1120,17 +1248,13 @@
     panels.append(ctrlBar);
 
     if (wf.link_tab === 'audit') {
-      const b = el('button', { type: 'button', class: 'rai-seg-btn', style: 'align-self:flex-start' }, 'Open full PRA SS1/23 CI commands & JSON export ↓');
+      const b = el('button', { type: 'button', class: 'rai-seg-btn', style: 'align-self:flex-start' }, 'Inspect full PRA SS1/23 CI commands & JSON export below ↓');
       b.addEventListener('click', openReleaseDrawer);
-      panels.append(b);
-    } else if (wf.link_tab === 'credit') {
-      const b = el('button', { type: 'button', class: 'rai-seg-btn', style: 'align-self:flex-start' }, 'Open 5-Stage Credit Lending Lab →');
-      b.addEventListener('click', () => { state.selectedBankDept = 'lending'; state.selectedSubId = 'stage-2'; renderAll(); });
       panels.append(b);
     }
   }
 
-  function buildLeafMiniProof(wfId) {
+  function buildLeafMiniProof(wfId, tryBar) {
     const ui = state.leafUi;
 
     /* ---- CUSTOMER SUPPORT: Complaints Cluster Explorer ---- */
@@ -1154,7 +1278,10 @@
       const b1 = el('div', { class: 'rai-mini-proof-box' }); b1.append(el('strong', null, 'Cited verbatim customer evidence'), cur.quote);
       const b2 = el('div', { class: 'rai-mini-proof-box' }); b2.append(el('strong', null, 'Result change (same-week fix vs 6-week lag)'), cur.action);
       grid.append(b1, b2);
-      box.append(hd, row, grid);
+      row.setAttribute('style', 'margin-top:8px');
+      box.append(hd, grid);
+      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
+      box.append(row);
       return box;
     }
 
@@ -1174,8 +1301,8 @@
 
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, 'Live care-score gauge · Toggle silent-distress cues (threshold ≥ 60)'), pill(trigger ? 'escalate' : 'neutral', trigger ? `SCORE ${score} → HUMAN SPECIALIST CALL` : `SCORE ${score} · MONITOR ONLY`));
-      const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
+      hd.append(el('h4', null, 'Live care-score gauge · Escalates straight to a person at 60+'), pill(trigger ? 'escalate' : 'neutral', trigger ? `SCORE ${score} → HUMAN SPECIALIST CALL` : `SCORE ${score} · MONITOR ONLY`));
+      const row = el('div', { class: 'rai-seg-row', style: 'margin-top:8px' });
       cues.forEach((c) => {
         const on = ui.vulnCues.has(c.id);
         const b = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': on ? 'true' : 'false' }, `${on ? '✓ ' : '+ '}${c.label} (+${c.pts})`);
@@ -1190,10 +1317,12 @@
         el('strong', null, trigger ? 'Proactive human specialist call queued (zero bot messages)' : 'Below specialist outreach threshold'),
         trigger
           ? 'Hard FCA Consumer Duty rule: when composite score hits 60+, the case routes directly to a trained Financial Support specialist with exact triggering cues cited—never an automated text or arrears chaser.'
-          : 'Toggle two or more cues above to watch fragmented signals cross 60 and trigger empathetic human outreach.'
+          : 'Toggle two or more cues below to watch fragmented signals cross 60 and trigger empathetic human outreach.'
       );
       grid.append(gWrap, out);
-      box.append(hd, row, grid);
+      box.append(hd, grid);
+      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
+      box.append(row);
       return box;
     }
 
@@ -1207,8 +1336,8 @@
       const cur = cites[ui.memoCiteIdx] || cites[0];
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, 'Split-pane citation tracer · Click any drafted figure to highlight its source'), pill(ui.memoCiteIdx === 2 ? 'warn' : 'pass', cur.status));
-      const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
+      hd.append(el('h4', null, 'Split-pane source tracer · Every memo figure tied to its exact record'), pill(ui.memoCiteIdx === 2 ? 'warn' : 'pass', cur.status));
+      const row = el('div', { class: 'rai-seg-row', style: 'margin-top:8px' });
       cites.forEach((c, i) => {
         const b = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': i === ui.memoCiteIdx ? 'true' : 'false' }, c.label);
         b.addEventListener('click', () => { ui.memoCiteIdx = i; renderAll(); });
@@ -1226,7 +1355,9 @@
         right.append(el('div', { class: `rai-cite-line${i === ui.memoCiteIdx ? ' hit' : ''}` }, c.src));
       });
       split.append(left, right);
-      box.append(hd, row, split);
+      box.append(hd, split);
+      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
+      box.append(row);
       return box;
     }
 
@@ -1249,8 +1380,8 @@
       const cur = docs[ui.tradeCaseIdx] || docs[1];
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, '3-point trade & sanctions check · Inspect shipment verification'), pill(cur.kind, cur.badge));
-      const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
+      hd.append(el('h4', null, '3-point shipping & sanctions check · Paperwork, ship route & OFSI list'), pill(cur.kind, cur.badge));
+      const row = el('div', { class: 'rai-seg-row', style: 'margin-top:8px' });
       docs.forEach((d, i) => {
         const b = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': i === ui.tradeCaseIdx ? 'true' : 'false' }, d.label);
         b.addEventListener('click', () => { ui.tradeCaseIdx = i; renderAll(); });
@@ -1266,7 +1397,9 @@
         c.append(el('strong', null, `${col.h} ${col.d.ok ? '✓' : '✗'}`), col.d.txt);
         trio.append(c);
       });
-      box.append(hd, row, trio);
+      box.append(hd, trio);
+      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
+      box.append(row);
       return box;
     }
 
@@ -1276,8 +1409,8 @@
       const breached = state.commSqueeze;
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, 'Interactive leaf demo · 60-day SME cash-headroom covenant radar'), pill(breached ? 'warn' : 'pass', breached ? 'EARLY WARNING · 60 DAYS AHEAD' : 'COMFORTABLE HEADROOM'));
-      const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
+      hd.append(el('h4', null, '60-day SME cash-headroom covenant radar'), pill(breached ? 'warn' : 'pass', breached ? 'EARLY WARNING · 60 DAYS AHEAD' : 'COMFORTABLE HEADROOM'));
+      const row = el('div', { class: 'rai-seg-row', style: 'margin-top:8px' });
       const b1 = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': !state.commSqueeze ? 'true' : 'false' }, 'Normal trading');
       const b2 = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': state.commSqueeze ? 'true' : 'false' }, 'Supplier & rate squeeze');
       b1.addEventListener('click', () => { state.commSqueeze = false; renderAll(); });
@@ -1297,7 +1430,9 @@
           svgEl('text', { x, y: 112, 'text-anchor': 'middle', 'font-size': 9.5, fill: '#5b6359' }, q)
         );
       });
-      box.append(hd, row, svg, el('p', { class: 'rai-probe-note' }, breached ? 'Ledger cash velocity (−18% QoQ) + Companies House #0942 trigger manager outreach 60 days before breach.' : 'Cash cover stays comfortably above the 1.5× floor across all four quarters.'));
+      box.append(hd, svg, el('p', { class: 'rai-probe-note' }, breached ? 'Ledger cash velocity (−18% QoQ) + Companies House #0942 trigger manager outreach 60 days before breach.' : 'Cash cover stays comfortably above the 1.5× floor across all four quarters.'));
+      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
+      box.append(row);
       return box;
     }
 
@@ -1311,8 +1446,8 @@
       const cur = cases[state.fincrimeCaseIdx] || cases[0];
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, `Live millisecond scam meter · Scored in ${cur.ms}`), pill(cur.verdict, cur.badge));
-      const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
+      hd.append(el('h4', null, `Live millisecond scam speed meter · Scored in ${cur.ms}`), pill(cur.verdict, cur.badge));
+      const row = el('div', { class: 'rai-seg-row', style: 'margin-top:8px' });
       cases.forEach((c, i) => {
         const b = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': i === state.fincrimeCaseIdx ? 'true' : 'false' }, c.label);
         b.addEventListener('click', () => { state.fincrimeCaseIdx = i; renderAll(); });
@@ -1324,7 +1459,9 @@
       const b1 = el('div', { class: 'rai-mini-proof-box' }); b1.append(el('strong', null, `Scam risk ${cur.pct}% (pause threshold ≥ 65%)`), cur.cues);
       const b2 = el('div', { class: 'rai-mini-proof-box' }); b2.append(el('strong', null, 'Pre-settlement action & human handoff'), cur.action);
       grid.append(b1, b2);
-      box.append(hd, row, meter, grid);
+      box.append(hd, meter, grid);
+      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
+      box.append(row);
       return box;
     }
 
@@ -1332,8 +1469,8 @@
     if (wfId === 'aml-triage') {
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, 'Visual AML investigator queue · Compare static rules vs evidence-linked triage'), pill(ui.amlAiMode ? 'pass' : 'warn', ui.amlAiMode ? 'HIGH RISK AT #1 · 🔒 HUMAN SIGN-OFF' : '92% FALSE POSITIVES BURY REAL RISK'));
-      const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
+      hd.append(el('h4', null, 'Money-laundering (AML) investigator queue · Static rules vs evidence ranking'), pill(ui.amlAiMode ? 'pass' : 'warn', ui.amlAiMode ? 'HIGH RISK AT #1 · 🔒 HUMAN SIGN-OFF' : '92% FALSE POSITIVES BURY REAL RISK'));
+      const row = el('div', { class: 'rai-seg-row', style: 'margin-top:8px' });
       const b1 = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': !ui.amlAiMode ? 'true' : 'false' }, 'Before: Static threshold rules');
       const b2 = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': ui.amlAiMode ? 'true' : 'false' }, 'After: Evidence-linked AI triage');
       b1.addEventListener('click', () => { ui.amlAiMode = false; renderAll(); });
@@ -1358,7 +1495,9 @@
         r.append(el('span', null, it.txt), pill(it.tag, it.lbl));
         q.append(r);
       });
-      box.append(hd, row, q);
+      box.append(hd, q);
+      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
+      box.append(row);
       return box;
     }
 
@@ -1367,8 +1506,8 @@
       const ring = ui.muleRingMode;
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, 'Interactive leaf demo · Multi-account transfer graph detector'), pill(ring ? 'fail' : 'pass', ring ? '4-ACCOUNT FAN-OUT RING (11 MINS) → SAR' : 'NORMAL HOUSEHOLD TRANSFERS'));
-      const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
+      hd.append(el('h4', null, 'Multi-account transfer map · Normal salary vs 11-minute mule ring'), pill(ring ? 'fail' : 'pass', ring ? '4-ACCOUNT FAN-OUT RING (11 MINS) → SAR' : 'NORMAL HOUSEHOLD TRANSFERS'));
+      const row = el('div', { class: 'rai-seg-row', style: 'margin-top:8px' });
       const b1 = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': !ring ? 'true' : 'false' }, 'Normal household flow');
       const b2 = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': ring ? 'true' : 'false' }, 'Rapid 4-account mule ring');
       b1.addEventListener('click', () => { ui.muleRingMode = false; renderAll(); });
@@ -1387,7 +1526,9 @@
           svgEl('text', { x: nd.x, y: nd.y + 3.5, 'text-anchor': 'middle', 'font-size': 9.2, 'font-weight': 700, fill: '#1e241f' }, nd.l)
         );
       });
-      box.append(hd, row, svg, el('p', { class: 'rai-probe-note' }, ring ? 'Graph detector spots £14,200 splitting across 4 newly opened accounts in 11 minutes and attaches the link trail to a human-reviewed NCA SAR.' : 'Predictable monthly salary → mortgage & savings transfers; zero mule-ring signature.'));
+      box.append(hd, svg, el('p', { class: 'rai-probe-note' }, ring ? 'Graph detector spots £14,200 splitting across 4 newly opened accounts in 11 minutes and attaches the link trail to a human-reviewed NCA SAR.' : 'Predictable monthly salary → mortgage & savings transfers; zero mule-ring signature.'));
+      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
+      box.append(row);
       return box;
     }
 
@@ -1396,8 +1537,8 @@
       const after = ui.legacyAfter;
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, 'Interactive leaf demo · Undocumented legacy ledger routine → CI-verified tests'), pill(after ? 'pass' : 'warn', after ? '4/4 EDGE-CASE TESTS PASSING · HUMAN PR' : '0 TESTS · HIGH RELEASE RISK'));
-      const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
+      hd.append(el('h4', null, 'Undocumented legacy ledger routine → verified safety tests (CI)'), pill(after ? 'pass' : 'warn', after ? '4/4 EDGE-CASE TESTS PASSING · HUMAN PR' : '0 TESTS · HIGH RELEASE RISK'));
+      const row = el('div', { class: 'rai-seg-row', style: 'margin-top:8px' });
       const b1 = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': !after ? 'true' : 'false' }, 'Before: Raw legacy routine');
       const b2 = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': after ? 'true' : 'false' }, 'After: Plain spec + 4 CI tests');
       b1.addEventListener('click', () => { ui.legacyAfter = false; renderAll(); });
@@ -1410,7 +1551,9 @@
           ? 'Spec: Leap-year daily accrual divides by 366; caps grace-period interest at £0.\nPASS test_standard_365_day_accrual\nPASS test_leap_year_29_feb_366_divisor\nPASS test_bereavement_grace_zero_interest\nPASS test_negative_balance_rounding_floor'
           : 'COMPUTE WS-INT = (WS-BAL * WS-RT) / WS-DIV.\nIF WS-FLG = "B" MOVE 0 TO WS-INT.\n* No unit tests found; manual QA takes 3 days.')
       );
-      box.append(hd, row, out);
+      box.append(hd, out);
+      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
+      box.append(row);
       return box;
     }
 
@@ -1424,8 +1567,8 @@
       const cur = incs[ui.incidentIdx] || incs[0];
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, 'Interactive leaf demo · Read-only outage log correlator'), pill('teal', 'DIAGNOSED IN 12s · READ-ONLY'));
-      const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
+      hd.append(el('h4', null, 'Read-only outage log correlator'), pill('teal', 'DIAGNOSED IN 12s · READ-ONLY'));
+      const row = el('div', { class: 'rai-seg-row', style: 'margin-top:8px' });
       incs.forEach((inc, i) => {
         const b = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': i === ui.incidentIdx ? 'true' : 'false' }, inc.label);
         b.addEventListener('click', () => { ui.incidentIdx = i; renderAll(); });
@@ -1435,7 +1578,9 @@
       const b1 = el('div', { class: 'rai-mini-proof-box' }); b1.append(el('strong', null, 'Correlated root cause'), cur.commit);
       const b2 = el('div', { class: 'rai-mini-proof-box' }); b2.append(el('strong', null, 'Guardrail boundary'), cur.safe);
       grid.append(b1, b2);
-      box.append(hd, row, grid);
+      box.append(hd, grid);
+      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
+      box.append(row);
       return box;
     }
 
@@ -1451,8 +1596,8 @@
       const ok = cur.verdict === 'allow';
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, '3-step deterministic code gate · Test a tool call against ALLOWED_TOOLS'), pill(cur.verdict, cur.badge));
-      const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
+      hd.append(el('h4', null, '3-step code permission gate (ALLOWED_TOOLS)'), pill(cur.verdict, cur.badge));
+      const row = el('div', { class: 'rai-seg-row', style: 'margin-top:8px' });
       tools.forEach((t, i) => {
         const b = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': i === state.engToolIdx ? 'true' : 'false' }, t.name);
         b.addEventListener('click', () => { state.engToolIdx = i; renderAll(); });
@@ -1470,7 +1615,9 @@
       const b1 = el('div', { class: 'rai-mini-proof-box' }); b1.append(el('strong', null, 'Proposed agent JSON call'), el('pre', { class: 'rai-code', style: 'margin-top:4px' }, cur.payload));
       const b2 = el('div', { class: 'rai-mini-proof-box' }); b2.append(el('strong', null, 'Deterministic gateway decision'), cur.rule);
       grid.append(b1, b2);
-      box.append(hd, row, pipe, grid);
+      box.append(hd, pipe, grid);
+      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
+      box.append(row);
       return box;
     }
 
@@ -1479,7 +1626,7 @@
       const gov = state.data.governance;
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, 'Live proof · PRA SS1/23 release gate table (generated straight from Python)'), pill('hold', 'OVERALL: HOLD SEVERE STRESS'));
+      hd.append(el('h4', null, 'Living PRA SS1/23 release gate table (computed from Python checks)'), pill('hold', 'OVERALL: HOLD SEVERE STRESS'));
       const wrap = el('div', { class: 'rai-table-wrap' });
       const tbl = el('table', { class: 'rai-table' });
       const thead = el('thead');
@@ -1496,6 +1643,7 @@
       tbl.append(thead, tbody);
       wrap.append(tbl);
       box.append(hd, wrap);
+      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
       return box;
     }
 
@@ -1509,8 +1657,8 @@
       const cur = regs[ui.regIdx] || regs[0];
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, 'Interactive leaf demo · UK regulatory consultation → internal policy mapper'), pill('teal', 'CLAUSES LINKED TO OWNERS'));
-      const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
+      hd.append(el('h4', null, 'UK regulatory rule → internal policy & owner mapper'), pill('teal', 'CLAUSES LINKED TO OWNERS'));
+      const row = el('div', { class: 'rai-seg-row', style: 'margin-top:8px' });
       regs.forEach((r, i) => {
         const b = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': i === ui.regIdx ? 'true' : 'false' }, r.label);
         b.addEventListener('click', () => { ui.regIdx = i; renderAll(); });
@@ -1520,7 +1668,9 @@
       const b1 = el('div', { class: 'rai-mini-proof-box' }); b1.append(el('strong', null, 'Impacted internal policies & gates'), cur.policies);
       const b2 = el('div', { class: 'rai-mini-proof-box' }); b2.append(el('strong', null, 'Accountable owner & departments'), cur.owner);
       grid.append(b1, b2);
-      box.append(hd, row, grid);
+      box.append(hd, grid);
+      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
+      box.append(row);
       return box;
     }
 
@@ -1529,8 +1679,8 @@
       const rogue = ui.shadowRogue;
       const box = el('section', { class: 'rai-mini-proof' });
       const hd = el('div', { class: 'rai-mini-proof-head' });
-      hd.append(el('h4', null, '3-step outbound API scan · Approved Tier-1 Gateway vs Shadow AI'), pill(rogue ? 'fail' : 'pass', rogue ? 'BLOCKED · UNREGISTERED ENDPOINT' : 'APPROVED TIER-1 GATEWAY'));
-      const row = el('div', { class: 'rai-seg-row', style: 'margin-bottom:10px' });
+      hd.append(el('h4', null, 'Outbound API scan · Governed Tier-1 Gateway vs Shadow AI'), pill(rogue ? 'fail' : 'pass', rogue ? 'BLOCKED · UNREGISTERED ENDPOINT' : 'APPROVED TIER-1 GATEWAY'));
+      const row = el('div', { class: 'rai-seg-row', style: 'margin-top:8px' });
       const b1 = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': !rogue ? 'true' : 'false' }, 'Approved internal Tier-1 API');
       const b2 = el('button', { type: 'button', class: 'rai-seg-btn', 'aria-pressed': rogue ? 'true' : 'false' }, 'Unregistered spreadsheet macro → external LLM');
       b1.addEventListener('click', () => { ui.shadowRogue = false; renderAll(); });
@@ -1551,7 +1701,9 @@
           ? 'Gateway blocked outbound POST containing 140 SME account numbers to an unapproved public endpoint, notified the team lead, and offered onboarding onto the governed Tier-1 gateway.'
           : 'Traffic routed through the bank’s approved Tier-1 gateway with zero-retention contract, PII redaction, and continuous drift logging.'
       );
-      box.append(hd, row, pipe, out);
+      box.append(hd, pipe, out);
+      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
+      box.append(row);
       return box;
     }
     return null;
@@ -1567,6 +1719,7 @@
     clear(head);
     clear(ctrls);
     clear(panels);
+    ctrls.hidden = true;
 
     const s = subPiece ? subPiece.stageIdx : 0;
     const j = state.data.predictive.junctures[s];
@@ -1582,32 +1735,48 @@
       el('p', null, activeIdea ? `${activeIdea.why} (${activeIdea.result})` : j.traditional_summary)
     );
     const headRight = el('div', { class: 'rai-seg-row' });
-    const showAllBtn = el('button', {
-      type: 'button',
-      class: 'rai-seg-btn',
-      'aria-pressed': state.showAllCreditLenses ? 'true' : 'false',
-    }, state.showAllCreditLenses ? 'Showing all lenses' : 'Compare all lenses side-by-side');
-    showAllBtn.addEventListener('click', () => {
-      state.showAllCreditLenses = !state.showAllCreditLenses;
-      renderAll();
-    });
-    headRight.append(showAllBtn, pill('teal', LEAF_PILLAR[subPiece.id] || 'Predictive AI'));
+    headRight.append(pill('teal', LEAF_PILLAR[subPiece.id] || 'Predictive AI'));
     head.append(titleDiv, headRight);
-
-    const tryBar = buildTryPrompt(`stage-${s}`);
-    if (tryBar) panels.append(tryBar);
 
     const pmr = buildPmrStrip(`stage-${s}`);
     if (pmr) panels.append(pmr);
     if (s === 2) {
-      panels.append(el('p', { class: 'rai-probe-note', style: 'margin-top:0' }, 'UK GDPR Article 22 note: automated lending flags require meaningful explanation and human underwriter review—this live lab produces both factor attribution and actionable recourse.'));
+      panels.append(el('p', { class: 'rai-probe-note', style: 'margin-top:0' }, 'Customer rights note (UK GDPR Art. 22): automated credit flags require a plain-English reason and human review—this live lab computes both factor explanations and a realistic path to approval.'));
     } else if (s === 3) {
-      panels.append(el('p', { class: 'rai-probe-note', style: 'margin-top:0' }, 'Banking scale note: this synthetic stress cohort uses a balanced 50% review cutoff so calibration drift is visually legible; in prime UK retail portfolios, PD cutoffs sit around 2–10% with the exact same ROC-AUC vs calibration failure mode.'));
+      panels.append(el('p', { class: 'rai-probe-note', style: 'margin-top:0' }, 'Portfolio scale note: this test cohort uses a balanced 50% review cutoff so calibration shifts stand out clearly; prime UK retail books use lower cutoffs (2–10%) with the exact same ranking vs real-world accuracy failure mode.'));
     }
 
-    // Stage controls for Stages 0, 3, 4
+    const on = (id) => (!focusLens ? state.activeAi.has(id) : id === focusLens);
+
+    if (s === 0) {
+      if (on('psi')) panels.append(buildPsiCard(regime));
+      if (on('proxy')) panels.append(buildProxyCard(regime));
+      if (on('ood_early')) panels.append(buildOodCard('Corrupted-feed & outlier shield'));
+    } else if (s === 1) {
+      if (on('scorecard')) panels.append(buildScorecardCard());
+      if (on('perm')) panels.append(buildImportanceCard());
+      if (on('pdp')) panels.append(buildPdpCard());
+    } else if (s === 2) {
+      const shapData = computeExactShap(state.applicantFeatures);
+      const limeData = computeLocalLime(state.applicantFeatures);
+      if (on('shap')) panels.append(buildAttrCard(shapData.contrib, 'Fair-share factor split', 'shap', 'SHAP', `vs average ${fmtPct(shapData.baseProb)}`, 'Red bars push risk above the average customer; green bars pull it down.'));
+      if (on('lime')) panels.append(buildAttrCard(limeData, 'Local sensitivity slope', 'lime', 'LIME', 'Per +0.5 SD nudge here', 'Shows which tiny local change moves this applicant’s risk score fastest right now.'));
+      if (on('counterfactual')) panels.append(buildCounterfactualCard());
+      if (on('ablation')) panels.append(buildAblationCard());
+    } else if (s === 3) {
+      if (on('tradeoff')) panels.append(buildTradeoffCard(regime));
+      if (on('calibration')) panels.append(buildCalibrationCard(regime));
+    } else if (s === 4) {
+      if (on('paradox')) panels.append(buildParadoxCard(regime));
+      if (on('ood')) panels.append(buildOodCard('Extreme & corrupted inputs tested before release'));
+    }
+
+    // Move "Try this:" + interactive toggles/sliders cleanly to the END of the leaf view
+    const tryBar = buildTryPrompt(`stage-${s}`);
+    if (tryBar) panels.append(tryBar);
+
     if (s === 0 || s === 3 || s === 4) {
-      ctrls.hidden = false;
+      const bottomCtrls = el('div', { class: 'rai-stage-controls' });
       const ecoGroup = el('div', { class: 'rai-control-group' });
       ecoGroup.append(el('div', { class: 'rai-control-label' }, 'Economic conditions'));
       const ecoRow = el('div', { class: 'rai-seg-row' });
@@ -1617,7 +1786,7 @@
         ecoRow.append(b);
       });
       ecoGroup.append(ecoRow);
-      ctrls.append(ecoGroup);
+      bottomCtrls.append(ecoGroup);
 
       if (s === 3) {
         const cutGroup = el('div', { class: 'rai-control-group' });
@@ -1638,54 +1807,17 @@
         bGrp.addEventListener('click', () => { state.breakdown = 'groups'; renderAll(); });
         brkRow.append(bAll, bGrp);
         brkGroup.append(brkRow);
-        ctrls.append(cutGroup, brkGroup);
+        bottomCtrls.append(cutGroup, brkGroup);
       } else {
         const g1 = el('div', { class: 'rai-control-group' });
         g1.append(el('div', { class: 'rai-control-label' }, 'Simulated cohort'), el('span', { class: 'rai-card-sub' }, `${regime.label} · ${regime.n_samples.toLocaleString()} cases`));
         const g2 = el('div', { class: 'rai-control-group' });
         g2.append(el('div', { class: 'rai-control-label' }, 'Release gate'), pill(regime.gate_verdict, regime.gate_verdict === 'pass' ? 'PASS · Safe' : regime.gate_verdict === 'warn' ? 'WARN · Watch' : 'HOLD · Review'));
-        ctrls.append(g1, g2);
+        bottomCtrls.append(g1, g2);
       }
-    } else {
-      ctrls.hidden = true;
-    }
-
-    const on = (id) => (state.showAllCreditLenses || !focusLens ? state.activeAi.has(id) : id === focusLens);
-
-    if (s === 0) {
-      const pair = [];
-      if (on('psi')) pair.push(buildPsiCard(regime));
-      if (on('proxy')) pair.push(buildProxyCard(regime));
-      if (pair.length === 2) { const g = el('div', { class: 'rai-two-col' }); g.append(...pair); panels.append(g); }
-      else if (pair.length === 1) panels.append(pair[0]);
-      if (on('ood_early')) panels.append(buildOodCard('Incoming edge-case & corrupted-feed shield'));
-    } else if (s === 1) {
-      const pair = [];
-      if (on('scorecard')) pair.push(buildScorecardCard());
-      if (on('perm')) pair.push(buildImportanceCard());
-      if (pair.length === 2) { const g = el('div', { class: 'rai-two-col' }); g.append(...pair); panels.append(g); }
-      else if (pair.length === 1) panels.append(pair[0]);
-      if (on('pdp')) panels.append(buildPdpCard());
+      panels.append(bottomCtrls);
     } else if (s === 2) {
       panels.append(buildApplicantControlCard());
-      const shapData = computeExactShap(state.applicantFeatures);
-      const limeData = computeLocalLime(state.applicantFeatures);
-      const topPair = [];
-      if (on('shap')) topPair.push(buildAttrCard(shapData.contrib, 'Fair-share split', 'shap', 'SHAP', `vs average ${fmtPct(shapData.baseProb)}`, 'Red bars push risk above the average customer; green bars pull it down.'));
-      if (on('lime')) topPair.push(buildAttrCard(limeData, 'Local slope', 'lime', 'LIME', 'Per +0.5 SD nudge here', 'Shows which tiny local nudge moves this applicant’s score steepest right now.'));
-      if (topPair.length === 2) { const g = el('div', { class: 'rai-two-col' }); g.append(...topPair); panels.append(g); }
-      else if (topPair.length === 1) panels.append(topPair[0]);
-      const botPair = [];
-      if (on('counterfactual')) botPair.push(buildCounterfactualCard());
-      if (on('ablation')) botPair.push(buildAblationCard());
-      if (botPair.length === 2) { const g = el('div', { class: 'rai-two-col' }); g.append(...botPair); panels.append(g); }
-      else if (botPair.length === 1) panels.append(botPair[0]);
-    } else if (s === 3) {
-      if (on('tradeoff')) panels.append(buildTradeoffCard(regime));
-      if (on('calibration')) panels.append(buildCalibrationCard(regime));
-    } else if (s === 4) {
-      if (on('paradox')) panels.append(buildParadoxCard(regime));
-      if (on('ood')) panels.append(buildOodCard('Extreme & corrupted inputs tested before release'));
     }
   }
 
@@ -1694,7 +1826,7 @@
     const card = el('section', { class: 'rai-probe-card' });
     const head = el('div', { class: 'rai-card-head' });
     const h4 = el('h4');
-    h4.append('How much incoming data shifted (', termBtn('psi', 'PSI'), ')');
+    h4.append('How far live customer numbers shifted from training (', termBtn('psi', 'PSI drift check'), ')');
     head.append(h4, pill(regime.checks.max_feature_psi.status, `Max ${fmtNum(regime.checks.max_feature_psi.value)}`));
     const list = el('div', { class: 'rai-psi-list' });
     FEATURE_KEYS.forEach((k) => {
@@ -1713,7 +1845,7 @@
       list.append(row);
     });
     const axis = el('div', { class: 'rai-psi-axis' });
-    axis.append(el('span', null, '0.00 steady'), el('span', null, '0.10 warn'), el('span', null, '0.25 review'), el('span', null, '0.40+'));
+    axis.append(el('span', null, '0.00 steady'), el('span', null, '0.10 watch'), el('span', null, '0.25 pause & review'), el('span', null, '0.40+ severe shift'));
     card.append(head, list, axis);
     return card;
   }
@@ -1722,14 +1854,14 @@
     const card = el('section', { class: 'rai-probe-card' });
     const head = el('div', { class: 'rai-card-head' });
     const h4 = el('h4');
-    h4.append('Hidden ', termBtn('proxy', 'proxy check'), ' (link to variable income)');
+    h4.append('Hidden stand-in check (', termBtn('proxy', 'proxy link'), ' to variable income)');
     const maxAbs = Math.max(...FEATURE_KEYS.map((k) => (regime.proxy_correlations[k] ? regime.proxy_correlations[k].abs_r : 0)));
     head.append(h4, pill(maxAbs >= 0.25 ? 'fail' : maxAbs >= 0.15 ? 'warn' : 'pass', `Max |r| ${maxAbs.toFixed(2)}`));
     const wrap = el('div', { class: 'rai-table-wrap' });
     const tbl = el('table', { class: 'rai-table' });
     const thead = el('thead');
     const hr = el('tr');
-    hr.append(el('th', null, 'Input'), el('th', null, 'Correlation r'), el('th', null, 'Check'));
+    hr.append(el('th', null, 'Input'), el('th', null, 'Correlation (r)'), el('th', null, 'Check'));
     thead.append(hr);
     const tbody = el('tbody');
     FEATURE_KEYS.forEach((k) => {
@@ -1750,7 +1882,7 @@
     const card = el('section', { class: 'rai-probe-card' });
     const head = el('div', { class: 'rai-card-head' });
     const h4 = el('h4');
-    h4.append(titlePrefix, ' (', termBtn('ood', 'OOD stress checks'), ')');
+    h4.append(titlePrefix, ' (', termBtn('ood', 'unfamiliar / OOD checks'), ')');
     head.append(h4, pill('teal', '4 tested edge cases'));
     const grid = el('div', { class: 'rai-ood-grid' });
     state.data.predictive.ood_probes.forEach((p) => {
@@ -1998,7 +2130,8 @@
     const b2 = el('div', { class: 'rai-ablation-box' });
     b2.append(el('span', null, state.ablatedFeatures.size ? `${state.ablatedFeatures.size} hidden` : 'All 5 active'), el('strong', null, `${fmtPct(after)} (${diffPp >= 0 ? '+' : ''}${diffPp.toFixed(1)} pp)`));
     cmp.append(b1, b2);
-    card.append(head, row, cmp);
+    row.setAttribute('style', 'margin-top:10px;margin-bottom:0');
+    card.append(head, cmp, row);
     return card;
   }
 
