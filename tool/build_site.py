@@ -57,6 +57,12 @@ PROJECTS = [
         visual='responsible-ai',
     ),
     dict(
+        id='hiqa-standards',
+        title='From health evidence to better care',
+        image='assets/card-hiqa-standards.webp',
+        line='Explore how HIQA brings research, patient feedback and inspection findings together to shape national care standards.',
+    ),
+    dict(
         id='research-atlas',
         title='Research map',
         image='assets/card-research-atlas.webp',
@@ -689,6 +695,13 @@ cards = []
 for idx, p in enumerate(PROJECTS):
     project = p['id']
     cards.append(work_card(f'projects/{project}.html', project, p['title'], p['line'], p['image'], eager=idx < 6))
+    if project == 'hiqa-standards':
+        # The explorer is a standalone page maintained directly in docs.
+        explorer = ROOT / 'docs' / 'projects' / 'hiqa-standards.html'
+        preview_explorer = OUT / 'projects' / explorer.name
+        if explorer != preview_explorer:
+            shutil.copyfile(explorer, preview_explorer)
+        continue
     if project == 'research-atlas':
         atlas = ROOT / 'site' / 'research-atlas'
         version = hashlib.sha256(b''.join((atlas / name).read_bytes() for name in ('atlas.css', 'atlas.js'))).hexdigest()[:10]
