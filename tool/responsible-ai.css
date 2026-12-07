@@ -1044,3 +1044,20 @@ button.rai-term:hover, button.rai-term:focus-visible {
 @media (max-width: 760px) {
   .rai-pmr-strip { grid-template-columns: 1fr; }
 }
+
+/* Persistent Whole Bank + inline Sub-Jigsaw section */
+.rai-sub-section {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1.5px dashed var(--line);
+}
+.rai-sub-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+}
+.rai-sub-head h3 { margin: 0; font-size: 1.04rem; font-weight: 650; }
+.rai-sub-head p { margin: 2px 0 0; font-size: var(--text-small); color: var(--muted); }

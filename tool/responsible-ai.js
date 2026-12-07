@@ -228,9 +228,8 @@
 
   const state = {
     data: null,
-    selectedBankDept: 'lending', // focused department on Whole Bank view
-    zoomDept: null, // null = Whole Bank (6 pieces), or dept id
-    selectedSubId: null, // active sub-piece inside zoomed department
+    selectedBankDept: 'lending', // active department on persistent Whole Bank map
+    selectedSubId: 'stage-0', // active sub-piece inside that department // active sub-piece inside zoomed department
     activeAi: new Set([
       'support-triage', 'complaints-drafting', 'vuln-early-cues',
       'credit_shap', 'credit_psi', 'mortgage-docs',
@@ -508,12 +507,6 @@
     if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   }
 
-  /* -------------------- Quick Jumps -------------------- */
-  const jumpLend = document.getElementById('rai-jump-lending');
-  const jumpSup = document.getElementById('rai-jump-support');
-  if (jumpLend) jumpLend.addEventListener('click', () => { state.zoomDept = 'lending'; state.selectedSubId = 'stage-4'; state.regimeKey = 'severe'; renderAll(); });
-  if (jumpSup) jumpSup.addEventListener('click', () => { state.zoomDept = 'support'; state.selectedSubId = 'support-triage'; renderAll(); });
-
   function isAiItemActive(aiItem) {
     if (aiItem.linkedIds) return aiItem.linkedIds.some((id) => state.activeAi.has(id));
     return state.activeAi.has(aiItem.id);
@@ -529,7 +522,7 @@
   }
 
   /* ===================================================================== */
-  /* 3A JIGSAW ENGINE: LEVEL 0 (WHOLE BANK) ↔ LEVEL 1 (DEPARTMENT ZOOM)    */
+  /* PERSISTENT WHOLE-BANK JIGSAW + INLINE SUB-JIGSAW BELOW                */
   /* ===================================================================== */
   function getSubPiecesForDept(deptId) {
     if (deptId === 'lending') return LENDING_SUB;
@@ -549,132 +542,103 @@
   }
 
   function renderJigsawAndRows() {
-    const titleEl = document.getElementById('rai-map-title');
-    const subEl = document.getElementById('rai-map-sub');
-    const crumbEl = document.getElementById('rai-crumb-bar');
-    const canvasEl = document.getElementById('rai-jigsaw-canvas');
-    const quickBar = document.getElementById('rai-quick-bar');
+    const bankCanvas = document.getElementById('rai-bank-canvas');
+    const subHead = document.getElementById('rai-sub-head');
+    const subCanvas = document.getElementById('rai-sub-canvas');
     const focusEl = document.getElementById('rai-focused-card');
     const deepLab = document.getElementById('rai-deep-lab');
     const liveSim = document.getElementById('rai-live-sim');
 
-    clear(crumbEl);
-    clear(canvasEl);
+    clear(bankCanvas);
+    clear(subHead);
+    clear(subCanvas);
     clear(focusEl);
 
-    if (!state.zoomDept) {
-      /* ---- LEVEL 0: 6-PIECE WHOLE-BANK JIGSAW (SPACIOUS 860×474) ---- */
-      if (titleEl) titleEl.textContent = 'How a UK bank fits together — click any piece to explore';
-      if (subEl) subEl.textContent = 'Click a department to inspect its role and AI controls below, or click Zoom inside to open its inner workflow jigsaw and live Python labs.';
-      crumbEl.hidden = true;
-      if (quickBar) quickBar.hidden = false;
-      deepLab.hidden = true;
-      liveSim.hidden = true;
+    /* ---- 1. PERSISTENT 6-PIECE WHOLE-BANK JIGSAW (ALWAYS VISIBLE) ---- */
+    const bankSvg = svgEl('svg', { viewBox: '0 0 860 474', role: 'img', 'aria-label': 'Six interlocking UK banking departments' });
+    const sevReg = getRegime('severe');
+    const agSum = state.data.agentic.summary;
 
-      const svg = svgEl('svg', { viewBox: '0 0 860 474', role: 'img', 'aria-label': 'Six interlocking UK banking departments' });
-      const sevReg = getRegime('severe');
-      const agSum = state.data.agentic.summary;
+    BANK_PIECES.forEach((p) => {
+      const activeList = p.ai.filter((a) => isAiItemActive(a));
+      const lit = activeList.length > 0;
+      const sel = p.id === state.selectedBankDept;
+      const cx = p.x + p.w / 2 + (p.l ? 5 : 0);
+      const titleLines = wrapLines(p.title, p.w > 500 ? 48 : p.w > 350 ? 32 : 22);
+      const descLines = wrapLines(p.desc, p.w > 500 ? 68 : p.w > 350 ? 44 : 28);
+      let badgeText = lit ? `${activeList.length} AI workflows inside` : 'Human baseline';
+      if (p.id === 'lending' && lit) {
+        badgeText = `AUC ${sevReg.overall.auc.toFixed(3)} hides ${(sevReg.thresholds['0.50'].fnr_disparity * 100).toFixed(1)} pp gap`;
+      } else if (p.id === 'support' && lit) {
+        badgeText = `${agSum.passed}/${agSum.total} guardrails safe · Live`;
+      }
 
-      BANK_PIECES.forEach((p) => {
-        const activeList = p.ai.filter((a) => isAiItemActive(a));
-        const lit = activeList.length > 0;
-        const sel = p.id === state.selectedBankDept;
-        const cx = p.x + p.w / 2 + (p.l ? 5 : 0);
-        const titleLines = wrapLines(p.title, p.w > 500 ? 48 : p.w > 350 ? 32 : 22);
-        const descLines = wrapLines(p.desc, p.w > 500 ? 68 : p.w > 350 ? 44 : 28);
-        let badgeText = lit ? `${activeList.length} AI active · click to zoom` : 'Human baseline';
-        if (p.id === 'lending' && lit) {
-          badgeText = `AUC ${sevReg.overall.auc.toFixed(3)} hides ${(sevReg.thresholds['0.50'].fnr_disparity * 100).toFixed(1)} pp gap`;
-        } else if (p.id === 'support' && lit) {
-          badgeText = `${agSum.passed}/${agSum.total} guardrails safe · Live`;
-        }
-
-        const g = svgEl('g', { class: 'rai-svg-piece', 'data-zoom': p.id });
-        g.append(
-          svgEl('path', {
-            d: puzzlePath(p.x, p.y, p.w, p.h, p.r, p.l, p.b, p.t),
-            fill: sel ? '#1e241f' : (lit ? p.fill : '#ffffff'),
-            stroke: '#1e241f',
-            'stroke-width': sel ? 2.6 : 1.5,
-          })
-        );
-        const titleStart = p.y + (titleLines.length > 1 ? 26 : 34);
-        titleLines.forEach((ln, idx) => {
-          g.append(svgEl('text', { x: cx, y: titleStart + idx * 17, 'text-anchor': 'middle', 'font-size': 14.2, 'font-weight': 800, fill: sel ? '#ffffff' : '#1e241f' }, ln));
-        });
-        const descStart = titleStart + titleLines.length * 17 + 7;
-        descLines.forEach((ln, idx) => {
-          g.append(svgEl('text', { x: cx, y: descStart + idx * 16, 'text-anchor': 'middle', 'font-size': 11.6, fill: sel ? '#d7dfd6' : '#434d43' }, ln));
-        });
-        const bw = Math.min(p.w * 0.86, 232);
-        g.append(
-          svgEl('rect', { x: cx - bw / 2, y: p.y + p.h - 32, width: bw, height: 22, rx: 11, fill: sel ? '#2f7a53' : (lit ? '#24573e' : '#eceee7') }),
-          svgEl('text', { x: cx, y: p.y + p.h - 17.5, 'text-anchor': 'middle', 'font-size': 10.2, 'font-weight': 700, fill: sel || lit ? '#ffffff' : '#586157' }, badgeText)
-        );
-        g.addEventListener('click', () => {
-          if (state.selectedBankDept === p.id) {
-            state.zoomDept = p.id;
-            const subs = getSubPiecesForDept(p.id);
-            state.selectedSubId = subs[0] ? subs[0].id : null;
-          } else {
-            state.selectedBankDept = p.id;
-          }
-          renderAll();
-        });
-        svg.append(g);
+      const g = svgEl('g', { class: 'rai-svg-piece', 'data-dept': p.id });
+      g.append(
+        svgEl('path', {
+          d: puzzlePath(p.x, p.y, p.w, p.h, p.r, p.l, p.b, p.t),
+          fill: sel ? '#1e241f' : (lit ? p.fill : '#ffffff'),
+          stroke: '#1e241f',
+          'stroke-width': sel ? 2.6 : 1.5,
+        })
+      );
+      const titleStart = p.y + (titleLines.length > 1 ? 26 : 34);
+      titleLines.forEach((ln, idx) => {
+        g.append(svgEl('text', { x: cx, y: titleStart + idx * 17, 'text-anchor': 'middle', 'font-size': 14.2, 'font-weight': 800, fill: sel ? '#ffffff' : '#1e241f' }, ln));
       });
-
-      // 3 crisp inter-department seam handoff labels
-      [
-        { x: 289, y: 86, txt: '↔ Hardship pause' },
-        { x: 218, y: 163, txt: '↕ Scam check' },
-        { x: 430, y: 315, txt: '↕ PRA SS1/23 gate' },
-      ].forEach((sm) => {
-        const g = svgEl('g', { 'pointer-events': 'none' });
-        g.append(
-          svgEl('rect', { x: sm.x - 58, y: sm.y - 10, width: 116, height: 20, rx: 10, fill: '#fffdf6', stroke: '#c7bea0', 'stroke-width': 1.1 }),
-          svgEl('text', { x: sm.x, y: sm.y + 3.5, 'text-anchor': 'middle', 'font-size': 9.6, 'font-weight': 700, fill: '#6b4d12' }, sm.txt)
-        );
-        svg.append(g);
+      const descStart = titleStart + titleLines.length * 17 + 7;
+      descLines.forEach((ln, idx) => {
+        g.append(svgEl('text', { x: cx, y: descStart + idx * 16, 'text-anchor': 'middle', 'font-size': 11.6, fill: sel ? '#d7dfd6' : '#434d43' }, ln));
       });
-
-      canvasEl.append(svg);
-
-      // Show ONLY the ONE currently selected department card below the jigsaw
-      const focusedDept = BANK_PIECES.find((p) => p.id === state.selectedBankDept) || BANK_PIECES[1];
-      focusEl.append(buildFocusedCard(focusedDept, false, () => {
-        state.zoomDept = focusedDept.id;
-        const subs = getSubPiecesForDept(focusedDept.id);
+      const bw = Math.min(p.w * 0.86, 232);
+      g.append(
+        svgEl('rect', { x: cx - bw / 2, y: p.y + p.h - 32, width: bw, height: 22, rx: 11, fill: sel ? '#2f7a53' : (lit ? '#24573e' : '#eceee7') }),
+        svgEl('text', { x: cx, y: p.y + p.h - 17.5, 'text-anchor': 'middle', 'font-size': 10.2, 'font-weight': 700, fill: sel || lit ? '#ffffff' : '#586157' }, sel ? `▼ ${badgeText}` : badgeText)
+      );
+      g.addEventListener('click', () => {
+        state.selectedBankDept = p.id;
+        const subs = getSubPiecesForDept(p.id);
         state.selectedSubId = subs[0] ? subs[0].id : null;
         renderAll();
-      }));
-      return;
-    }
+      });
+      bankSvg.append(g);
+    });
 
-    /* ---- LEVEL 1: ZOOMED FULL-WIDTH INSIDE ONE DEPARTMENT (SPACIOUS 860×286) ---- */
-    const parent = BANK_PIECES.find((p) => p.id === state.zoomDept) || BANK_PIECES[0];
+    // 3 crisp inter-department seam handoff labels
+    [
+      { x: 289, y: 86, txt: '↔ Hardship pause' },
+      { x: 218, y: 163, txt: '↕ Scam check' },
+      { x: 430, y: 315, txt: '↕ PRA SS1/23 gate' },
+    ].forEach((sm) => {
+      const g = svgEl('g', { 'pointer-events': 'none' });
+      g.append(
+        svgEl('rect', { x: sm.x - 58, y: sm.y - 10, width: 116, height: 20, rx: 10, fill: '#fffdf6', stroke: '#c7bea0', 'stroke-width': 1.1 }),
+        svgEl('text', { x: sm.x, y: sm.y + 3.5, 'text-anchor': 'middle', 'font-size': 9.6, 'font-weight': 700, fill: '#6b4d12' }, sm.txt)
+      );
+      bankSvg.append(g);
+    });
+    bankCanvas.append(bankSvg);
+
+    /* ---- 2. INLINE SUB-JIGSAW FOR THE SELECTED DEPARTMENT DIRECTLY BELOW ---- */
+    const parent = BANK_PIECES.find((p) => p.id === state.selectedBankDept) || BANK_PIECES[1];
     const subPieces = getSubPiecesForDept(parent.id);
     if (!subPieces.some((sp) => sp.id === state.selectedSubId)) {
       state.selectedSubId = subPieces[0] ? subPieces[0].id : null;
     }
     const activeSub = subPieces.find((sp) => sp.id === state.selectedSubId) || subPieces[0];
 
-    if (titleEl) titleEl.textContent = `${parent.title} — inner workflow jigsaw`;
-    if (subEl) subEl.textContent = parent.desc + ' Click any piece below to inspect its transparent inner workings right underneath.';
-    if (quickBar) quickBar.hidden = true;
-
-    crumbEl.hidden = false;
-    const left = el('div', { class: 'rai-crumb-left' });
-    const backBtn = el('button', { type: 'button', class: 'rai-back-btn' }, '← Zoom out to Whole Bank');
-    backBtn.addEventListener('click', () => { state.selectedBankDept = parent.id; state.zoomDept = null; state.selectedSubId = null; renderAll(); });
-    left.append(backBtn, el('span', null, `Whole Bank › ${parent.title} › ${activeSub ? activeSub.title : ''}`));
-    crumbEl.append(left, pill('teal', `${subPieces.length} inner workflows`));
+    const subTitleWrap = el('div');
+    subTitleWrap.append(
+      el('h3', null, `Inside ${parent.title}`),
+      el('p', null, `${parent.desc} Click any inner piece below to inspect its wrapped AI demo.`)
+    );
+    subHead.append(subTitleWrap, pill('teal', `${subPieces.length} inner workflows`));
 
     const n = subPieces.length;
     const gap = 8;
     const w = Math.floor((832 - (n - 1) * gap) / n);
     const h = 248;
-    const svg = svgEl('svg', { viewBox: '0 0 860 286', role: 'img', 'aria-label': `Inner workflows inside ${parent.title}` });
+    const subSvg = svgEl('svg', { viewBox: '0 0 860 286', role: 'img', 'aria-label': `Inner workflows inside ${parent.title}` });
     subPieces.forEach((sp, i) => {
       const x = 14 + i * (w + gap);
       const y = 20;
@@ -714,16 +678,16 @@
         state.selectedSubId = sp.id;
         renderAll();
       });
-      svg.append(g);
+      subSvg.append(g);
     });
-    canvasEl.append(svg);
+    subCanvas.append(subSvg);
 
-    // Show ONLY the ONE currently selected sub-piece's card right below the sub-jigsaw
+    /* ---- 3. CONSOLIDATED FOCUSED CARD FOR THE SELECTED SUB-PIECE ---- */
     if (activeSub) {
-      focusEl.append(buildFocusedCard(activeSub, true, null, parent));
+      focusEl.append(buildFocusedCard(activeSub, parent));
     }
 
-    // Transparent inner-workings lab directly underneath (zero scrolling past other pieces!)
+    /* ---- 4. TRANSPARENT INNER WORKINGS & LIVE INTERACTIVE DEMO ---- */
     if (parent.id === 'lending') {
       deepLab.hidden = false;
       liveSim.hidden = true;
@@ -740,21 +704,14 @@
     }
   }
 
-  function buildFocusedCard(piece, isSub, onZoomIn, parentDept) {
+  function buildFocusedCard(piece, parentDept) {
     const activeList = piece.ai.filter((a) => isAiItemActive(a));
     const row = el('div', { class: `rai-piece-row selected${activeList.length > 0 ? ' lit' : ''}` });
     const top = el('div', { class: 'rai-piece-row-top' });
 
     const info = el('div', { class: 'rai-piece-row-info' });
     const titleWrap = el('div', { class: 'rai-piece-row-title' });
-    titleWrap.append(el('strong', null, piece.title));
-    if (!isSub && onZoomIn) {
-      const zBtn = el('button', { type: 'button', class: 'button', style: 'padding:5px 11px;font-size:.82rem' }, `Zoom inside ${piece.title.split('&')[0].trim()} →`);
-      zBtn.addEventListener('click', onZoomIn);
-      titleWrap.append(zBtn);
-    } else if (isSub) {
-      titleWrap.append(pill('teal', 'Selected piece'));
-    }
+    titleWrap.append(el('strong', null, piece.title), pill('teal', `${parentDept.title}`));
     info.append(titleWrap, el('p', { class: 'rai-piece-row-desc' }, piece.desc));
 
     const blocks = el('div', { class: 'rai-ai-blocks' });
@@ -785,7 +742,6 @@
       row.append(det);
     }
 
-    // Wider-bank connection strip (links sub-piece or department back into the full business story)
     const storyTxt = piece.storyLink || (parentDept && parentDept.storyLink);
     const linkTarget = piece.nextDept || (parentDept && parentDept.nextDept);
     if (storyTxt) {
@@ -797,7 +753,6 @@
         const btn = el('button', { type: 'button', class: 'rai-seg-btn' }, linkTarget.label);
         btn.addEventListener('click', () => {
           state.selectedBankDept = linkTarget.id;
-          state.zoomDept = linkTarget.id;
           const subs = getSubPiecesForDept(linkTarget.id);
           state.selectedSubId = subs[0] ? subs[0].id : null;
           renderAll();
@@ -876,7 +831,7 @@
       panels.append(b);
     } else if (wf.link_tab === 'credit') {
       const b = el('button', { type: 'button', class: 'rai-seg-btn', style: 'align-self:flex-start' }, 'Open 5-Stage Credit Lending Lab →');
-      b.addEventListener('click', () => { state.zoomDept = 'lending'; state.selectedSubId = 'stage-2'; renderAll(); });
+      b.addEventListener('click', () => { state.selectedBankDept = 'lending'; state.selectedSubId = 'stage-2'; renderAll(); });
       panels.append(b);
     }
   }
@@ -2008,7 +1963,6 @@
     .then((data) => {
       state.data = data;
       renderAll();
-      renderFindings();
       renderGovBody();
     })
     .catch((err) => {

@@ -315,7 +315,7 @@ def responsible_ai_workbench():
 
 <div class="rai-helper-bar">
   <span>Plain English first, industry terms in brackets. Tap any dotted term (like <button type="button" class="rai-term" data-term="auc">overall ranking (ROC-AUC)</button> or <button type="button" class="rai-term" data-term="shap">fair-share split (SHAP)</button>) for a quick explainer.</span>
-  <a class="rai-jump-link" href="#rai-findings">Findings &amp; release record ↓</a>
+  <a class="rai-jump-link" href="#rai-release-drawer">PRA SS1/23 release record ↓</a>
 </div>
 
 <section class="rai-shell" aria-label="Interactive banking jigsaw and Responsible AI workbench">
@@ -325,23 +325,18 @@ def responsible_ai_workbench():
 
   <div class="rai-panel-head">
     <div>
-      <h2 id="rai-map-title">How a UK bank fits together — click any piece to explore</h2>
-      <p id="rai-map-sub">Click any department piece to see its role and AI controls below, or zoom inside to explore its inner workflows and live Python labs.</p>
+      <h2>How a UK bank fits together — click any department to explore inside</h2>
+      <p>Select any of the six banking departments below to open its inner workflow jigsaw directly underneath, toggle individual AI controls, and inspect the live interactive demos.</p>
     </div>
   </div>
 
-  <div id="rai-crumb-bar" class="rai-crumb-bar" hidden></div>
-  <div id="rai-jigsaw-canvas" class="rai-jigsaw-canvas" aria-label="Interactive interlocking banking jigsaw"></div>
+  <div id="rai-bank-canvas" class="rai-jigsaw-canvas" aria-label="Six interlocking UK banking departments"></div>
 
-  <div id="rai-quick-bar" class="rai-quick-bar">
-    <span>Jump straight to a live interactive lab:</span>
-    <div class="rai-quick-jumps">
-      <button type="button" class="rai-seg-btn" id="rai-jump-lending">Credit stress test (how a rising score hides risk) →</button>
-      <button type="button" class="rai-seg-btn" id="rai-jump-support">Support guardrails (try breaking 4 safety rules) →</button>
-    </div>
+  <div id="rai-sub-section" class="rai-sub-section" aria-live="polite">
+    <div id="rai-sub-head" class="rai-sub-head"></div>
+    <div id="rai-sub-canvas" class="rai-jigsaw-canvas" aria-label="Inner department workflow jigsaw"></div>
+    <div id="rai-focused-card" class="rai-focused-card"></div>
   </div>
-
-  <div id="rai-focused-card" class="rai-focused-card" aria-live="polite"></div>
 
   <section id="rai-deep-lab" class="rai-deep-lab" hidden aria-live="polite">
     <div id="rai-deep-head" class="rai-deep-head"></div>
@@ -412,12 +407,8 @@ def responsible_ai_workbench():
   </section>
 </section>
 
-<section id="rai-findings" class="rai-findings" aria-label="Findings and automated release record">
-  <h2>What the tests found &amp; release decision</h2>
-  <p class="rai-findings-lead">Verdicts generated straight from the Python engine at the standard 50% review cutoff. Click any card to zoom straight into that piece above.</p>
-  <div id="rai-summary-strip" class="rai-summary-strip"></div>
-
-  <details class="rai-release-drawer" id="rai-release-drawer">
+<section id="rai-findings" class="rai-findings" aria-label="Automated release record">
+  <details class="rai-release-drawer" id="rai-release-drawer" style="margin-top:0">
     <summary><span>Inspect UK banking release record &amp; automated checks (PRA SS1/23)</span><small>Sign-off table, CI commands &amp; JSON export</small></summary>
     <div class="rai-release-body">
       <div class="rai-gov-actions">
