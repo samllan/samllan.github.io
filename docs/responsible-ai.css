@@ -1061,3 +1061,63 @@ button.rai-term:hover, button.rai-term:focus-visible {
 }
 .rai-sub-head h3 { margin: 0; font-size: 1.04rem; font-weight: 650; }
 .rai-sub-head p { margin: 2px 0 0; font-size: var(--text-small); color: var(--muted); }
+
+/* Clear Leaf Context + Selectable AI Idea Cards below Sub-Jigsaw */
+.rai-leaf-box {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 15px 17px;
+}
+.rai-leaf-top {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px;
+  margin-bottom: 10px;
+}
+.rai-leaf-top h4 { margin: 0; font-size: 1.04rem; font-weight: 700; }
+.rai-leaf-ctx-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px; margin-bottom: 13px;
+}
+.rai-leaf-ctx-cell {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 5px;
+  padding: 10px 12px; font-size: .84rem; line-height: 1.48;
+}
+.rai-leaf-ctx-cell strong {
+  display: block; font-size: .72rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .04em; color: var(--muted); margin-bottom: 4px;
+}
+.rai-leaf-flow-steps {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 4px;
+  font-size: .81rem; color: var(--ink);
+}
+.rai-leaf-flow-step {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 2px 7px; font-weight: 550;
+}
+.rai-idea-heading {
+  font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--rai-green); margin: 0 0 8px;
+}
+.rai-idea-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 9px;
+}
+.rai-idea-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left;
+  background: var(--surface); color: var(--ink);
+  border: 1.5px solid var(--line); border-top: 3.5px solid #c5c8be; border-radius: 6px;
+  padding: 10px 12px; cursor: pointer; transition: border-color .14s ease, background .14s ease;
+}
+.rai-idea-card:hover { background: #f4f8f5; border-color: #93b39c; }
+.rai-idea-card[aria-pressed="true"] {
+  background: #eff7f1; border-color: var(--rai-green); border-top-color: var(--rai-green);
+  box-shadow: 0 2px 8px rgba(24, 58, 38, .09);
+}
+.rai-idea-card-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px; width: 100%;
+  font-size: .85rem; font-weight: 700;
+}
+.rai-idea-card p { margin: 0; font-size: .8rem; color: var(--muted); line-height: 1.42; font-weight: 400; }
+.rai-idea-result {
+  margin-top: auto; padding-top: 5px; font-size: .78rem; font-weight: 650; color: var(--rai-green);
+}
+@media (max-width: 760px) {
+  .rai-leaf-ctx-grid { grid-template-columns: 1fr; }
+}
