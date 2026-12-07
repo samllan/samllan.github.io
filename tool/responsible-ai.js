@@ -980,13 +980,15 @@
 
     const wf = subPiece.wf;
     const aiOn = state.activeAi.has(wf.id);
+    const ctx = LEAF_CONTEXT[wf.id];
+    const activeIdea = ctx && ctx.ideas[state.selectedIdeaIdx[wf.id] || 0];
     head.append(
       el('div', null),
-      pill(aiOn ? 'pass' : 'neutral', aiOn ? `AI Active · ${wf.autonomy}` : 'Human-only baseline')
+      pill(aiOn ? 'pass' : 'neutral', activeIdea ? activeIdea.tag : (aiOn ? `AI Active · ${wf.autonomy}` : 'Human-only baseline'))
     );
     head.firstChild.append(
-      el('h3', null, `Inside ${wf.title} — wrapped demo package`),
-      el('p', null, 'Premise, bounded AI method, concrete result change, and live interactive proof.')
+      el('h3', null, activeIdea ? `Live interactive demo · ${activeIdea.title}` : `Inside ${wf.title} — wrapped demo package`),
+      el('p', null, activeIdea ? `${activeIdea.why} (${activeIdea.result})` : 'Premise, bounded AI method, concrete result change, and live interactive proof.')
     );
 
     const pmr = buildPmrStrip(wf.id);
@@ -1411,27 +1413,31 @@
     const s = subPiece ? subPiece.stageIdx : 0;
     const j = state.data.predictive.junctures[s];
     const regime = getRegime(state.regimeKey);
+    const ctx = LEAF_CONTEXT[subPiece.id];
+    const activeIdeaIdx = state.selectedIdeaIdx[subPiece.id] || 0;
+    const activeIdea = ctx && ctx.ideas[activeIdeaIdx] ? ctx.ideas[activeIdeaIdx] : null;
+    const focusLens = activeIdea && activeIdea.focusLens ? activeIdea.focusLens : null;
 
     const titleDiv = el('div');
     titleDiv.append(
-      el('h3', null, `Inside Stage ${j.step} · ${j.title}`),
-      el('p', null, j.traditional_summary)
+      el('h3', null, activeIdea ? `Live interactive demo · ${activeIdea.title}` : `Inside Stage ${j.step} · ${j.title}`),
+      el('p', null, activeIdea ? `${activeIdea.why} (${activeIdea.result})` : j.traditional_summary)
     );
-    head.append(titleDiv, pill('teal', 'Live computed Python data'));
+    const headRight = el('div', { class: 'rai-seg-row' });
+    const showAllBtn = el('button', {
+      type: 'button',
+      class: 'rai-seg-btn',
+      'aria-pressed': state.showAllCreditLenses ? 'true' : 'false',
+    }, state.showAllCreditLenses ? 'Showing all lenses' : 'Compare all lenses side-by-side');
+    showAllBtn.addEventListener('click', () => {
+      state.showAllCreditLenses = !state.showAllCreditLenses;
+      renderAll();
+    });
+    headRight.append(showAllBtn, pill('teal', 'Live Python data'));
+    head.append(titleDiv, headRight);
 
     const pmr = buildPmrStrip(`stage-${s}`);
     if (pmr) panels.append(pmr);
-
-    // Traditional baseline 3-col box
-    const trad = el('div', { class: 'rai-trad-flow' });
-    const c1 = el('div', { class: 'rai-trad-cell' });
-    c1.append(el('strong', null, '1 · What enters'), el('span', null, j.traditional_inputs));
-    const c2 = el('div', { class: 'rai-trad-cell' });
-    c2.append(el('strong', null, '2 · What leaves'), el('span', null, j.traditional_output));
-    const c3 = el('div', { class: 'rai-trad-cell blind' });
-    c3.append(el('strong', null, '3 · Blind spot without AI checks'), el('span', null, j.traditional_blind_spot));
-    trad.append(c1, c2, c3);
-    panels.append(trad);
 
     // Stage controls for Stages 0, 3, 4
     if (s === 0 || s === 3 || s === 4) {
@@ -1478,7 +1484,7 @@
       ctrls.hidden = true;
     }
 
-    const on = (id) => state.activeAi.has(id);
+    const on = (id) => (state.showAllCreditLenses || !focusLens ? state.activeAi.has(id) : id === focusLens);
 
     if (s === 0) {
       const pair = [];
