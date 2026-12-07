@@ -1,0 +1,74 @@
+.jigsaw-board {
+  display: grid;
+  grid-template-columns: repeat(var(--pieces, 3), minmax(0, 1fr));
+  gap: .7rem;
+}
+
+.jigsaw-board--bank { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.jigsaw-board--bank > .jigsaw-piece { grid-column: span 2; }
+.jigsaw-board--bank > .jigsaw-piece:nth-child(4),
+.jigsaw-board--bank > .jigsaw-piece:nth-child(5) { grid-column: span 3; }
+.jigsaw-board--bank > .jigsaw-piece:last-child { grid-column: 1 / -1; }
+
+.jigsaw-piece {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: .32rem;
+  min-width: 0;
+  padding: .8rem 1rem;
+  border: 1.5px solid var(--piece-stroke);
+  border-radius: 6px;
+  background: var(--piece-fill);
+  color: #1e241f;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.jigsaw-piece[aria-pressed="true"] {
+  color: #fff;
+  background: var(--piece-selected);
+  border-color: var(--piece-selected);
+}
+
+.jigsaw-piece:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.jigsaw-piece:focus-visible { outline: 3px solid #a96812; outline-offset: 3px; z-index: 1; }
+.jigsaw-piece-code { font-size: .76rem; font-weight: 750; }
+.jigsaw-piece-name { font-size: 1rem; line-height: 1.24; overflow-wrap: anywhere; }
+.jigsaw-piece-summary { font-size: .87rem; line-height: 1.4; overflow-wrap: anywhere; }
+
+@media (min-width: 901px) {
+  .jigsaw-piece--join::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translateY(-50%);
+    width: .72rem;
+    height: 1.05rem;
+    border: 1.5px solid var(--piece-stroke);
+    border-left: 0;
+    border-radius: 0 .7rem .7rem 0;
+    background: inherit;
+    pointer-events: none;
+  }
+  .jigsaw-piece--join[aria-pressed="true"]::after { border-color: var(--piece-selected); }
+}
+
+@media (max-width: 900px) {
+  .jigsaw-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jigsaw-board--bank > .jigsaw-piece { grid-column: auto; }
+  .jigsaw-board--bank > .jigsaw-piece:nth-child(n+4) { grid-column: auto; }
+}
+
+@media (max-width: 560px) {
+  .jigsaw-board { grid-template-columns: 1fr; }
+  .jigsaw-piece { padding: .65rem .8rem; }
+}
+
+.jigsaw-details { margin-top: .7rem; font-size: .88rem; }
+.jigsaw-details summary { font-weight: 700; cursor: pointer; }
+.jigsaw-details > ul { margin: .55rem 0 0; padding-left: 1.25rem; }
+.jigsaw-details li + li { margin-top: .28rem; }
+.jigsaw-details > * + p { margin: .5rem 0 0; }

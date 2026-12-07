@@ -16,6 +16,7 @@ STYLE_VERSION = hashlib.sha256((ROOT / 'tool' / 'style.css').read_bytes()).hexdi
 SCRIPT_VERSION = hashlib.sha256((ROOT / 'tool' / 'experiments.js').read_bytes()).hexdigest()[:10]
 RAI_STYLE_VERSION = hashlib.sha256((ROOT / 'tool' / 'responsible-ai.css').read_bytes()).hexdigest()[:10]
 RAI_SCRIPT_VERSION = hashlib.sha256((ROOT / 'tool' / 'responsible-ai.js').read_bytes()).hexdigest()[:10]
+RAI_VISUALS_VERSION = hashlib.sha256((ROOT / 'tool' / 'responsible-ai-visuals.js').read_bytes()).hexdigest()[:10]
 RAI_DATA_VERSION = hashlib.sha256((ROOT / 'site' / 'assets' / 'responsible-ai-demo.json').read_bytes()).hexdigest()[:10]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output', default='docs', help='Output directory (default: docs)')
@@ -49,7 +50,7 @@ PROJECTS = [
         title='Credit risk & banking AI agents',
         image='assets/card-responsible-ai.webp',
         line='Interactive credit lending workflow and six-department bank map showing traditional logic first, then explainable AI and guardrails.',
-        intro='Trustworthy AI in banking starts by understanding how the bank already works without AI, then placing clear, testable safeguards at every step. Explore two interactive maps below: first, walk through how a retail bank lends money end to end and switch on explainability and stress lenses at each stage; second, explore how six core banking departments fit together, overlay eighteen bounded AI capabilities and hard guardrails, and test twenty real customer-support messages live.',
+        intro='When someone asks for help with repayments, when should an assistant hand the conversation to a person? When a loan application is flagged, what should a reviewer check? Explore those decisions and the safeguards behind them in this interactive banking work sample.',
         links=[
             ('Audit engine (Python)', 'https://github.com/samllan/samllan.github.io/blob/main/tool/responsible_ai_audit.py'),
             ('Automated guardrail tests', 'https://github.com/samllan/samllan.github.io/blob/main/tool/test_responsible_ai.py'),
@@ -319,24 +320,28 @@ def responsible_ai_workbench():
     return f'''<div id="rai-workbench" class="rai-workbench" data-json-url="../assets/responsible-ai-demo.json?v={RAI_DATA_VERSION}">
 <p id="rai-load-error" role="status" hidden></p>
 
-<div class="rai-helper-bar">
-  <span>Plain English first, industry terms in brackets. Tap any dotted term (like <button type="button" class="rai-term" data-term="auc">overall ranking (ROC-AUC)</button> or <button type="button" class="rai-term" data-term="shap">fair-share split (SHAP)</button>) for a quick explainer.</span>
-  <a class="rai-jump-link" href="#rai-release-drawer">PRA SS1/23 release record ↓</a>
-</div>
-
 <section class="rai-shell" aria-label="Interactive banking jigsaw and Responsible AI workbench">
-  <div class="rai-provenance-bar">
-    <span>Computed in Python (<a href="https://github.com/samllan/samllan.github.io/blob/main/tool/responsible_ai_audit.py">responsible_ai_audit.py ↗</a>) · 6,000 simulated credit cases across 4 macro regimes + 20 deterministic agent traces</span>
-  </div>
-
   <div class="rai-panel-head">
     <div>
-      <h2>How a UK bank fits together — click any department to explore inside</h2>
-      <p>Select any of the six banking departments below to open its inner workflow jigsaw directly underneath, toggle individual AI controls, and inspect the live interactive demos.</p>
+      <h2>How the bank works</h2>
+      <p>Choose a piece to see how the team works and try an example.</p>
     </div>
   </div>
 
   <div id="rai-bank-canvas" class="rai-jigsaw-canvas" aria-label="Six interlocking UK banking departments"></div>
+  <details class="jigsaw-details rai-map-details">
+    <summary>How the teams connect</summary>
+    <ul>
+      <li>Customer support can ask Lending to pause automated reminders when someone needs help.</li>
+      <li>Financial Crime and Engineering work together to pause a suspicious payment before it leaves.</li>
+      <li>Independent Risk reviewers use Lending and Support test results to decide whether a change should go ahead.</li>
+    </ul>
+  </details>
+  <details class="jigsaw-details rai-map-details">
+    <summary>About the demo data and methods</summary>
+    <p>The examples use simulated data: 6,000 loan cases across four economic scenarios and 20 customer support scenarios. Terms with a dotted underline open a short explanation.</p>
+    <p><a href="https://github.com/samllan/samllan.github.io/blob/main/tool/responsible_ai_audit.py">View the Python audit code ↗</a> · <a href="#rai-release-drawer">See the model-risk release record (PRA SS1/23)</a></p>
+  </details>
 
   <div id="rai-sub-section" class="rai-sub-section" aria-live="polite">
     <div id="rai-sub-head" class="rai-sub-head"></div>
@@ -353,8 +358,8 @@ def responsible_ai_workbench():
   <section id="rai-live-sim" class="rai-live-sim" hidden aria-label="Live 20-case customer support guardrail playground">
     <div class="rai-panel-head" style="margin-top:4px">
       <div>
-        <h3>Live guardrail playground · Payment-difficulty support (20 real cases)</h3>
-        <p>Switch any of the four hard code rules <strong>ON or OFF</strong> to see which unsafe actions slip through, or test your own customer message below.</p>
+        <h3>Try the safeguards for payment support</h3>
+        <p>Try one of 20 example cases or enter your own message. Switch a rule off to see what it normally prevents.</p>
       </div>
       <div id="rai-agent-score-badge"></div>
     </div>
@@ -740,8 +745,10 @@ for idx, p in enumerate(PROJECTS):
     if project == 'phd':
         scripts.append(f'<script src="../research/crop-demo.js?v={CROP_SCRIPT_VERSION}" defer></script>')
     elif project == 'responsible-ai':
+        scripts.append(f'<script src="../assets/jigsaw.js" defer></script>')
+        scripts.append(f'<script src="../responsible-ai-visuals.js?v={RAI_VISUALS_VERSION}" defer></script>')
         scripts.append(f'<script src="../responsible-ai.js?v={RAI_SCRIPT_VERSION}" defer></script>')
-        stylesheet = f'<link rel="stylesheet" href="../responsible-ai.css?v={RAI_STYLE_VERSION}">'
+        stylesheet = f'<link rel="stylesheet" href="../responsible-ai.css?v={RAI_STYLE_VERSION}"><link rel="stylesheet" href="../assets/jigsaw.css">'
     (OUT / 'projects' / f'{project}.html').write_text(
         document(p['title'], p['line'], body, '../', ''.join(scripts), stylesheet), encoding='utf-8')
 
@@ -765,7 +772,7 @@ body = f'''<main id="main">
     '<body><p>Redirecting to <a href="../index.html#work">all projects</a>…</p></body></html>\n',
     encoding='utf-8',
 )
-for name in ('style.css', 'experiments.js', 'responsible-ai.css', 'responsible-ai.js', 'music-demo.json'):
+for name in ('style.css', 'experiments.js', 'responsible-ai.css', 'responsible-ai.js', 'responsible-ai-visuals.js', 'music-demo.json'):
     destination = OUT / 'assets' / name if name.endswith('.json') else OUT / name
     shutil.copyfile(ROOT / 'tool' / name, destination)
 

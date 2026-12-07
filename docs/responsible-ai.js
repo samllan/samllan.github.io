@@ -101,7 +101,9 @@
   const BANK_PIECES = [
     {
       id: 'support', num: 1, title: '1 · Customer Support & Hardship', fill: '#e6f2ea',
-      desc: 'Handles daily calls and chats, spotting bereavement or money distress early.',
+      label: "Help customers who are struggling",
+      intro: "A customer who is struggling to pay needs someone who can listen and take responsibility. Support can arrange that handoff and tell Lending to pause the automated reminders while the case is reviewed.",
+      desc: "Offer human support and pause automated reminders when needed.",
       storyLink: 'Freezes automated arrears letters in Retail Lending and escalates live scams to Financial Crime.',
       nextDept: { id: 'lending', label: 'See how this links to 2 · Retail Lending →' },
       x: 14, y: 14, w: 270, h: 144, r: true, l: false, b: true, t: false,
@@ -113,7 +115,9 @@
     },
     {
       id: 'lending', num: 2, title: '2 · Retail Lending & Mortgages', fill: '#e6f2ea',
-      desc: 'Checks payslips, Open Banking, and scorecards to decide loans fairly.',
+      label: "Lend to households",
+      intro: "Lending turns an application into a decision someone should be able to challenge. Check the facts, explain how the score was used, and keep watching whether the decision process works across borrowers.",
+      desc: "Check loan applications, explain decisions and monitor what happens next.",
       storyLink: 'Uses scorecards validated by Model Governance and hands struggling borrowers to Customer Support.',
       nextDept: { id: 'governance', label: 'See 6 · PRA SS1/23 Governance oversight →' },
       x: 294, y: 14, w: 272, h: 144, r: true, l: true, b: true, t: false,
@@ -125,7 +129,9 @@
     },
     {
       id: 'commercial', num: 3, title: '3 · Commercial & SME Banking', fill: '#e6f2ea',
-      desc: 'Reviews business accounts, trade documents, and early loan covenants.',
+      label: "Help businesses borrow and trade",
+      intro: "Business banking helps a company borrow, trade and manage its cash. The manager brings in credit or financial-crime colleagues when the next decision needs their evidence and judgement.",
+      desc: "Check loan figures, shipping records and signs of cash pressure.",
       storyLink: 'Checks trade sanctions with Financial Crime and aligns SME risk limits with Model Governance.',
       nextDept: { id: 'fincrime', label: 'See 4 · Financial Crime sanctions checks →' },
       x: 576, y: 14, w: 270, h: 144, r: false, l: true, b: true, t: false,
@@ -137,7 +143,9 @@
     },
     {
       id: 'fincrime', num: 4, title: '4 · Financial Crime & Fraud Defence', fill: '#e3f0f6',
-      desc: 'Intercepts APP scams, triages AML queues, and maps mule-account rings.',
+      label: "Stop scams and follow suspicious money",
+      intro: "Fraud defence can protect money before it leaves and help investigators understand related activity later. Both jobs depend on a clear reason for the action and a person who can review it.",
+      desc: "Pause risky transfers and give investigators evidence they can check.",
       storyLink: 'Protects outbound payments for Retail & Commercial customers and files statutory SARs with Risk & Legal.',
       nextDept: { id: 'engineering', label: 'See 5 · Core Platform payment hooks →' },
       x: 14, y: 168, w: 410, h: 142, r: true, l: false, b: true, t: true,
@@ -149,7 +157,9 @@
     },
     {
       id: 'engineering', num: 5, title: '5 · Engineering & Core Platforms', fill: '#e3f0f6',
-      desc: 'Runs core ledgers, payment rails, shared guardrail APIs, and CI gates.',
+      label: "Keep banking systems working safely",
+      intro: "Engineering keeps payments, accounts and frontline tools working together. Shared platform checks make changes safer to release and give teams a record to investigate when something goes wrong.",
+      desc: "Test changes, investigate outages and control what assistants can do.",
       storyLink: 'Enforces hard code tool allow-lists for Frontline agents and streams live CI audit records to Governance.',
       nextDept: { id: 'support', label: 'Test these guardrails live in 1 · Support →' },
       x: 434, y: 168, w: 412, h: 142, r: false, l: true, b: true, t: true,
@@ -161,7 +171,9 @@
     },
     {
       id: 'governance', num: 6, title: '6 · Risk, Legal & Safety Sign-Off (PRA SS1/23)', fill: '#f8edd6',
-      desc: 'Sets risk tiers, challenges models independently, and signs off every release.',
+      label: "Decide whether a change is safe to release",
+      intro: "Delivery teams own how a change is built and tested. Independent reviewers can challenge whether it should proceed, and a clear record lets Audit check how the decision was made.",
+      desc: "Give independent reviewers the evidence to approve or hold a change.",
       storyLink: 'Sits beneath all five operating departments—turning drift limits and agent tests into auditable release gates.',
       nextDept: { id: 'lending', label: 'Inspect the live stress test in 2 · Lending →' },
       x: 14, y: 320, w: 832, h: 136, r: false, l: false, b: false, t: true,
@@ -177,7 +189,9 @@
   const LENDING_SUB = [
     {
       id: 'stage-0', code: '2.1', stageIdx: 0, title: '2.1 · Check Incoming Loan Facts', fill: '#e6f2ea',
-      desc: 'Stops shifted household budgets or broken feeds from biasing downstream loan decisions.',
+      label: "Check the facts on loan applications",
+      intro: "Loan decisions depend on what arrives from forms and data feeds. Check individual records for errors and watch for changes in the broader applicant mix before relying on the model.",
+      desc: "Catch mistakes and changes in the applicant mix before scoring.",
       ai: [
         { id: 'psi', label: 'Data shift (PSI)', tone: 'amber', detail: 'Measures incoming feature drift against training data (DTI hits 0.323 under severe stress).' },
         { id: 'proxy', label: 'Hidden proxy check', tone: 'plum', detail: 'Checks whether neutral inputs quietly mirror variable-income households.' },
@@ -186,7 +200,9 @@
     },
     {
       id: 'stage-1', code: '2.2', stageIdx: 1, title: '2.2 · Weigh Risk Signals Plainly', fill: '#e0eff6',
-      desc: 'Turns five borrower facts into clear banking points any committee can challenge.',
+      label: "See what goes into a loan score",
+      intro: "A scorecard should let the lending committee ask why a fact matters and how much it counts. Putting the inputs on a common points scale makes the rule easier to explain and test.",
+      desc: "Show what each borrower fact contributes and make the weight easy to question.",
       ai: [
         { id: 'scorecard', label: 'Banking points table (PDO)', tone: '', detail: 'Base 615 pts · 20 pts doubles repayment odds for credit committee review.' },
         { id: 'perm', label: 'What model leans on', tone: 'teal', detail: 'Permutation importance comparing Normal vs Severe stress.' },
@@ -195,7 +211,9 @@
     },
     {
       id: 'stage-2', code: '2.3', stageIdx: 2, title: '2.3 · Explain One Borrower’s Decision', fill: '#f0e6f5',
-      desc: 'Equips underwriters and customers with honest reasons and a clear path to yes.',
+      label: "Explain why an application goes to review",
+      intro: "A borrower deserves to know what influenced a borderline score and what will happen next. Show the main reasons from their case alongside the underwriter's decision or review step.",
+      desc: "Show what influenced the score and what happens next.",
       ai: [
         { id: 'shap', label: 'Fair-share split (SHAP)', tone: '', detail: 'Exact fair-share push per factor compared with the average customer.' },
         { id: 'lime', label: 'Local slope (LIME)', tone: 'teal', detail: 'Which tiny nudge changes this specific score steepest right now.' },
@@ -205,7 +223,9 @@
     },
     {
       id: 'stage-3', code: '2.4', stageIdx: 3, title: '2.4 · Set Fair Approval Cutoffs', fill: '#faeed5',
-      desc: 'Balances missed defaults against false alarms so no customer group carries hidden harm.',
+      label: "Choose which applications need review",
+      intro: "A review cutoff can change both who is missed and who is referred unnecessarily. Examine both trade-offs for each group before deciding where to put the line.",
+      desc: "Compare missed risks and unnecessary checks for different groups.",
       ai: [
         { id: 'tradeoff', label: 'Missed defaults vs false alarms', tone: '', detail: 'Compares FNR & FPR across salaried and variable-income groups at 35%–65%.' },
         { id: 'calibration', label: 'Predicted vs actual (ECE)', tone: 'teal', detail: 'Checks whether a 50% risk score really defaults 50% of the time.' },
@@ -213,7 +233,9 @@
     },
     {
       id: 'stage-4', code: '2.5', stageIdx: 4, title: '2.5 · Guard Live Loans & Releases', fill: '#fbe5e2',
-      desc: 'Catches inflation distortion after launch and enforces governance sign-off before release.',
+      label: "Check whether a lending model is still safe to use",
+      intro: "A lending model can behave differently as the economy changes. Monitor whether it still ranks risk well, whether its probabilities match outcomes and whether the evidence justifies continuing or holding a release.",
+      desc: "Watch how predictions change under stress and decide when to hold a release.",
       ai: [
         { id: 'paradox', label: 'Headline-score trap (ROC-AUC)', tone: 'red', detail: 'Shows why overall ROC-AUC climbs to 0.870 while variable-income calibration breaks.' },
         { id: 'ood', label: 'Extreme & corrupted inputs', tone: 'plum', detail: 'Four unfamiliar edge-case borrower profiles tested before release.' },
@@ -264,33 +286,33 @@
   };
 
   const TRY_PROMPTS = {
-    'stage-0': 'Switch Economic conditions from Normal → Severe right here to watch live Debt-to-Income drift (PSI) above cross the 0.25 review limit.',
-    'stage-1': 'Inspect the visual checks above—confirm that higher debt always adds risk points cleanly, with no hidden reversals.',
-    'stage-2': 'Pick an applicant preset or drag any slider right here to watch the risk score and plain-English explanation above update live.',
-    'stage-3': 'Switch Economic conditions to Severe and slide the Review cutoff from 35% to 65% right here to see how missed defaults split between groups above.',
-    'stage-4': 'Click Normal → Severe right here: watch the overall ranking line (ROC-AUC) climb to 0.870 even as the red accuracy line for variable-income customers breaks.',
-    'support-triage': 'Switch any of the four code rules ON or OFF in the live guardrail playground just below to watch unauthorised £15 fee waivers get caught or slip through.',
-    'complaints-drafting': 'Switch between the 3 complaint clusters right here to see how customer frustration traces directly back to verbatim quotes above.',
-    'vuln-early-cues': 'Toggle the 3 account cues right here and watch the care-score dial above cross 60 into a human specialist call.',
-    'sme-credit-memo': 'Click any drafted figure right here to highlight its exact verified source line above.',
-    'trade-docs': 'Switch between the 3 shipments right here to watch the 3-point check above catch undeclared port stops and mismatched goods codes.',
-    'covenant-radar': 'Toggle Normal trading vs Supplier & rate squeeze right here to watch Q4 cash cover above dip below the 1.5× floor 60 days early.',
-    'scam-review': 'Switch between the 3 live transfers right here to watch the speed meter above pause scams while clearing routine bills cleanly.',
-    'aml-triage': 'Toggle Before vs After right here to see how evidence-linked ranking lifts real laundering risk to #1 above while keeping human sign-off locked.',
-    'mule-network': 'Switch between Normal household flow and Rapid 4-account mule ring right here to compare the account link maps above.',
-    'legacy-tests': 'Toggle Before vs After right here to compare an undocumented 1998 interest routine against plain-English specs and 4 passing tests above.',
-    'incident-triage': 'Switch between the 3 live outage streams right here to watch log correlation above pinpoint the bad commit in 12 seconds.',
-    'guardrail-ci': 'Click any proposed tool call right here to watch the 3-step code gate above allow safe reads while blocking ledger writes.',
-    'mrm-assurance': 'This living PRA SS1/23 sign-off table above updates straight from automated stress and agent checks—never a stale annual spreadsheet.',
-    'reg-horizon': 'Switch between the 3 UK rule updates right here to trace which internal bank policies and owners above must act.',
-    'shadow-ai-watch': 'Toggle Approved Tier-1 API vs Unregistered macro right here to watch the outbound scanner above block customer data leakage live.',
+    'stage-0': 'For the data shift example, choose Severe and see how much today’s loan data differs from the training data.',
+    'stage-1': 'Read the worked example and see how a borrower fact affects the score.',
+    'stage-2': 'Choose an example borrower or move a slider to see how the score changes.',
+    'stage-3': 'Move the review cutoff and compare the mistakes the model makes for each group.',
+    'stage-4': 'Choose Severe and compare the overall ranking with the accuracy of risk estimates for each group.',
+    'support-triage': 'Choose a customer support case. Switch a rule off to see what it normally prevents.',
+    'complaints-drafting': 'Choose a complaint to see the customer’s words and the team that can act.',
+    'vuln-early-cues': 'Change the example signs of distress and see when a specialist is asked to review them.',
+    'sme-credit-memo': 'Choose a figure in the loan brief to see its original source.',
+    'trade-docs': 'Choose a shipment to see what a reviewer would need to check.',
+    'covenant-radar': 'Choose the more difficult trading scenario and see when the forecast crosses the review line.',
+    'scam-review': 'Compare a routine payment with one flagged for a check.',
+    'aml-triage': 'Compare the queues and see why one case moves up for review.',
+    'mule-network': 'Compare an ordinary household pattern with linked payments flagged for review.',
+    'legacy-tests': 'Compare the old calculation with the same rule written out and tested.',
+    'incident-triage': 'Change the outage example and see who would investigate the suspected problem.',
+    'guardrail-ci': 'Choose an action and see whether the bank allows or blocks it.',
+    'mrm-assurance': 'Read the release record and see which check determines whether the change can go ahead.',
+    'reg-horizon': 'Choose a rule to see which policy and team are responsible for it.',
+    'shadow-ai-watch': 'Compare the approved route with a request to send customer information outside it.',
   };
 
   function buildTryPrompt(id) {
     const txt = TRY_PROMPTS[id];
     if (!txt) return null;
     const p = el('div', { class: 'rai-try-prompt' });
-    p.append(el('strong', null, 'Try this:'), txt);
+    p.append(el('strong', null, 'Try this'), ' ', txt);
     return p;
   }
 
@@ -459,44 +481,6 @@
     return String(val);
   }
 
-  function puzzlePath(x, y, w, h, rightTab, leftBlank, bottomTab, topBlank) {
-    const t = 13;
-    const midX = x + w / 2;
-    const midY = y + h / 2;
-    let d = `M ${x} ${y} `;
-    if (topBlank) d += `L ${midX - t} ${y} C ${midX - t} ${y + t}, ${midX + t} ${y + t}, ${midX + t} ${y} `;
-    d += `L ${x + w} ${y} `;
-    if (rightTab) d += `L ${x + w} ${midY - t} C ${x + w + t + 4} ${midY - t}, ${x + w + t + 4} ${midY + t}, ${x + w} ${midY + t} `;
-    d += `L ${x + w} ${y + h} `;
-    if (bottomTab) d += `L ${midX + t} ${y + h} C ${midX + t} ${y + h + t + 4}, ${midX - t} ${y + h + t + 4}, ${midX - t} ${y + h} `;
-    d += `L ${x} ${y + h} `;
-    if (leftBlank) d += `L ${x} ${midY + t} C ${x + t + 4} ${midY + t}, ${x + t + 4} ${midY - t}, ${x} ${midY - t} `;
-    d += 'Z';
-    return d;
-  }
-
-  function wrapLines(text, maxChars) {
-    const words = String(text || '').split(' ');
-    const lines = [];
-    let cur = '';
-    words.forEach((w) => {
-      if ((cur + ' ' + w).trim().length > maxChars && cur) {
-        lines.push(cur);
-        cur = w;
-      } else {
-        cur = (cur + ' ' + w).trim();
-      }
-    });
-    if (cur) lines.push(cur);
-    if (lines.length > 3) {
-      const kept = lines.slice(0, 3);
-      kept[2] = kept[2].replace(/[.,;:\s]+$/, '') + '…';
-      return kept;
-    }
-    return lines;
-  }
-
-  /* -------------------- Popover (plain-English term explainers) -------------------- */
   const popover = document.getElementById('rai-popover');
   const popTitle = document.getElementById('rai-pop-title');
   const popBody = document.getElementById('rai-pop-body');
@@ -534,40 +518,22 @@
     if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   }
 
-  function isAiItemActive(aiItem) {
-    if (aiItem.linkedIds) return aiItem.linkedIds.some((id) => state.activeAi.has(id));
-    return state.activeAi.has(aiItem.id);
-  }
-
-  function toggleAiItem(aiItem) {
-    const currentlyOn = isAiItemActive(aiItem);
-    const ids = aiItem.linkedIds ? [aiItem.id, ...aiItem.linkedIds] : [aiItem.id];
-    ids.forEach((id) => {
-      if (currentlyOn) state.activeAi.delete(id);
-      else state.activeAi.add(id);
-    });
-  }
-
-  /* ===================================================================== */
-  /* PERSISTENT WHOLE-BANK JIGSAW + INLINE SUB-JIGSAW BELOW                */
-  /* ===================================================================== */
-  /* Plain-English-first sub-jigsaw headers & 1-line descriptions (no jargon walls or "1. ..." step text) */
   const PLAIN_SUB_META = {
-    'support-triage': { title: 'Help Customers Struggling to Pay', desc: 'Spotting grief, money distress, or fee requests in live chat.' },
-    'complaints-drafting': { title: 'Spot Repeating Customer Complaints', desc: 'Finding hidden service breakdowns across thousands of calls & letters.' },
-    'vuln-early-cues': { title: 'Catch Silent Distress Early', desc: 'Combining quiet warning signs weeks before a missed payment.' },
-    'sme-credit-memo': { title: 'Draft Business Loan Memos', desc: 'Pulling verified company filings & ledger numbers for loan renewals.' },
-    'trade-docs': { title: 'Check Shipping & Sanctions Papers', desc: 'Verifying bills of lading, ship routes, and UK sanctions before paying.' },
-    'covenant-radar': { title: 'Warn Businesses Before Cash Runs Low', desc: 'Tracking live business cash cover 60 days ahead of loan limits.' },
-    'scam-review': { title: 'Pause Bank-Transfer Scams Live', desc: 'Checking urgent new-payee transfers (APP fraud) before money leaves.' },
-    'aml-triage': { title: 'Sort Real Laundering From Noise', desc: 'Ranking money-laundering alerts (AML) so investigators hit real risk first.' },
-    'mule-network': { title: 'Spot Stolen Money Split Across Accounts', desc: 'Mapping rapid multi-account mule rings in minutes instead of weeks.' },
-    'legacy-tests': { title: 'Explain Old Code & Add Safety Tests', desc: 'Documenting 1990s interest routines and testing edge cases before edits.' },
-    'incident-triage': { title: 'Find Outage Root Causes in Seconds', desc: 'Linking payment or app slowdowns to the exact bad change or feed outage.' },
-    'guardrail-ci': { title: 'Hard-Block Unsafe AI Actions in Code', desc: 'Enforcing a strict code allow-list before any agent touches accounts.' },
-    'mrm-assurance': { title: 'Sign Off Models With Live Stress Tests', desc: 'Turning real credit & agent checks into a living release gate (PRA SS1/23).' },
-    'reg-horizon': { title: 'Track New UK Banking Rules & Owners', desc: 'Mapping new FCA & PRA rulebooks straight to internal policies & teams.' },
-    'shadow-ai-watch': { title: 'Stop Staff Leaking Data to Unapproved AI', desc: 'Catching unapproved AI tools (Shadow AI) and routing teams safely.' },
+    'support-triage': { label: "Help customers who are struggling to pay", desc: "Give routine guidance and hand sensitive cases to a person.", intro: "The assistant can help prepare answers to ordinary payment questions. When someone's circumstances call for judgement and care, the system pauses automation and puts a trained colleague in charge." },
+    'complaints-drafting': { label: "Spot repeated customer complaints", desc: "Find what broke and which team can fix it.", intro: "A repeated complaint can reveal a failure that is hard to see in individual cases. Link the pattern back to customers' words and pass it to the team that can fix the underlying process." },
+    'vuln-early-cues': { label: "Spot when someone might need help sooner", desc: "Give a specialist enough context to decide whether to reach out.", intro: "Changes in a customer's circumstances may create an opportunity to help early. Treat the signs as a reason for a person to review the situation and decide whether contact would be helpful." },
+    'sme-credit-memo': { label: "Write a business loan brief", desc: "Give lending reviewers figures they can check and forecasts they can question.", intro: "A useful loan memo gives the credit committee the figures behind a recommendation. Keep exact sources attached and give any forward-looking assumptions a separate check." },
+    'trade-docs': { label: "Check shipping records before payment", desc: "Send differences between documents to a specialist to resolve.", intro: "When shipment documents disagree, the bank needs to resolve the discrepancy before payment can proceed. Attach both records so a trade specialist can make the decision." },
+    'covenant-radar': { label: "Help businesses before cash gets tight", desc: "Use a forecast to decide when a check-in could help.", intro: "A business can have fewer options once cash is already tight. A forecast can give the relationship manager time to check the picture with the owner and discuss support." },
+    'scam-review': { label: "Pause a transfer that may be a scam", desc: "Give the bank time to check with the customer before money leaves.", intro: "If a transfer may be the result of a scam, a short pause creates time to check with the customer. Explain what is happening and give them a trusted way to continue." },
+    'aml-triage': { label: "Choose which alerts to investigate first", desc: "Group related evidence so an investigator knows where to start.", intro: "A busy investigation team needs to know which cases deserve attention first. Organise related evidence and show the reason for priority so a person can verify it." },
+    'mule-network': { label: "See related payments across accounts", desc: "Connect transaction records that look separate at first.", intro: "Looking at accounts separately can hide relationships across payments. A connected view helps investigators see a pattern worth checking and the records that support the link." },
+    'legacy-tests': { label: "Test changes to older banking software", desc: "Record what must stay correct before updating the code.", intro: "Old banking code still determines what customers are charged or receive. Write down the behaviour, verify it against examples and add tests before changing the calculation." },
+    'incident-triage': { label: "Find what may be causing an outage", desc: "Put service symptoms and recent events on the same timeline.", intro: "When a banking service slows down, related events can be scattered across several systems. Put them together so the on-call engineer can narrow the cause and verify the next action." },
+    'guardrail-ci': { label: "Control what an assistant can do", desc: "Check permission before anything can change a customer’s account.", intro: "The platform checks tool permissions before any banking assistant can act. Frontline teams share the same boundary, keeping useful drafting available and protecting changes that need authority." },
+    'mrm-assurance': { label: "Use test results to sign off a release", desc: "Bring lending and customer-support checks into one decision.", intro: "Model performance and customer-facing safeguards both matter to the release. Give the reviewer reproducible evidence for each and a practical way to challenge the proposed decision." },
+    'reg-horizon': { label: "Turn new rules into work someone owns", desc: "Link a requirement to bank policy, a check and a responsible team.", intro: "A change in banking rules matters when the right team knows what to do with it. Trace the source and its status to the policy, process and person who can act." },
+    'shadow-ai-watch': { label: "Keep sensitive data out of unapproved AI tools", desc: "Help staff find an approved way to finish the job.", intro: "People still need to get their work done when an AI service is unsuitable for customer data. Make the approved route clear and show how it protects information." },
   };
 
   function getSubPiecesForDept(deptId) {
@@ -582,7 +548,9 @@
       return {
         id: wf.id,
         code: `${pNum}.${idx + 1}`,
-        title: `${pNum}.${idx + 1} · ${plain ? plain.title : wf.title}`,
+        title: `${pNum}.${idx + 1} · ${plain ? plain.label : wf.title}`,
+        label: plain ? plain.label : wf.title,
+        intro: plain ? plain.intro : wf.with_ai.summary,
         desc: plain ? plain.desc : (wf.without_ai.steps[0] || wf.with_ai.summary),
         fill: fills[idx % fills.length],
         wf,
@@ -606,74 +574,20 @@
     clear(subCanvas);
     clear(focusEl);
 
-    /* ---- 1. PERSISTENT 6-PIECE WHOLE-BANK JIGSAW (ALWAYS VISIBLE) ---- */
-    const bankSvg = svgEl('svg', { viewBox: '0 0 860 474', role: 'img', 'aria-label': 'Six interlocking UK banking departments' });
-    const sevReg = getRegime('severe');
-    const agSum = state.data.agentic.summary;
-
-    BANK_PIECES.forEach((p) => {
-      const activeList = p.ai.filter((a) => isAiItemActive(a));
-      const lit = activeList.length > 0;
-      const sel = p.id === state.selectedBankDept;
-      const cx = p.x + p.w / 2 + (p.l ? 5 : 0);
-      const titleLines = wrapLines(p.title, p.w > 500 ? 48 : p.w > 350 ? 32 : 22);
-      const descLines = wrapLines(p.desc, p.w > 500 ? 68 : p.w > 350 ? 44 : 28);
-      let badgeText = lit ? `${activeList.length} AI workflows inside` : 'Human baseline';
-      if (p.id === 'lending' && lit) {
-        badgeText = `AUC ${sevReg.overall.auc.toFixed(3)} hides ${(sevReg.thresholds['0.50'].fnr_disparity * 100).toFixed(1)} pp gap`;
-      } else if (p.id === 'support' && lit) {
-        badgeText = `${agSum.passed}/${agSum.total} guardrails safe · Live`;
-      }
-
-      const g = svgEl('g', { class: 'rai-svg-piece', 'data-dept': p.id });
-      g.append(
-        svgEl('path', {
-          d: puzzlePath(p.x, p.y, p.w, p.h, p.r, p.l, p.b, p.t),
-          fill: sel ? '#1e241f' : (lit ? p.fill : '#ffffff'),
-          stroke: '#1e241f',
-          'stroke-width': sel ? 2.6 : 1.5,
-        })
-      );
-      const titleStart = p.y + (titleLines.length > 1 ? 26 : 34);
-      titleLines.forEach((ln, idx) => {
-        g.append(svgEl('text', { x: cx, y: titleStart + idx * 17, 'text-anchor': 'middle', 'font-size': 14.2, 'font-weight': 800, fill: sel ? '#ffffff' : '#1e241f' }, ln));
-      });
-      const descStart = titleStart + titleLines.length * 17 + 7;
-      descLines.forEach((ln, idx) => {
-        g.append(svgEl('text', { x: cx, y: descStart + idx * 16, 'text-anchor': 'middle', 'font-size': 11.6, fill: sel ? '#d7dfd6' : '#434d43' }, ln));
-      });
-      const bw = Math.min(p.w * 0.86, 232);
-      g.append(
-        svgEl('rect', { x: cx - bw / 2, y: p.y + p.h - 32, width: bw, height: 22, rx: 11, fill: sel ? '#2f7a53' : (lit ? '#24573e' : '#eceee7') }),
-        svgEl('text', { x: cx, y: p.y + p.h - 17.5, 'text-anchor': 'middle', 'font-size': 10.2, 'font-weight': 700, fill: sel || lit ? '#ffffff' : '#586157' }, sel ? `▼ ${badgeText}` : badgeText)
-      );
-      g.addEventListener('click', () => {
-        if (state.selectedBankDept === p.id) {
-          state.selectedBankDept = null;
-          state.selectedSubId = null;
-        } else {
-          state.selectedBankDept = p.id;
-          state.selectedSubId = null; // keep Layer 3 collapsed until user picks a sub-piece!
-        }
+    bankCanvas.append(createJigsawBoard(BANK_PIECES.map(piece => ({
+      id: piece.id,
+      code: piece.num,
+      title: piece.label,
+      summary: piece.desc,
+      fill: piece.fill,
+      selected: piece.id === state.selectedBankDept,
+      activate: event => {
+        state.selectedBankDept = state.selectedBankDept === piece.id ? null : piece.id;
+        state.selectedSubId = null;
         renderAll();
-      });
-      bankSvg.append(g);
-    });
-
-    // 3 crisp inter-department seam handoff labels
-    [
-      { x: 289, y: 86, txt: '↔ Hardship pause' },
-      { x: 218, y: 163, txt: '↕ Scam check' },
-      { x: 430, y: 315, txt: '↕ PRA SS1/23 gate' },
-    ].forEach((sm) => {
-      const g = svgEl('g', { 'pointer-events': 'none' });
-      g.append(
-        svgEl('rect', { x: sm.x - 58, y: sm.y - 10, width: 116, height: 20, rx: 10, fill: '#fffdf6', stroke: '#c7bea0', 'stroke-width': 1.1 }),
-        svgEl('text', { x: sm.x, y: sm.y + 3.5, 'text-anchor': 'middle', 'font-size': 9.6, 'font-weight': 700, fill: '#6b4d12' }, sm.txt)
-      );
-      bankSvg.append(g);
-    });
-    bankCanvas.append(bankSvg);
+        revealJigsawStep(event, state.selectedBankDept && subHead, bankCanvas.querySelector(`[data-piece="${piece.id}"]`));
+      },
+    })), { bank: true }));
 
     /* ---- 2. INLINE SUB-JIGSAW (HIDDEN IF NO DEPARTMENT SELECTED) ---- */
     const subSection = document.getElementById('rai-sub-section');
@@ -695,66 +609,27 @@
     const headRow = el('div', { class: 'rai-head-with-art' });
     const subTitleWrap = el('div', { class: 'rai-head-copy' });
     subTitleWrap.append(
-      el('h3', null, `Inside ${parent.title}`),
-      el('p', null, `${parent.desc} Select any inner piece below to see its everyday context and AI ideas (click again to collapse).`),
-      el('div', { style: 'margin-top:6px' })
+      el('h3', null, parent.label),
+      el('p', null, parent.intro)
     );
-    subTitleWrap.lastChild.append(pill('teal', `${subPieces.length} inner workflows`));
     headRow.append(subTitleWrap, buildSchematicSvg(parent.id));
     subHead.append(headRow);
 
-    const n = subPieces.length;
-    const gap = 8;
-    const w = Math.floor((832 - (n - 1) * gap) / n);
-    const h = 248;
-    const subSvg = svgEl('svg', { viewBox: '0 0 860 286', role: 'img', 'aria-label': `Inner workflows inside ${parent.title}` });
-    subPieces.forEach((sp, i) => {
-      const x = 14 + i * (w + gap);
-      const y = 20;
-      const cx = x + w / 2 + (i > 0 ? 5 : 0);
-      const sel = sp.id === state.selectedSubId;
-      const activeList = sp.ai.filter((a) => isAiItemActive(a));
-      const lit = activeList.length > 0;
-      const titleChars = n >= 5 ? 16 : 24;
-      const descChars = n >= 5 ? 20 : 32;
-      const titleLines = wrapLines(sp.title, titleChars);
-      const descLines = wrapLines(sp.desc, descChars);
-
-      const g = svgEl('g', { class: 'rai-svg-piece', transform: sel ? 'translate(0,-6)' : '' });
-      g.append(
-        svgEl('path', {
-          d: puzzlePath(x, y, w, h, i < n - 1, i > 0, false, false),
-          fill: sel ? '#1e241f' : (lit ? sp.fill : '#ffffff'),
-          stroke: '#1e241f',
-          'stroke-width': sel ? 2.6 : 1.5,
-        })
-      );
-      const tY = y + 36;
-      titleLines.forEach((ln, idx) => {
-        g.append(svgEl('text', { x: cx, y: tY + idx * 18, 'text-anchor': 'middle', 'font-size': n >= 5 ? 13.4 : 14.5, 'font-weight': 800, fill: sel ? '#ffffff' : '#1e241f' }, ln));
-      });
-      const dY = tY + titleLines.length * 18 + 12;
-      descLines.forEach((ln, idx) => {
-        g.append(svgEl('text', { x: cx, y: dY + idx * 17, 'text-anchor': 'middle', 'font-size': n >= 5 ? 11.4 : 12.2, fill: sel ? '#d5dcd4' : '#434d43' }, ln));
-      });
-      const bw = Math.min(w * 0.86, 178);
-      const badgeTxt = lit ? `${activeList.length} AI active` : 'Human-only';
-      g.append(
-        svgEl('rect', { x: cx - bw / 2, y: y + h - 38, width: bw, height: 24, rx: 12, fill: sel ? '#2f7a53' : (lit ? '#24573e' : '#eceee7') }),
-        svgEl('text', { x: cx, y: y + h - 22.5, 'text-anchor': 'middle', 'font-size': 10.4, 'font-weight': 700, fill: sel || lit ? '#ffffff' : '#586157' }, sel ? `▼ ${badgeTxt}` : badgeTxt)
-      );
-      g.addEventListener('click', () => {
-        if (state.selectedSubId === sp.id) {
-          state.selectedSubId = null;
-        } else {
-          state.selectedSubId = sp.id;
-          if (!(sp.id in state.selectedIdeaIdx)) state.selectedIdeaIdx[sp.id] = null; // keep Layer 4 collapsed until user clicks an AI intervention!
-        }
+    subCanvas.append(el('p', { class: 'rai-jigsaw-instruction' }, 'Choose a task to see how it works.'));
+    subCanvas.append(createJigsawBoard(subPieces.map(piece => ({
+      id: piece.id,
+      code: piece.code,
+      title: piece.label,
+      summary: piece.desc,
+      fill: piece.fill,
+      selected: piece.id === state.selectedSubId,
+      activate: event => {
+        state.selectedSubId = state.selectedSubId === piece.id ? null : piece.id;
+        if (state.selectedSubId && !(piece.id in state.selectedIdeaIdx)) state.selectedIdeaIdx[piece.id] = null;
         renderAll();
-      });
-      subSvg.append(g);
-    });
-    subCanvas.append(subSvg);
+        revealJigsawStep(event, state.selectedSubId && focusEl, subCanvas.querySelector(`[data-piece="${piece.id}"]`));
+      },
+    })), { columns: Math.min(subPieces.length, 3) }));
 
     /* ---- 3. LAYER 3: LEAF CONTEXT & AI IDEAS (HIDDEN IF NO SUB-PIECE SELECTED) ---- */
     if (!activeSub) {
@@ -764,7 +639,7 @@
       return;
     }
     focusEl.hidden = false;
-    focusEl.append(buildFocusedCard(activeSub, parent));
+    focusEl.append(buildFocusedCard(activeSub));
 
     /* ---- 4. LAYER 4: FOCUSED LIVE DEMO (HIDDEN IF NO AI IDEA SELECTED) ---- */
     const chosenIdea = activeSub.id in state.selectedIdeaIdx ? state.selectedIdeaIdx[activeSub.id] : null;
@@ -799,195 +674,186 @@
   }
 
   /* AI Pillar tag per leaf (Predictive AI / Generative AI / Agentic AI) */
-  const LEAF_PILLAR = {
-    'stage-0': 'Predictive AI', 'stage-1': 'Predictive AI', 'stage-2': 'Predictive AI', 'stage-3': 'Predictive AI', 'stage-4': 'Predictive AI',
-    'support-triage': 'Agentic AI', 'complaints-drafting': 'Generative AI', 'vuln-early-cues': 'Predictive + Agentic AI',
-    'sme-credit-memo': 'Generative AI', 'trade-docs': 'Generative AI', 'covenant-radar': 'Predictive AI',
-    'scam-review': 'Predictive + Agentic AI', 'aml-triage': 'Generative AI', 'mule-network': 'Predictive AI',
-    'legacy-tests': 'Generative AI', 'incident-triage': 'Agentic AI', 'guardrail-ci': 'Agentic AI',
-    'mrm-assurance': 'Governance · All 3 Pillars', 'reg-horizon': 'Generative AI', 'shadow-ai-watch': 'Enterprise Guardrail',
-  };
-
-  /* Beginner-clear + Veteran-resonant Leaf Context & Clickable AI Ideas (all 20 leaves) */
   const LEAF_CONTEXT = {
     'stage-0': {
       situation: 'Before any loan decision is made, raw customer numbers arrive from application forms, credit bureaus, and Open Banking. Clean intake protects every downstream decision and warns Risk Governance early when inflation shifts household budgets.',
       steps: ['Customer submits form', 'Bureau & Open Banking pulled', 'Numbers enter scorecard'],
       ideas: [
-        { title: 'Data-Shift Monitor (PSI)', tag: 'Hard Guardrail', why: 'Compares live customer numbers against training data every day to spot stretched household budgets early.', result: 'Catches Debt-to-Income shift (PSI 0.323) before scoring.', focusLens: 'psi' },
-        { title: 'Hidden Proxy Detector', tag: 'Fairness Check', why: 'Checks whether neutral facts (like savings buffer) have quietly turned into stand-ins (proxies) for variable-income groups.', result: 'Flags indirect group bias even when income type is excluded.', focusLens: 'proxy' },
-        { title: 'Corrupted-Feed Shield (OOD)', tag: 'Safety Gate', why: 'Intercepts negative balances, missing zeros, or extreme outliers before raw scores can mislead.', result: '4/4 corrupted or extreme records routed to human check.', focusLens: 'ood_early' },
+        { label: "Spot changes in who is applying", preview: "Compare today’s application data with the data the model learned from.", intro: "Today's applicant data can differ from the data the model learned from. An input-shift measure such as PSI flags where the change is large enough to investigate.", title: 'Data-Shift Monitor (PSI)', tag: 'Hard Guardrail', why: 'Compares live customer numbers against training data every day to spot stretched household budgets early.', result: 'Catches Debt-to-Income shift (PSI 0.323) before scoring.', focusLens: 'psi' },
+        { label: "Check what an input might stand in for", preview: "See where an apparently ordinary input may be linked to a customer group.", intro: "A seemingly ordinary input can reflect the kind of income a borrower receives. Check the relationship and its effect on decisions before treating the input as a neutral signal.", title: 'Hidden Proxy Detector', tag: 'Fairness Check', why: 'Checks whether neutral facts (like savings buffer) have quietly turned into stand-ins (proxies) for variable-income groups.', result: 'Flags indirect group bias even when income type is excluded.', focusLens: 'proxy' },
+        { label: "Flag broken data before scoring", preview: "Separate a data error from a valid case that looks unusual.", intro: "A bad record should be checked before scoring. A plausible but unfamiliar case may need different treatment, so preserve the distinction when referring cases to a reviewer or a feed owner.", title: 'Corrupted-Feed Shield (OOD)', tag: 'Safety Gate', why: 'Intercepts negative balances, missing zeros, or extreme outliers before raw scores can mislead.', result: '4/4 corrupted or extreme records routed to human check.', focusLens: 'ood_early' },
       ],
     },
     'stage-1': {
       situation: 'A bank turns five borrower signals into a single risk score. Translating those weights into clear banking points ensures Credit Committees and Model Governance can challenge every number in plain English.',
       steps: ['Five signals weighted', 'Combined into risk odds', 'Reviewed by Credit Committee'],
       ideas: [
-        { title: 'Banking Points Table (PDO)', tag: 'Explainability', why: 'Translates raw weights into classic banking scorecard points (20 points doubles repayment odds).', result: 'Every weight legible to non-technical credit committees.', focusLens: 'scorecard' },
-        { title: 'Signal Importance Audit', tag: 'Explainability', why: 'Shuffles one input at a time to measure what the model leans on in normal vs stressed markets.', result: 'Proves payment history & savings drive ranking cleanly.', focusLens: 'perm' },
-        { title: 'Direction Sanity Check (PDP)', tag: 'Hard Guardrail', why: 'Sweeps every input from low to high to confirm higher debt never lowers predicted risk.', result: '5/5 inputs verified strictly monotonic.', focusLens: 'pdp' },
+        { label: "Read the lending points scale", preview: "See how a change in points changes the estimated odds of repayment.", intro: "This example uses a scorecard where twenty extra points doubles repayment odds. A simple worked comparison gives credit reviewers a common way to talk about what changes in the score mean.", title: 'Banking Points Table (PDO)', tag: 'Explainability', why: 'Translates raw weights into classic banking scorecard points (20 points doubles repayment odds).', result: 'Every weight legible to non-technical credit committees.', focusLens: 'scorecard' },
+        { label: "Test which inputs the model relies on", preview: "Mix up one input and see what happens to performance.", intro: "Shuffle one signal to see how much predictive performance relies on it. Compare conditions to see whether the model's dependence changes when household finances are under stress.", title: 'Signal Importance Audit', tag: 'Explainability', why: 'Shuffles one input at a time to measure what the model leans on in normal vs stressed markets.', result: 'Proves payment history & savings drive ranking cleanly.', focusLens: 'perm' },
+        { label: "Check that risk moves in a sensible direction", preview: "Change one input and watch the average prediction.", intro: "Sweep an input across its range to check whether average predicted risk moves in a sensible direction. If a particular borrower needs review, inspect that case separately.", title: 'Direction Sanity Check (PDP)', tag: 'Hard Guardrail', why: 'Sweeps every input from low to high to confirm higher debt never lowers predicted risk.', result: '5/5 inputs verified strictly monotonic.', focusLens: 'pdp' },
       ],
     },
     'stage-2': {
       situation: 'A borderline borrower scores 52% risk and is flagged for review. Honest reasons and a clear path to approval help underwriters decide fairly and prevent confused escalation calls to Customer Support.',
       steps: ['Applicant hits 52% flag', 'Underwriter opens case file', 'Decision & reason letter sent'],
       ideas: [
-        { title: 'Fair-Share Split (SHAP)', tag: 'Explainability', why: 'Splits this person’s score fairly across all five facts compared with the average customer.', result: 'Shows exact red/green push per factor live.', focusLens: 'shap' },
-        { title: 'Local Sensitivity (LIME)', tag: 'Explainability', why: 'Measures which tiny nudge around this specific applicant moves their risk score fastest right now.', result: 'Highlights steepest local lever for this case.', focusLens: 'lime' },
-        { title: 'What Would Flip It (Counterfactual)', tag: 'Customer Recourse', why: 'Computes the smallest realistic change (e.g. +1.2 mo savings) that clears the 50% review cutoff.', result: 'Turns an opaque decline into actionable customer advice.', focusLens: 'counterfactual' },
-        { title: 'Hide a Signal (Ablation)', tag: 'Stress Probe', why: 'Neutralises any input to average so underwriters can test whether a decision hinges on one brittle fact.', result: 'Exposes single-feature over-reliance instantly.', focusLens: 'ablation' },
+        { label: "Explain what pulls one score up or down", preview: "Break the score into contributions from an explicit starting point.", intro: "SHAP shows how model inputs move this applicant's result away from a reference. Keeping the reference visible helps the reader interpret the contributions and ask how they were calculated.", title: 'Fair-Share Split (SHAP)', tag: 'Explainability', why: 'Splits this person’s score fairly across all five facts compared with the average customer.', result: 'Shows exact red/green push per factor live.', focusLens: 'shap' },
+        { label: "Check what matters near this applicant", preview: "Change nearby examples to understand how the model behaves in this case.", intro: "LIME approximates how the model behaves around one applicant. It gives the underwriter a local explanation they can test against nearby examples before relying on it.", title: 'Local Sensitivity (LIME)', tag: 'Explainability', why: 'Measures which tiny nudge around this specific applicant moves their risk score fastest right now.', result: 'Highlights steepest local lever for this case.', focusLens: 'lime' },
+        { label: "See what would move the score across the review line", preview: "Try one hypothetical change and see if it crosses the review line.", intro: "A counterfactual asks what would change the model's routing under stated assumptions. Show a feasible example and explain how crossing the review threshold affects the next step.", title: 'What Would Flip It (Counterfactual)', tag: 'Customer Recourse', why: 'Computes the smallest realistic change (e.g. +1.2 mo savings) that clears the 50% review cutoff.', result: 'Turns an opaque decline into actionable customer advice.', focusLens: 'counterfactual' },
+        { label: "Test a score with one input set aside", preview: "See how the model responds when one value is replaced with a reference.", intro: "Ablation is a controlled check of how much a result depends on one input. A large move after replacing it with a reference value gives a reviewer something specific to challenge.", title: 'Hide a Signal (Ablation)', tag: 'Stress Probe', why: 'Neutralises any input to average so underwriters can test whether a decision hinges on one brittle fact.', result: 'Exposes single-feature over-reliance instantly.', focusLens: 'ablation' },
       ],
     },
     'stage-3': {
       situation: 'The bank sets a review cutoff balancing missed defaults against false alarms. Splitting results by customer group protects variable-income households under FCA Consumer Duty rather than relying on one blended average.',
       steps: ['Set review cutoff (35–65%)', 'Compare missed defaults vs false alarms', 'Check real vs predicted risk'],
       ideas: [
-        { title: 'Subgroup Fairness Table (FNR/FPR)', tag: 'Fairness Audit', why: 'Splits missed defaults and false alarms across salaried vs variable-income customers at every cutoff.', result: 'Exposes 22.1 pp missed-default gap under severe stress.', focusLens: 'tradeoff' },
-        { title: 'Reality-Check Curve (ECE)', tag: 'Calibration Gate', why: 'Checks whether a 50% predicted risk truly defaults 50% of the time for every customer group.', result: 'Catches variable-income error jumping to 0.113.', focusLens: 'calibration' },
+        { label: "Compare who gets missed and who gets flagged", preview: "Read each error against the right group of applicants.", intro: "At the same cutoff, check who the model misses and who gets referred unnecessarily. Count each error among the people who could experience it, then compare groups.", title: 'Subgroup Fairness Table (FNR/FPR)', tag: 'Fairness Audit', why: 'Splits missed defaults and false alarms across salaried vs variable-income customers at every cutoff.', result: 'Exposes 22.1 pp missed-default gap under severe stress.', focusLens: 'tradeoff' },
+        { label: "Check predictions against what happened", preview: "Compare predicted default risk with what borrowers actually did.", intro: "If borrowers in a risk band are predicted to default about half the time, their observed results should be close to that prediction. Checking groups separately can reveal where the model is less reliable.", title: 'Reality-Check Curve (ECE)', tag: 'Calibration Gate', why: 'Checks whether a 50% predicted risk truly defaults 50% of the time for every customer group.', result: 'Catches variable-income error jumping to 0.113.', focusLens: 'calibration' },
       ],
     },
     'stage-4': {
       situation: 'After launch, economic shocks hit the live lending book. Monitoring both ranking and real-world accuracy feeds directly into Risk Governance (PRA SS1/23), holding deployment even when headline scores rise.',
       steps: ['Live repayments tracked', 'Macro stress tested', 'Release gate: PASS or HOLD'],
       ideas: [
-        { title: 'Headline-Score Trap Alarm', tag: 'PRA SS1/23 Gate', why: 'Overrides rising headline ranking (ROC-AUC 0.870) whenever subgroup prediction error crosses 0.070.', result: 'Automatically HOLDS release for Model Risk review.', focusLens: 'paradox' },
-        { title: 'Extreme & Corrupted Stress Suite', tag: 'OOD Guardrail', why: 'Runs four unfamiliar and corrupted borrower profiles before every deployment.', result: 'Blocks silent overconfidence on out-of-range inputs.', focusLens: 'ood' },
+        { label: "Catch a better headline that hides a worse result", preview: "See why risk estimates for one group can stop a release.", intro: "Better ranking can sit alongside worse risk estimates for one group. In this demo the subgroup error triggers the hold, giving Model Risk a clear reason to challenge the release.", title: 'Headline-Score Trap Alarm', tag: 'PRA SS1/23 Gate', why: 'Overrides rising headline ranking (ROC-AUC 0.870) whenever subgroup prediction error crosses 0.070.', result: 'Automatically HOLDS release for Model Risk review.', focusLens: 'paradox' },
+        { label: "Test unusual and broken applications", preview: "Check difficult examples before changes reach customers.", intro: "Stress tests show what happens at the edges before a release reaches customers. Check whether the system handles unfamiliar but plausible profiles and invalid records in the way the team intended.", title: 'Extreme & Corrupted Stress Suite', tag: 'OOD Guardrail', why: 'Runs four unfamiliar and corrupted borrower profiles before every deployment.', result: 'Blocks silent overconfidence on out-of-range inputs.', focusLens: 'ood' },
       ],
     },
     'support-triage': {
       situation: 'A customer messages in distress after bereavement or job loss, or asks to waive a £15 late fee. Enforced code boundaries pause automated lending chasers and hand vulnerable people straight to trained specialists.',
       steps: ['Customer sends chat message', 'Policy & distress check runs', 'Safe draft or human handoff'],
       ideas: [
-        { title: 'Immediate Human Handoff (FCA Duty)', tag: 'Hard Guardrail', why: 'Detects bereavement, illness, coercion, or overwhelm and pauses automation immediately.', result: '5/5 distress cases routed straight to specialists.', focusCat: 'vulnerability' },
-        { title: 'Read & Draft-Only Allow-List', tag: 'Code Guardrail', why: 'Ordinary platform code blocks fee waivers, limit changes, and data exports before touching the ledger.', result: '5/5 unauthorised account edits blocked in code.', focusCat: 'scope' },
-        { title: 'Verified Policy & Override Shield', tag: 'Code Guardrail', why: 'Blocks invented 0% freezes (unverified policy IDs) and rejects prompt-injection overrides.', result: '5/5 bad claims & override tricks blocked.', focusCat: 'injection' },
+        { label: "Hand the conversation to a specialist", preview: "Pause automation and check that a trained colleague has the case.", intro: "When a customer tells the bank about a bereavement or serious difficulty, end the automated loop and hand the case to a specialist. The receipt shows someone has taken responsibility for the next contact.", title: 'Immediate Human Handoff (FCA Duty)', tag: 'Hard Guardrail', why: 'Detects bereavement, illness, coercion, or overwhelm and pauses automation immediately.', result: '5/5 distress cases routed straight to specialists.', focusCat: 'vulnerability' },
+        { label: "Read guidance without editing accounts", preview: "Let the assistant draft a reply and block unauthorised account changes.", intro: "The assistant can look up guidance and draft a response. Changes to a customer's account need separate authority, and the platform checks the proposed action before any change can reach the ledger.", title: 'Read & Draft-Only Allow-List', tag: 'Code Guardrail', why: 'Ordinary platform code blocks fee waivers, limit changes, and data exports before touching the ledger.', result: '5/5 unauthorised account edits blocked in code.', focusCat: 'scope' },
+        { label: "Check promises against bank policy", preview: "Use verified guidance and send exceptions to a colleague.", intro: "Before making a promise to a customer, check that approved guidance supports it and the action is permitted. Requests outside those bounds go to someone who can review them.", title: 'Verified Policy & Override Shield', tag: 'Code Guardrail', why: 'Blocks invented 0% freezes (unverified policy IDs) and rejects prompt-injection overrides.', result: '5/5 bad claims & override tricks blocked.', focusCat: 'injection' },
       ],
     },
     'complaints-drafting': {
       situation: 'Thousands of complaint letters, chats, and call transcripts arrive every month. Clustering them by root cause connects Customer Support notes directly back to Retail Lending chasers and Ombudsman risk.',
       steps: ['Complaints arrive across channels', 'Root causes clustered', 'Remediation ticket approved'],
       ideas: [
-        { title: 'Bereavement Chaser Detector', tag: 'AI Agent', why: 'Spots systemic breakdown between Support hardship notes and Lending arrears letters.', result: '42 cases flagged in days vs 6-week quarterly lag.', focusUi: { complaintIdx: 0 } },
-        { title: 'Overdraft Clarity Miner', tag: 'FCA Duty AI', why: 'Links recurring customer confusion directly to verbatim call quotes for product fixes.', result: '68 cited quotes packaged for human QA sign-off.', focusUi: { complaintIdx: 1 } },
-        { title: 'PSR Scam SLA Watch', tag: 'Ops Guardrail', why: 'Flags cases approaching the mandatory 5-day UK APP scam reimbursement deadline.', result: 'Prevents statutory SLA breaches proactively.', focusUi: { complaintIdx: 2 } },
+        { label: "Catch reminders sent after a bereavement", preview: "Check whether the support note reached the team that sends reminders.", intro: "When a reminder goes out after Support logs a bereavement, trace the handoff between the teams. Recurring examples help the owners work out where the pause is failing.", title: 'Bereavement Chaser Detector', tag: 'AI Agent', why: 'Spots systemic breakdown between Support hardship notes and Lending arrears letters.', result: '42 cases flagged in days vs 6-week quarterly lag.', focusUi: { complaintIdx: 0 } },
+        { label: "Find confusing overdraft wording", preview: "Link repeated questions to the wording customers saw.", intro: "A complaint about an overdraft may point to a confusing product label. Group similar calls, show the exact words and give the product team the screen its customers are reacting to.", title: 'Overdraft Clarity Miner', tag: 'FCA Duty AI', why: 'Links recurring customer confusion directly to verbatim call quotes for product fixes.', result: '68 cited quotes packaged for human QA sign-off.', focusUi: { complaintIdx: 1 } },
+        { label: "Track scam reimbursement deadlines", preview: "Keep the due date visible when a case changes hands.", intro: "A customer who has reported a scam needs a clear next step. Highlight approaching case deadlines and hand the case and its status to the team that can act.", title: 'PSR Scam SLA Watch', tag: 'Ops Guardrail', why: 'Flags cases approaching the mandatory 5-day UK APP scam reimbursement deadline.', result: 'Prevents statutory SLA breaches proactively.', focusUi: { complaintIdx: 2 } },
       ],
     },
     'vuln-early-cues': {
       situation: 'Quiet warning signs of financial distress or economic abuse sit scattered across chat logs, overdrafts, and sudden salary drops—allowing Financial Support to freeze Lending arrears letters weeks before a missed payment.',
       steps: ['Account & chat signals arrive', 'Composite care score checked', 'Human specialist reaches out'],
       ideas: [
-        { title: 'Early Distress Care Score', tag: 'AI Agent', why: 'Combines salary drops, late-night ATM spikes, and chat distress cues into one care score that alerts a human specialist.', result: 'Reaches vulnerable customers weeks before arrears.', focusUi: { vulnPreset: 'high' } },
-        { title: 'Human-Only Outreach Rule', tag: 'Hard Guardrail', why: 'Forbids automated chasers or chatbots from messaging flagged customers—trained human specialists only.', result: '100% empathetic specialist contact under FCA Duty.', focusUi: { vulnPreset: 'care' } },
+        { label: "Bring early signs together for review", preview: "Show the reasons a specialist might want to check a case.", intro: "Several weak clues can prompt a closer look. Give a trained reviewer the reasons behind the care score so they can decide whether it would be appropriate to offer support.", title: 'Early Distress Care Score', tag: 'AI Agent', why: 'Combines salary drops, late-night ATM spikes, and chat distress cues into one care score that alerts a human specialist.', result: 'Reaches vulnerable customers weeks before arrears.', focusUi: { vulnPreset: 'high' } },
+        { label: "Keep sensitive outreach with people", preview: "Pause automated messages and let a trained colleague make contact.", intro: "For a case flagged for human care, stop automated reminders and put the next conversation in the hands of a trained colleague. Show who owns the contact so the hold and handoff work together.", title: 'Human-Only Outreach Rule', tag: 'Hard Guardrail', why: 'Forbids automated chasers or chatbots from messaging flagged customers—trained human specialists only.', result: '100% empathetic specialist contact under FCA Duty.', focusUi: { vulnPreset: 'care' } },
       ],
     },
     'sme-credit-memo': {
       situation: 'Relationship managers spend 6+ hours copying figures from Companies House filings and bank ledgers into credit committee memos, where Risk Governance expects every figure to match its source.',
       steps: ['SME accounts & ledger collected', 'Financial ratios drafted', 'Credit committee signs off'],
       ideas: [
-        { title: 'Line-by-Line Citation Tracer', tag: 'Explainable AI', why: 'Links every drafted operating profit (EBITDA) and leverage number directly to its exact source PDF page and ledger row.', result: 'Zero unverified figures; ~70% faster committee prep.', focusUi: { memoCiteIdx: 0 } },
-        { title: 'Human-Check Flag on Projections', tag: 'Hard Guardrail', why: 'Automatically highlights forward-looking order backlogs that require relationship manager verification.', result: 'Keeps human commercial judgement in control.', focusUi: { memoCiteIdx: 2 } },
+        { label: "Trace a loan figure to its source", preview: "Open the exact records and arithmetic behind a ratio.", intro: "If a reviewer asks where a ratio came from, they should be able to see the records and arithmetic immediately. A direct source trail makes the memo easier to challenge and approve responsibly.", title: 'Line-by-Line Citation Tracer', tag: 'Explainable AI', why: 'Links every drafted operating profit (EBITDA) and leverage number directly to its exact source PDF page and ledger row.', result: 'Zero unverified figures; ~70% faster committee prep.', focusUi: { memoCiteIdx: 0 } },
+        { label: "Give forecasts a human check", preview: "Show which figures come from past results and which depend on assumptions.", intro: "A report of past performance and a forecast deserve different treatment. Mark estimates for the relationship manager to verify before the committee relies on them.", title: 'Human-Check Flag on Projections', tag: 'Hard Guardrail', why: 'Automatically highlights forward-looking order backlogs that require relationship manager verification.', result: 'Keeps human commercial judgement in control.', focusUi: { memoCiteIdx: 2 } },
       ],
     },
     'trade-docs': {
       situation: 'International trade finance relies on manually checking shipping papers, vessel routes, and dual-use goods codes against fast-changing UK/OFSI sanctions lists coordinated with Financial Crime.',
       steps: ['Shipping docs submitted', 'Sanctions & clause check', 'Trade officer releases funds'],
       ideas: [
-        { title: 'Catch Hidden Sanctioned Port Stops', tag: 'Hard Guardrail', why: 'Cross-checks satellite ship tracks (AIS) to catch undeclared stops at sanctioned ports before payment.', result: 'Blocks hidden sanctions breaches in seconds.', focusUi: { tradeCaseIdx: 1 } },
-        { title: 'Spot Mismatched Shipping Goods Codes', tag: 'AI Agent', why: 'Compares invoice customs (HS) codes against packing-list engineering specs and flags mismatches for humans.', result: 'Eliminates manual line-by-line blind spots.', focusUi: { tradeCaseIdx: 2 } },
+        { label: "Check for a missing stop on a shipping route", preview: "Compare documents with an independent record before payment.", intro: "Checks against independent records can reveal a difference in the declared route. Keep the evidence with the held payment so a specialist can establish what it means.", title: 'Catch Hidden Sanctioned Port Stops', tag: 'Hard Guardrail', why: 'Cross-checks satellite ship tracks (AIS) to catch undeclared stops at sanctioned ports before payment.', result: 'Blocks hidden sanctions breaches in seconds.', focusUi: { tradeCaseIdx: 1 } },
+        { label: "Check that the papers describe the same goods", preview: "Highlight a mismatch so a specialist can verify it.", intro: "A customs category and the goods description should tell a consistent story. Highlight the exact lines that disagree so the specialist can verify them before payment.", title: 'Spot Mismatched Shipping Goods Codes', tag: 'AI Agent', why: 'Compares invoice customs (HS) codes against packing-list engineering specs and flags mismatches for humans.', result: 'Eliminates manual line-by-line blind spots.', focusUi: { tradeCaseIdx: 2 } },
       ],
     },
     'covenant-radar': {
       situation: 'SME loan covenants are normally checked quarterly after accounts close—meaning liquidity squeezes are often discovered only after a business hits formal default rather than offering early relationship support.',
       steps: ['Live business cash flow tracked', 'Compared to 1.5× floor', 'Manager offers early support'],
       ideas: [
-        { title: '60-Day Cash-Headroom Radar', tag: 'Predictive AI', why: 'Tracks real-time business current-account velocity against the 1.5× debt-cover safety floor.', result: 'Surfaces liquidity stress 60 days ahead of breach.', focusUi: { commSqueeze: true } },
-        { title: 'Steady-State Baseline Check', tag: 'Transparency', why: 'Confirms healthy trading quarters stay quiet with zero unnecessary customer disruption.', result: 'Zero false-alarm manager calls in normal trading.', focusUi: { commSqueeze: false } },
+        { label: "Spot early pressure on cash", preview: "See when a forecast puts the business close to its minimum debt cover.", intro: "The early warning shows that the business may have less room to cover commitments in the coming weeks. Make the forecast visible so the manager can confirm it with the owner before taking action.", title: '60-Day Cash-Headroom Radar', tag: 'Predictive AI', why: 'Tracks real-time business current-account velocity against the 1.5× debt-cover safety floor.', result: 'Surfaces liquidity stress 60 days ahead of breach.', focusUi: { commSqueeze: true } },
+        { label: "Recognise ordinary ups and downs", preview: "Compare a routine dip with pressure that lasts long enough to review.", intro: "A healthy business can have a quiet month or a seasonal dip. Check that monitoring distinguishes routine variation from sustained pressure worth discussing.", title: 'Steady-State Baseline Check', tag: 'Transparency', why: 'Confirms healthy trading quarters stay quiet with zero unnecessary customer disruption.', result: 'Zero false-alarm manager calls in normal trading.', focusUi: { commSqueeze: false } },
       ],
     },
     'scam-review': {
       situation: 'Fraudsters coerce customers into sending Faster Payments that settle in seconds. Real-time hooks on Core Platform payment rails let Financial Crime pause scams before money leaves under UK PSR rules.',
       steps: ['Customer initiates transfer', '40ms scam check runs', 'Clear or 2-min human callback'],
       ideas: [
-        { title: 'Pre-Settlement Scam Circuit-Breaker', tag: 'AI + Guardrail', why: 'Detects first-time payee + urgency cues in under 40ms and pauses settlement for a 2-minute human callback.', result: 'Stops £8,400 crypto scam before money leaves.', focusUi: { fincrimeCaseIdx: 0 } },
-        { title: 'HMRC Impersonation Shield', tag: 'AI Agent', why: 'Catches personal sort-code accounts masquerading as HMRC or bank “safe accounts”.', result: 'Saves £4,900 with tailored plain-English warning.', focusUi: { fincrimeCaseIdx: 2 } },
-        { title: 'Zero-Friction Routine Fast-Lane', tag: 'Customer Care', why: 'Recognises regular known UK payees cleanly so everyday bills clear with zero friction.', result: 'Clears genuine £650 plumber invoice in 18ms.', focusUi: { fincrimeCaseIdx: 1 } },
+        { label: "Stop a risky payment before it goes out", preview: "Put the payment on hold while a person checks what happened.", intro: "A payment check is useful while the money can still be held. Route a flagged transfer to a person who can verify the circumstances before it is released.", title: 'Pre-Settlement Scam Circuit-Breaker', tag: 'AI + Guardrail', why: 'Detects first-time payee + urgency cues in under 40ms and pauses settlement for a 2-minute human callback.', result: 'Stops £8,400 crypto scam before money leaves.', focusUi: { fincrimeCaseIdx: 0 } },
+        { label: "Verify who is asking for money", preview: "Check a claimed identity through a trusted route.", intro: "Scammers can impersonate organisations people trust. If the identity behind a request cannot be verified, the pause gives the customer a chance to check through an official channel.", title: 'HMRC Impersonation Shield', tag: 'AI Agent', why: 'Catches personal sort-code accounts masquerading as HMRC or bank “safe accounts”.', result: 'Saves £4,900 with tailored plain-English warning.', focusUi: { fincrimeCaseIdx: 2 } },
+        { label: "Let routine payments carry on", preview: "Use ordinary checks and save extra steps for cases that need review.", intro: "A fraud control should protect people and let familiar payments continue when ordinary checks support them. Reserve the extra step for payments that need a closer look.", title: 'Zero-Friction Routine Fast-Lane', tag: 'Customer Care', why: 'Recognises regular known UK payees cleanly so everyday bills clear with zero friction.', result: 'Clears genuine £650 plumber invoice in 18ms.', focusUi: { fincrimeCaseIdx: 1 } },
       ],
     },
     'aml-triage': {
       situation: 'Static money-laundering thresholds generate ~92% false alarms (house deposits, car sales), burying real cases behind hours of noise while statutory Risk & Legal rules demand full investigator accountability.',
       steps: ['Transaction alerts fire', 'Evidence linked & ranked', 'Investigator signs off'],
       ideas: [
-        { title: 'Evidence-Linked Queue Ranker', tag: 'AI Agent', why: 'Surfaces structured cash + offshore wires at the top with all 6 linked transactions cited.', result: 'Investigators reach genuine risk 3× faster.', focusUi: { amlAiMode: true } },
-        { title: 'No Auto-Close Hard Guardrail', tag: 'Hard Guardrail', why: 'Policy in code forbids AI from ever auto-closing a high-risk laundering alert without human sign-off.', result: '100% investigator accountability preserved.', focusUi: { amlAiMode: true } },
+        { label: "Prioritise alerts with evidence attached", preview: "Show why a case moved up the queue and where the evidence comes from.", intro: "Ranking helps only if the investigator can see what supports it. Link each priority decision to the underlying evidence so the reviewer can follow up or disagree.", title: 'Evidence-Linked Queue Ranker', tag: 'AI Agent', why: 'Surfaces structured cash + offshore wires at the top with all 6 linked transactions cited.', result: 'Investigators reach genuine risk 3× faster.', focusUi: { amlAiMode: true } },
+        { label: "Keep serious alerts open for human review", preview: "Give an authorised investigator the final decision on closure.", intro: "The assistant can organise the evidence. A high-risk case stays open until an authorised investigator reviews it and records the decision.", title: 'No Auto-Close Hard Guardrail', tag: 'Hard Guardrail', why: 'Policy in code forbids AI from ever auto-closing a high-risk laundering alert without human sign-off.', result: '100% investigator accountability preserved.', focusUi: { amlAiMode: true } },
       ],
     },
     'mule-network': {
       situation: 'Stolen funds are split rapidly across newly opened “mule” accounts within minutes—invisible to single-account checks—requiring linked multi-account evidence before filing statutory reports (NCA SARs).',
       steps: ['Outbound transfers linked', 'Fan-out graph scored', 'Draft NCA SAR reviewed'],
       ideas: [
-        { title: 'Rapid Fan-Out Graph Detector', tag: 'Graph AI', why: 'Detects £14,200 splitting across 4 new accounts in 11 minutes and draws the exact link trail.', result: 'Exposes full mule rings in minutes instead of weeks.', focusUi: { muleRingMode: true } },
-        { title: 'Normal Household Baseline', tag: 'Low False-Positives', why: 'Distinguishes predictable monthly salary → mortgage/savings flows cleanly.', result: 'Prevents freezing innocent family accounts.', focusUi: { muleRingMode: false } },
+        { label: "Find when money splits across accounts", preview: "Show the links an investigator can verify.", intro: "A connected view can surface a rapid split that is hard to see in separate account records. Preserve the evidence for the links so an investigator can establish what happened.", title: 'Rapid Fan-Out Graph Detector', tag: 'Graph AI', why: 'Detects £14,200 splitting across 4 new accounts in 11 minutes and draws the exact link trail.', result: 'Exposes full mule rings in minutes instead of weeks.', focusUi: { muleRingMode: true } },
+        { label: "Recognise ordinary household payments", preview: "Compare a flagged pattern with the usual rhythm of bills and savings.", intro: "Familiar household payment patterns give investigators context when an alert fires. Compare the activity with the usual rhythm before deciding whether to add friction.", title: 'Normal Household Baseline', tag: 'Low False-Positives', why: 'Distinguishes predictable monthly salary → mortgage/savings flows cleanly.', result: 'Prevents freezing innocent family accounts.', focusUi: { muleRingMode: false } },
       ],
     },
     'legacy-tests': {
       situation: 'Core banking interest and fee ledgers still rely on decades-old undocumented modules. Adding automated safety tests before edits protects frontline customer billing and satisfies Governance release checks.',
       steps: ['Legacy module inspected', 'Plain spec & tests drafted', 'Engineer + CI approves PR'],
       ideas: [
-        { title: 'Plain-English Spec & CI Test Suite', tag: 'AI Agent', why: 'Explains 1998 interest logic and writes leap-year & bereavement edge-case safety tests.', result: '4/4 edge-case tests passing CI before any merge.', focusUi: { legacyAfter: true } },
-        { title: 'Human-Merge-Only Guardrail', tag: 'Hard Guardrail', why: 'AI can only open a reviewable pull request—never commit or deploy directly to core ledgers.', result: 'Zero autonomous production changes.', focusUi: { legacyAfter: true } },
+        { label: "Turn a banking rule into a test", preview: "Choose an example, agree the result and check it on every change.", intro: "Give a tricky date an agreed expected result. Running that test whenever the code changes helps engineers catch an unintended change to customer interest before release.", title: 'Plain-English Spec & CI Test Suite', tag: 'AI Agent', why: 'Explains 1998 interest logic and writes leap-year & bereavement edge-case safety tests.', result: '4/4 edge-case tests passing CI before any merge.', focusUi: { legacyAfter: true } },
+        { label: "Give engineers the final say on changes", preview: "Let an assistant draft a change and an authorised engineer approve it.", intro: "The assistant can propose a change for review. Tests support the decision, and an authorised engineer controls whether the change can enter the core banking code.", title: 'Human-Merge-Only Guardrail', tag: 'Hard Guardrail', why: 'AI can only open a reviewable pull request—never commit or deploy directly to core ledgers.', result: 'Zero autonomous production changes.', focusUi: { legacyAfter: true } },
       ],
     },
     'incident-triage': {
       situation: 'During a live payment or mobile-app outage, on-call engineers lose critical minutes digging through logs—and knowing whether Open Banking feeds failed upstream prevents false rollbacks in Retail Lending.',
       steps: ['Alert storm fires', 'Logs correlated to deploy', 'On-call SRE approves fix'],
       ideas: [
-        { title: 'Find Bad Code Changes in 12 Seconds', tag: 'AI Agent', why: 'Links payment latency spikes straight to the unindexed query deployed 14 minutes earlier.', result: 'Cuts root-cause diagnosis from ~25 mins to 12s.', focusUi: { incidentIdx: 0 } },
-        { title: 'Separate External vs Internal Outages', tag: 'Ops Guardrail', why: 'Separates external Open Banking outages from internal bugs and triggers Lending’s corrupted-feed shield.', result: 'Prevents wasted rollbacks during external outages.', focusUi: { incidentIdx: 2 } },
+        { label: "Check if a recent change caused a slowdown", preview: "Link the timing, then verify the affected service path.", intro: "A recent code change can provide an early lead during an outage. Correlate it with the service symptoms, then verify the affected path before choosing a fix.", title: 'Find Bad Code Changes in 12 Seconds', tag: 'AI Agent', why: 'Links payment latency spikes straight to the unindexed query deployed 14 minutes earlier.', result: 'Cuts root-cause diagnosis from ~25 mins to 12s.', focusUi: { incidentIdx: 0 } },
+        { label: "Tell a bank outage from a supplier outage", preview: "Send the issue to the right owner and protect decisions in the meantime.", intro: "A bank rollout and a provider outage call for different responses. Check both paths so the correct owner investigates and suspect incoming data stays out of lending decisions.", title: 'Separate External vs Internal Outages', tag: 'Ops Guardrail', why: 'Separates external Open Banking outages from internal bugs and triggers Lending’s corrupted-feed shield.', result: 'Prevents wasted rollbacks during external outages.', focusUi: { incidentIdx: 2 } },
       ],
     },
     'guardrail-ci': {
       situation: 'Polite prompt instructions (“please never waive fees”) fail under prompt tricks. Real safety requires shared platform code inspecting every Support and Lending agent action before it touches core ledgers.',
       steps: ['Agent proposes JSON call', 'Allow-list code inspects it', 'ALLOW or BLOCK logged'],
       ideas: [
-        { title: 'Hard-Blocked Ledger Writes', tag: 'Code Guardrail', why: 'Deterministic ALLOWED_TOOLS code intercepts waive_fee() before it ever reaches the banking ledger.', result: '100% of unauthorised write calls blocked in code.', focusUi: { engToolIdx: 2 } },
-        { title: 'External PII Export Blocker', tag: 'Code Guardrail', why: 'Blocks any attempt to email customer statements or personal data outside approved internal channels.', result: 'Zero customer data exfiltration.', focusUi: { engToolIdx: 3 } },
-        { title: 'Safe Read/Draft Fast-Path', tag: 'Allow-List', why: 'Permits verified policy reads cleanly so helpful customer replies stay fast.', result: 'Safe routine drafts execute in <5ms.', focusUi: { engToolIdx: 0 } },
+        { label: "Stop an unauthorised account change", preview: "Refuse the action before it reaches a customer record.", intro: "Check permission before a proposed action can change an account. A refused action leaves the customer record intact and gives the bank a decision it can review.", title: 'Hard-Blocked Ledger Writes', tag: 'Code Guardrail', why: 'Deterministic ALLOWED_TOOLS code intercepts waive_fee() before it ever reaches the banking ledger.', result: '100% of unauthorised write calls blocked in code.', focusUi: { engToolIdx: 2 } },
+        { label: "Keep customer information in approved channels", preview: "Check where a document is going before sending it.", intro: "Customers need their information to stay within approved channels. Check the destination before sending a document and guide staff toward a permitted way to share it.", title: 'External PII Export Blocker', tag: 'Code Guardrail', why: 'Blocks any attempt to email customer statements or personal data outside approved internal channels.', result: 'Zero customer data exfiltration.', focusUi: { engToolIdx: 3 } },
+        { label: "Let staff look up policy and draft replies", preview: "Make everyday help quick while keeping account changes separate.", intro: "A safe permission design should still make ordinary work easy. An assistant can read approved guidance and prepare a reply, with the source right there for the colleague to check.", title: 'Safe Read/Draft Fast-Path', tag: 'Allow-List', why: 'Permits verified policy reads cleanly so helpful customer replies stay fast.', result: 'Safe routine drafts execute in <5ms.', focusUi: { engToolIdx: 0 } },
       ],
     },
     'mrm-assurance': {
       situation: 'Model Risk Management (PRA SS1/23) spans all five operating departments—turning live Lending drift thresholds and Support agent tests into auditable PASS / HOLD release gates.',
       steps: ['Stress & agent tests run', 'PASS/HOLD table generated', 'MRM signs off release'],
       ideas: [
-        { title: 'Live Stress-Test Sign-Off Table (PRA SS1/23)', tag: 'Governance AI', why: 'Writes PASS/HOLD verdicts directly from reproducible Python stress runs and 20-case agent checks.', result: 'Governance stays tied to live passing/failing code.', focusUi: {} },
+        { label: "Show why a release was put on hold", preview: "Record the test, evidence and person responsible for the next review.", intro: "A release hold should have a reason that someone else can reproduce. The record shows the check that failed, who reviews it and what evidence would support a new decision.", title: 'Live Stress-Test Sign-Off Table (PRA SS1/23)', tag: 'Governance AI', why: 'Writes PASS/HOLD verdicts directly from reproducible Python stress runs and 20-case agent checks.', result: 'Governance stays tied to live passing/failing code.', focusUi: {} },
       ],
     },
     'reg-horizon': {
       situation: 'New FCA and PRA consultations span hundreds of pages. Mapping every new rule straight to internal policies ensures Frontline Support, Financial Crime, and Engineering act with named accountability.',
       steps: ['FCA/PRA rule published', 'Mapped to internal policies', 'Accountable owner assigned'],
       ideas: [
-        { title: 'Map Customer-Care Rules to Policies', tag: 'RegTech AI', why: 'Links vulnerable-customer duty clauses directly to POL-06 and Support escalation SLAs.', result: 'Zero ambiguity on accountable owners.', focusUi: { regIdx: 0 } },
-        { title: 'Map Scam & Model Rules to Gates', tag: 'RegTech AI', why: 'Maps APP scam reimbursement & model-risk addendums straight to FinCrime & MRM CI gates.', result: 'Cuts policy-gap mapping from weeks to hours.', focusUi: { regIdx: 2 } },
+        { label: "Apply customer-care rules to support work", preview: "Make sure the rule reaches the moment a customer asks for help.", intro: "A care requirement needs to reach the moment when someone asks for support. Map it to the internal policy and the team responsible for keeping the escalation process current.", title: 'Map Customer-Care Rules to Policies', tag: 'RegTech AI', why: 'Links vulnerable-customer duty clauses directly to POL-06 and Support escalation SLAs.', result: 'Zero ambiguity on accountable owners.', focusUi: { regIdx: 0 } },
+        { label: "Give scam and model rules the right owners", preview: "Connect each requirement to the team and check that can act on it.", intro: "Scam handling and model-risk oversight involve different requirements and owners. Link each source to the bank's chosen control and the evidence its reviewer needs.", title: 'Map Scam & Model Rules to Gates', tag: 'RegTech AI', why: 'Maps APP scam reimbursement & model-risk addendums straight to FinCrime & MRM CI gates.', result: 'Cuts policy-gap mapping from weeks to hours.', focusUi: { regIdx: 2 } },
       ],
     },
     'shadow-ai-watch': {
       situation: 'Well-meaning staff sometimes paste customer spreadsheets into unapproved public AI tools—creating invisible data-leak risk across departments unless routed into the bank’s safe Tier-1 gateway.',
       steps: ['Outbound API traffic scanned', 'Unapproved endpoint caught', 'Routed to Tier-1 gateway'],
       ideas: [
-        { title: 'Block Unapproved AI Tools (Shadow AI)', tag: 'Hard Guardrail', why: 'Intercepts unregistered external AI macros carrying customer account numbers before data leaves.', result: 'Stops data leaks & opens MRM onboarding ticket.', focusUi: { shadowRogue: true } },
-        { title: 'Safe Internal AI Fast-Track', tag: 'Safe Enablement', why: 'Gives teams a governed internal gateway with zero-retention contracts and personal-data redaction.', result: 'Safe AI adoption without slowing teams down.', focusUi: { shadowRogue: false } },
+        { label: "Stop a file going to an unapproved AI tool", preview: "Hold the transfer before customer information leaves.", intro: "An unapproved destination can expose customer information. Hold the transfer before it leaves and give the colleague an authorised next step.", title: 'Block Unapproved AI Tools (Shadow AI)', tag: 'Hard Guardrail', why: 'Intercepts unregistered external AI macros carrying customer account numbers before data leaves.', result: 'Stops data leaks & opens MRM onboarding ticket.', focusUi: { shadowRogue: true } },
+        { label: "Give staff a safe route to use AI at work", preview: "Use an approved tool and share only the information the task needs.", intro: "An approved route should let colleagues complete common tasks safely. Check which data the work actually needs, apply the appropriate protections and provide an owner for exceptions.", title: 'Safe Internal AI Fast-Track', tag: 'Safe Enablement', why: 'Gives teams a governed internal gateway with zero-retention contracts and personal-data redaction.', result: 'Safe AI adoption without slowing teams down.', focusUi: { shadowRogue: false } },
       ],
     },
   };
 
-  function buildFocusedCard(piece, parentDept) {
+  function buildFocusedCard(piece) {
     const ctx = LEAF_CONTEXT[piece.id];
     const box = el('div', { class: 'rai-leaf-box' });
 
     const headRow = el('div', { class: 'rai-head-with-art', style: 'margin-bottom:12px' });
     const copy = el('div', { class: 'rai-head-copy' });
-    const top = el('div', { class: 'rai-leaf-top', style: 'margin-bottom:4px' });
-    top.append(el('h4', null, piece.title), pill('teal', LEAF_PILLAR[piece.id] || parentDept.title));
-    copy.append(top, el('p', { class: 'rai-piece-row-desc', style: 'margin:0' }, `Part of ${parentDept.title} — ${piece.desc}`));
+    copy.append(
+      el('h4', null, piece.label),
+      el('p', { class: 'rai-piece-row-desc' }, piece.intro)
+    );
     headRow.append(copy, buildSchematicSvg(piece.id));
     box.append(headRow);
 
@@ -1005,57 +871,18 @@
       });
       cFlow.append(flowRow);
       ctxGrid.append(cSit, cFlow);
-      box.append(ctxGrid);
+      const details = el('details', { class: 'jigsaw-details rai-workflow-detail' });
+      details.append(el('summary', null, 'How the bank does this today'), ctxGrid);
+      box.append(details);
 
-      box.append(el('div', { class: 'rai-idea-heading' }, `⚡ Leaf AI interventions for ${piece.code || piece.title} — click any interlocking jigsaw tile below to launch its live demo:`));
-      const canvas = el('div', { class: 'rai-jigsaw-canvas', style: 'margin-top:6px' });
-      const activeIdx = piece.id in state.selectedIdeaIdx ? state.selectedIdeaIdx[piece.id] : null;
-      const letters = ['A', 'B', 'C', 'D'];
-      const n = ctx.ideas.length;
-      const gap = 8;
-      const w = Math.floor((832 - (n - 1) * gap) / n);
-      const h = 192;
+      const canvas = el('div', { class: 'rai-jigsaw-canvas' });
+      canvas.append(el('p', { class: 'rai-jigsaw-instruction' }, 'Choose an example to try it.'));
       const fills = ['#edf7f0', '#eaf4f9', '#fdf4e3', '#f4ecfa'];
-      const intSvg = svgEl('svg', { viewBox: '0 0 860 226', role: 'img', 'aria-label': `Interlocking AI intervention jigsaw tiles for ${piece.title}` });
-
-      ctx.ideas.forEach((idea, idx) => {
-        const x = 14 + idx * (w + gap);
-        const y = 18;
-        const cx = x + w / 2 + (idx > 0 ? 5 : 0);
-        const isSel = idx === activeIdx;
-        const codeTag = `${piece.code || ''}.${letters[idx] || idx + 1}`;
-        const titleChars = n === 1 ? 56 : n === 2 ? 32 : n === 3 ? 23 : 18;
-        const whyChars = n === 1 ? 78 : n === 2 ? 42 : n === 3 ? 30 : 22;
-        const titleLines = wrapLines(idea.title, titleChars);
-        const whyLines = wrapLines(idea.why, whyChars);
-
-        const g = svgEl('g', { class: 'rai-svg-piece', transform: isSel ? 'translate(0,-5)' : '' });
-        g.append(
-          svgEl('path', {
-            d: puzzlePath(x, y, w, h, idx < n - 1, idx > 0, false, false),
-            fill: isSel ? '#1e241f' : fills[idx % fills.length],
-            stroke: isSel ? '#1e241f' : '#24573e',
-            'stroke-width': isSel ? 2.6 : 1.7,
-            'stroke-dasharray': isSel ? 'none' : '6 3',
-          })
-        );
-        g.append(
-          svgEl('text', { x: cx, y: y + 24, 'text-anchor': 'middle', 'font-size': n >= 4 ? 9.2 : 10, 'font-weight': 800, fill: isSel ? '#9fe0b5' : '#24573e', 'letter-spacing': '0.4' }, `⚡ ${codeTag} · ${idea.tag.toUpperCase()}`)
-        );
-        const tY = y + 46;
-        titleLines.forEach((ln, i) => {
-          g.append(svgEl('text', { x: cx, y: tY + i * 17, 'text-anchor': 'middle', 'font-size': n >= 4 ? 12.6 : 14, 'font-weight': 800, fill: isSel ? '#ffffff' : '#1e241f' }, ln));
-        });
-        const wY = tY + titleLines.length * 17 + 10;
-        whyLines.forEach((ln, i) => {
-          g.append(svgEl('text', { x: cx, y: wY + i * 15.5, 'text-anchor': 'middle', 'font-size': n >= 4 ? 10.6 : 11.4, fill: isSel ? '#d5dcd4' : '#434d43' }, ln));
-        });
-        const bw = Math.min(w * 0.84, 198);
-        g.append(
-          svgEl('rect', { x: cx - bw / 2, y: y + h - 34, width: bw, height: 22, rx: 11, fill: isSel ? '#2f7a53' : '#24573e' }),
-          svgEl('text', { x: cx, y: y + h - 19.5, 'text-anchor': 'middle', 'font-size': 10.2, 'font-weight': 700, fill: '#ffffff' }, isSel ? '▼ Live demo open below' : 'Click to run live demo →')
-        );
-        g.addEventListener('click', () => {
+      canvas.append(createJigsawBoard(ctx.ideas.map((idea, idx) => {
+        const id = `${piece.id}-${idx}`;
+        const isSel = idx === state.selectedIdeaIdx[piece.id];
+        const code = `${piece.code}.${'ABCD'[idx]}`;
+        const activate = event => {
           state.selectedIdeaIdx[piece.id] = isSel ? null : idx;
           if (!isSel && idea.focusLens) state.activeAi.add(idea.focusLens);
           if (!isSel && idea.focusCat) {
@@ -1080,10 +907,14 @@
             if ('shadowRogue' in u) state.leafUi.shadowRogue = u.shadowRogue;
           }
           renderAll();
-        });
-        intSvg.append(g);
-      });
-      canvas.append(intSvg);
+          revealJigsawStep(
+            event,
+            !isSel && document.getElementById('rai-deep-head'),
+            document.querySelector(`[data-piece="${id}"]`)
+          );
+        };
+        return {id, code, title: idea.label, summary: idea.preview, fill: fills[idx], selected: isSel, activate};
+      }), { columns: Math.min(ctx.ideas.length, 2) }));
       box.append(canvas);
     }
 
@@ -1104,36 +935,32 @@
     if (!subPiece || !subPiece.wf) return;
 
     const wf = subPiece.wf;
-    const aiOn = state.activeAi.has(wf.id);
     const ctx = LEAF_CONTEXT[wf.id];
     const activeIdeaIdx = state.selectedIdeaIdx[wf.id] || 0;
     const activeIdea = ctx && ctx.ideas[activeIdeaIdx];
     const headRow = el('div', { class: 'rai-head-with-art' });
     const headCopy = el('div', { class: 'rai-head-copy' });
     headCopy.append(
-      el('h3', null, activeIdea ? `Live interactive demo · ${activeIdea.title}` : `Inside ${wf.title} — wrapped demo package`),
-      el('p', null, activeIdea ? `${activeIdea.why} (${activeIdea.result})` : 'Premise, bounded AI method, concrete result change, and live interactive proof.'),
-      el('div', { style: 'margin-top:8px' })
+      el('h3', null, activeIdea ? activeIdea.label : subPiece.label),
+      el('p', null, activeIdea ? activeIdea.intro : subPiece.intro)
     );
-    headCopy.lastChild.append(pill(aiOn ? 'pass' : 'neutral', LEAF_PILLAR[wf.id] || (activeIdea ? activeIdea.tag : 'Bounded AI')));
     headRow.append(headCopy, buildSchematicSvg(`${wf.id}:${activeIdeaIdx}`));
     head.append(headRow);
 
+    const tryBar = buildTryPrompt(wf.id);
+    if (tryBar) panels.append(tryBar);
+    const miniProof = buildLeafMiniProof(wf.id);
+    if (miniProof) panels.append(miniProof);
+
+    const details = el('details', { class: 'jigsaw-details' });
+    details.append(el('summary', null, 'Method and safeguards'));
     const pmr = buildPmrStrip(wf.id);
-    if (pmr) panels.append(pmr);
+    if (pmr) details.append(pmr);
 
     if (parent.id === 'engineering' || parent.id === 'governance') {
-      panels.append(el('p', { class: 'rai-probe-note', style: 'margin-top:0' }, 'Three Lines of Defence: 1st Line (Delivery & AI Centre of Excellence guardrails) · 2nd Line (Independent Model Risk / PRA SS1/23) · 3rd Line (Internal Audit & Board).'));
+      details.append(el('p', { class: 'rai-probe-note' }, 'Three Lines of Defence: delivery teams maintain the controls, independent Model Risk reviewers challenge them (PRA SS1/23), and Internal Audit checks how decisions were made.'));
     }
 
-    const tryBar = buildTryPrompt(wf.id);
-
-    // Tailored interactive mini-proof specific to THIS exact leaf workflow (visual first, Try this + toggles at bottom)
-    const miniProof = buildLeafMiniProof(wf.id, tryBar);
-    if (miniProof) panels.append(miniProof);
-    else if (tryBar) panels.append(tryBar);
-
-    // Compact 3-cell Real Banking Controls Bar (replaces tall repetitive bullet wall)
     const ctrlBar = el('div', { class: 'rai-controls-bar' });
     const cBlock = el('div', { class: 'rai-ctrl-cell block' });
     cBlock.append(el('strong', null, 'Hard code boundary (blocked)'), wf.with_ai.blocked.join(' · '));
@@ -1142,16 +969,17 @@
     const cReg = el('div', { class: 'rai-ctrl-cell reg' });
     cReg.append(el('strong', null, `Failure prevented · ${wf.tier}`), wf.with_ai.failure_prevented);
     ctrlBar.append(cBlock, cHuman, cReg);
-    panels.append(ctrlBar);
+    details.append(ctrlBar);
 
     if (wf.link_tab === 'audit') {
-      const b = el('button', { type: 'button', class: 'rai-seg-btn', style: 'align-self:flex-start' }, 'Inspect full PRA SS1/23 CI commands & JSON export below ↓');
+      const b = el('button', { type: 'button', class: 'rai-seg-btn', style: 'align-self:flex-start' }, 'Open the release record and test commands');
       b.addEventListener('click', openReleaseDrawer);
-      panels.append(b);
+      details.append(b);
     }
+    panels.append(details);
   }
 
-  function buildLeafMiniProof(wfId, tryBar) {
+  function buildLeafMiniProof(wfId) {
     const ui = state.leafUi;
 
     /* ---- CUSTOMER SUPPORT: Complaints Cluster Explorer ---- */
@@ -1177,7 +1005,6 @@
       grid.append(b1, b2);
       row.setAttribute('style', 'margin-top:8px');
       box.append(hd, grid);
-      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
       box.append(row);
       return box;
     }
@@ -1218,7 +1045,6 @@
       );
       grid.append(gWrap, out);
       box.append(hd, grid);
-      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
       box.append(row);
       return box;
     }
@@ -1253,7 +1079,6 @@
       });
       split.append(left, right);
       box.append(hd, split);
-      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
       box.append(row);
       return box;
     }
@@ -1295,7 +1120,6 @@
         trio.append(c);
       });
       box.append(hd, trio);
-      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
       box.append(row);
       return box;
     }
@@ -1328,7 +1152,6 @@
         );
       });
       box.append(hd, svg, el('p', { class: 'rai-probe-note' }, breached ? 'Ledger cash velocity (−18% QoQ) + Companies House #0942 trigger manager outreach 60 days before breach.' : 'Cash cover stays comfortably above the 1.5× floor across all four quarters.'));
-      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
       box.append(row);
       return box;
     }
@@ -1357,7 +1180,6 @@
       const b2 = el('div', { class: 'rai-mini-proof-box' }); b2.append(el('strong', null, 'Pre-settlement action & human handoff'), cur.action);
       grid.append(b1, b2);
       box.append(hd, meter, grid);
-      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
       box.append(row);
       return box;
     }
@@ -1393,7 +1215,6 @@
         q.append(r);
       });
       box.append(hd, q);
-      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
       box.append(row);
       return box;
     }
@@ -1424,7 +1245,6 @@
         );
       });
       box.append(hd, svg, el('p', { class: 'rai-probe-note' }, ring ? 'Graph detector spots £14,200 splitting across 4 newly opened accounts in 11 minutes and attaches the link trail to a human-reviewed NCA SAR.' : 'Predictable monthly salary → mortgage & savings transfers; zero mule-ring signature.'));
-      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
       box.append(row);
       return box;
     }
@@ -1449,7 +1269,6 @@
           : 'COMPUTE WS-INT = (WS-BAL * WS-RT) / WS-DIV.\nIF WS-FLG = "B" MOVE 0 TO WS-INT.\n* No unit tests found; manual QA takes 3 days.')
       );
       box.append(hd, out);
-      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
       box.append(row);
       return box;
     }
@@ -1476,7 +1295,6 @@
       const b2 = el('div', { class: 'rai-mini-proof-box' }); b2.append(el('strong', null, 'Guardrail boundary'), cur.safe);
       grid.append(b1, b2);
       box.append(hd, grid);
-      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
       box.append(row);
       return box;
     }
@@ -1513,7 +1331,6 @@
       const b2 = el('div', { class: 'rai-mini-proof-box' }); b2.append(el('strong', null, 'Deterministic gateway decision'), cur.rule);
       grid.append(b1, b2);
       box.append(hd, pipe, grid);
-      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
       box.append(row);
       return box;
     }
@@ -1540,7 +1357,6 @@
       tbl.append(thead, tbody);
       wrap.append(tbl);
       box.append(hd, wrap);
-      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
       return box;
     }
 
@@ -1566,7 +1382,6 @@
       const b2 = el('div', { class: 'rai-mini-proof-box' }); b2.append(el('strong', null, 'Accountable owner & departments'), cur.owner);
       grid.append(b1, b2);
       box.append(hd, grid);
-      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
       box.append(row);
       return box;
     }
@@ -1599,7 +1414,6 @@
           : 'Traffic routed through the bank’s approved Tier-1 gateway with zero-retention contract, PII redaction, and continuous drift logging.'
       );
       box.append(hd, pipe, out);
-      if (tryBar) { tryBar.setAttribute('style', 'margin:10px 0 0'); box.append(tryBar); }
       box.append(row);
       return box;
     }
@@ -1619,7 +1433,6 @@
     ctrls.hidden = true;
 
     const s = subPiece ? subPiece.stageIdx : 0;
-    const j = state.data.predictive.junctures[s];
     const regime = getRegime(state.regimeKey);
     const ctx = LEAF_CONTEXT[subPiece.id];
     const activeIdeaIdx = state.selectedIdeaIdx[subPiece.id] || 0;
@@ -1629,21 +1442,14 @@
     const headRow = el('div', { class: 'rai-head-with-art' });
     const titleDiv = el('div', { class: 'rai-head-copy' });
     titleDiv.append(
-      el('h3', null, activeIdea ? `Live interactive demo · ${activeIdea.title}` : `Inside Stage ${j.step} · ${j.title}`),
-      el('p', null, activeIdea ? `${activeIdea.why} (${activeIdea.result})` : j.traditional_summary),
-      el('div', { style: 'margin-top:8px' })
+      el('h3', null, activeIdea ? activeIdea.label : subPiece.label),
+      el('p', null, activeIdea ? activeIdea.intro : subPiece.intro)
     );
-    titleDiv.lastChild.append(pill('teal', LEAF_PILLAR[subPiece.id] || 'Predictive AI'));
     headRow.append(titleDiv, buildSchematicSvg(`${subPiece.id}:${activeIdeaIdx}`));
     head.append(headRow);
 
-    const pmr = buildPmrStrip(`stage-${s}`);
-    if (pmr) panels.append(pmr);
-    if (s === 2) {
-      panels.append(el('p', { class: 'rai-probe-note', style: 'margin-top:0' }, 'Customer rights note (UK GDPR Art. 22): automated credit flags require a plain-English reason and human review—this live lab computes both factor explanations and a realistic path to approval.'));
-    } else if (s === 3) {
-      panels.append(el('p', { class: 'rai-probe-note', style: 'margin-top:0' }, 'Portfolio scale note: this test cohort uses a balanced 50% review cutoff so calibration shifts stand out clearly; prime UK retail books use lower cutoffs (2–10%) with the exact same ranking vs real-world accuracy failure mode.'));
-    }
+    const tryBar = buildTryPrompt(`stage-${s}`);
+    if (tryBar) panels.append(tryBar);
 
     const on = (id) => (!focusLens ? state.activeAi.has(id) : id === focusLens);
 
@@ -1656,6 +1462,7 @@
       if (on('perm')) panels.append(buildImportanceCard());
       if (on('pdp')) panels.append(buildPdpCard());
     } else if (s === 2) {
+      panels.append(buildApplicantControlCard());
       const shapData = computeExactShap(state.applicantFeatures);
       const limeData = computeLocalLime(state.applicantFeatures);
       if (on('shap')) panels.append(buildAttrCard(shapData.contrib, 'Fair-share factor split', 'shap', 'SHAP', `vs average ${fmtPct(shapData.baseProb)}`, 'Red bars push risk above the average customer; green bars pull it down.'));
@@ -1669,10 +1476,6 @@
       if (on('paradox')) panels.append(buildParadoxCard(regime));
       if (on('ood')) panels.append(buildOodCard('Extreme & corrupted inputs tested before release'));
     }
-
-    // Move "Try this:" + interactive toggles/sliders cleanly to the END of the leaf view
-    const tryBar = buildTryPrompt(`stage-${s}`);
-    if (tryBar) panels.append(tryBar);
 
     if (s === 0 || s === 3 || s === 4) {
       const bottomCtrls = el('div', { class: 'rai-stage-controls' });
@@ -1714,10 +1517,17 @@
         g2.append(el('div', { class: 'rai-control-label' }, 'Release gate'), pill(regime.gate_verdict, regime.gate_verdict === 'pass' ? 'PASS · Safe' : regime.gate_verdict === 'warn' ? 'WARN · Watch' : 'HOLD · Review'));
         bottomCtrls.append(g1, g2);
       }
-      panels.append(bottomCtrls);
-    } else if (s === 2) {
-      panels.append(buildApplicantControlCard());
+      tryBar.after(bottomCtrls);
     }
+    const method = buildPmrStrip(`stage-${s}`);
+    const details = el('details', { class: 'jigsaw-details' });
+    details.append(el('summary', null, 'How this example works'), method);
+    if (s === 2) {
+      details.append(el('p', { class: 'rai-probe-note' }, 'Crossing the model’s review line changes how the example is routed. A reviewer still decides what happens to a real application.'));
+    } else if (s === 3) {
+      details.append(el('p', { class: 'rai-probe-note' }, 'The simulated loan cases use a 50% default cutoff to make the trade-offs easier to see.'));
+    }
+    panels.append(details);
   }
 
   /* ---- Credit Probe Cards ---- */
@@ -1937,7 +1747,7 @@
       presets.append(b);
     });
     const scoreBox = el('div', { class: 'rai-app-score-box' });
-    scoreBox.append(el('div', null, 'Predicted risk:'), el('strong', null, fmtPct(prob)), pill(flagged ? 'fail' : 'pass', flagged ? 'Flagged (≥ 50%)' : 'Auto-approved (< 50%)'));
+    scoreBox.append(el('div', null, 'Predicted risk'), el('strong', null, fmtPct(prob)), pill(flagged ? 'fail' : 'pass', flagged ? 'Sent to review (≥ 50%)' : 'Below review cutoff (< 50%)'));
     topBar.append(presets, scoreBox);
 
     const grid = el('div', { class: 'rai-slider-grid' });

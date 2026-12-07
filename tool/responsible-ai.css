@@ -878,9 +878,10 @@ button.rai-term:hover, button.rai-term:focus-visible {
   padding: 12px;
   margin-bottom: 16px;
 }
-.rai-jigsaw-canvas svg { width: 100%; height: auto; display: block; }
-.rai-svg-piece { cursor: pointer; transition: filter .12s ease; }
-.rai-svg-piece:hover { filter: drop-shadow(0 3px 7px rgba(24, 38, 28, .18)); }
+.rai-jigsaw-canvas .rai-jigsaw-instruction { margin: 0 0 .6rem; font-size: .88rem; }
+.rai-map-details + .rai-sub-section { margin-top: 1.15rem; }
+.rai-workflow-detail { margin-bottom: 1rem; }
+.rai-workflow-detail .rai-leaf-ctx-grid { margin-top: .6rem; }
 
 .rai-visible-head {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px;
