@@ -100,10 +100,10 @@
   /* 3A Top-Level 6-Piece Classic Retail Bank Layout (spacious 860×474) */
   const BANK_PIECES = [
     {
-      id: 'support', title: 'Customer Support & Hardship', fill: '#e6f2ea',
+      id: 'support', num: 1, title: '1 · Customer Support & Hardship', fill: '#e6f2ea',
       desc: 'Handles daily calls and chats, spotting bereavement or money distress early.',
       storyLink: 'Freezes automated arrears letters in Retail Lending and escalates live scams to Financial Crime.',
-      nextDept: { id: 'lending', label: 'See how this links to Retail Lending →' },
+      nextDept: { id: 'lending', label: 'See how this links to 2 · Retail Lending →' },
       x: 14, y: 14, w: 270, h: 144, r: true, l: false, b: true, t: false,
       ai: [
         { id: 'support-triage', label: 'Payment-difficulty triage (Live)', tone: 'teal', detail: '20-case deterministic guardrail playground: blocks fee waivers & hands distress straight to humans.' },
@@ -112,10 +112,10 @@
       ],
     },
     {
-      id: 'lending', title: 'Retail Lending & Mortgages', fill: '#e6f2ea',
+      id: 'lending', num: 2, title: '2 · Retail Lending & Mortgages', fill: '#e6f2ea',
       desc: 'Checks payslips, Open Banking, and scorecards to decide loans fairly.',
       storyLink: 'Uses scorecards validated by Model Governance and hands struggling borrowers to Customer Support.',
-      nextDept: { id: 'governance', label: 'See PRA SS1/23 Governance oversight →' },
+      nextDept: { id: 'governance', label: 'See 6 · PRA SS1/23 Governance oversight →' },
       x: 294, y: 14, w: 272, h: 144, r: true, l: true, b: true, t: false,
       ai: [
         { id: 'credit_shap', linkedIds: ['shap', 'lime', 'counterfactual'], label: 'SHAP + LIME + Flip (Live)', tone: '', detail: 'Interactive 5-slider applicant lab explaining individual scores and smallest change to flip decision.' },
@@ -124,10 +124,10 @@
       ],
     },
     {
-      id: 'commercial', title: 'Commercial & SME Banking', fill: '#e6f2ea',
+      id: 'commercial', num: 3, title: '3 · Commercial & SME Banking', fill: '#e6f2ea',
       desc: 'Reviews business accounts, trade documents, and early loan covenants.',
       storyLink: 'Checks trade sanctions with Financial Crime and aligns SME risk limits with Model Governance.',
-      nextDept: { id: 'fincrime', label: 'See Financial Crime sanctions checks →' },
+      nextDept: { id: 'fincrime', label: 'See 4 · Financial Crime sanctions checks →' },
       x: 576, y: 14, w: 270, h: 144, r: false, l: true, b: true, t: false,
       ai: [
         { id: 'sme-credit-memo', label: 'Cited SME credit memo', tone: '', detail: 'Drafts committee packs linking every ratio straight to Companies House & ledger rows.' },
@@ -136,10 +136,10 @@
       ],
     },
     {
-      id: 'fincrime', title: 'Financial Crime & Fraud Defence', fill: '#e3f0f6',
+      id: 'fincrime', num: 4, title: '4 · Financial Crime & Fraud Defence', fill: '#e3f0f6',
       desc: 'Intercepts APP scams, triages AML queues, and maps mule-account rings.',
       storyLink: 'Protects outbound payments for Retail & Commercial customers and files statutory SARs with Risk & Legal.',
-      nextDept: { id: 'engineering', label: 'See Core Platform payment hooks →' },
+      nextDept: { id: 'engineering', label: 'See 5 · Core Platform payment hooks →' },
       x: 14, y: 168, w: 410, h: 142, r: true, l: false, b: true, t: true,
       ai: [
         { id: 'scam-review', label: 'APP scam circuit-breaker', tone: 'red', detail: 'Scores urgent new-payee transfers in milliseconds and pauses for a human callback.' },
@@ -148,10 +148,10 @@
       ],
     },
     {
-      id: 'engineering', title: 'Engineering & Core Platforms', fill: '#e3f0f6',
+      id: 'engineering', num: 5, title: '5 · Engineering & Core Platforms', fill: '#e3f0f6',
       desc: 'Runs core ledgers, payment rails, shared guardrail APIs, and CI gates.',
       storyLink: 'Enforces hard code tool allow-lists for Frontline agents and streams live CI audit records to Governance.',
-      nextDept: { id: 'support', label: 'Test these guardrails live in Support →' },
+      nextDept: { id: 'support', label: 'Test these guardrails live in 1 · Support →' },
       x: 434, y: 168, w: 412, h: 142, r: false, l: true, b: true, t: true,
       ai: [
         { id: 'guardrail-ci', label: 'Deterministic guardrail API', tone: '', detail: 'Code-level tool allow-list & policy registry intercepting every agent call.' },
@@ -160,10 +160,10 @@
       ],
     },
     {
-      id: 'governance', title: 'Risk, Legal & Model Governance (PRA SS1/23)', fill: '#f8edd6',
+      id: 'governance', num: 6, title: '6 · Risk, Legal & Model Governance (PRA SS1/23)', fill: '#f8edd6',
       desc: 'Sets risk tiers, challenges models independently, and signs off every release.',
       storyLink: 'Sits beneath all five operating departments—turning drift limits and agent tests into auditable release gates.',
-      nextDept: { id: 'lending', label: 'Inspect the live stress test this governs →' },
+      nextDept: { id: 'lending', label: 'Inspect the live stress test in 2 · Lending →' },
       x: 14, y: 320, w: 832, h: 136, r: false, l: false, b: false, t: true,
       ai: [
         { id: 'mrm-assurance', label: 'Living PRA SS1/23 pack', tone: 'amber', detail: 'Writes PASS/HOLD sign-off records straight from automated CI stress runs.' },
@@ -173,12 +173,12 @@
     },
   ];
 
-  /* Retail Lending 5-Stage Sub-Jigsaw (clean concise sentences for spacious pieces) */
+  /* Retail Lending 5-Stage Sub-Jigsaw (2.1..2.5 — bigger-picture titles) */
   const LENDING_SUB = [
     {
-      id: 'stage-0', stageIdx: 0, title: '1 · Gather Facts', fill: '#e6f2ea',
-      desc: 'Bureau history, form, and Open Banking cash flows.',
-      storyLink: 'Clean intake protects every downstream decision and warns Risk early when household budgets shift.',
+      id: 'stage-0', code: '2.1', stageIdx: 0, title: '2.1 · Gather Lending Facts', fill: '#e6f2ea',
+      desc: 'Bureau & Open Banking feeds entering credit scoring.',
+      storyLink: 'Clean intake protects every downstream decision and warns 6 · Governance early when household budgets shift.',
       ai: [
         { id: 'psi', label: 'Data shift (PSI)', tone: 'amber', detail: 'Measures incoming feature drift against training data (DTI hits 0.323 under severe stress).' },
         { id: 'proxy', label: 'Hidden proxy check', tone: 'plum', detail: 'Checks whether neutral inputs quietly mirror variable-income households.' },
@@ -186,9 +186,9 @@
       ],
     },
     {
-      id: 'stage-1', stageIdx: 1, title: '2 · Weigh Signals', fill: '#e0eff6',
-      desc: 'Turns five financial signals into clear scorecard points.',
-      storyLink: 'Gives credit committees and Model Governance transparent weights they can challenge in plain English.',
+      id: 'stage-1', code: '2.2', stageIdx: 1, title: '2.2 · Weigh Credit Signals', fill: '#e0eff6',
+      desc: 'Turns five borrower facts into clear scorecard points.',
+      storyLink: 'Gives credit committees and 6 · Model Governance transparent weights they can challenge in plain English.',
       ai: [
         { id: 'scorecard', label: 'Banking points table (PDO)', tone: '', detail: 'Base 615 pts · 20 pts doubles repayment odds for credit committee review.' },
         { id: 'perm', label: 'What model leans on', tone: 'teal', detail: 'Permutation importance comparing Normal vs Severe stress.' },
@@ -196,9 +196,9 @@
       ],
     },
     {
-      id: 'stage-2', stageIdx: 2, title: '3 · One Applicant', fill: '#f0e6f5',
-      desc: 'Underwriter reviews a borderline case with clear reasons.',
-      storyLink: 'Prevents confused calls to Customer Support by turning opaque flags into honest, actionable recourse.',
+      id: 'stage-2', code: '2.3', stageIdx: 2, title: '2.3 · Judge One Borrower', fill: '#f0e6f5',
+      desc: 'Underwriter explains a borderline loan & recourse.',
+      storyLink: 'Prevents confused calls to 1 · Customer Support by turning opaque flags into honest, actionable recourse.',
       ai: [
         { id: 'shap', label: 'Fair-share split (SHAP)', tone: '', detail: 'Exact fair-share push per factor compared with the average customer.' },
         { id: 'lime', label: 'Local slope (LIME)', tone: 'teal', detail: 'Which tiny nudge changes this specific score steepest right now.' },
@@ -207,7 +207,7 @@
       ],
     },
     {
-      id: 'stage-3', stageIdx: 3, title: '4 · Cutoff & Fairness', fill: '#faeed5',
+      id: 'stage-3', code: '2.4', stageIdx: 3, title: '2.4 · Set Lending Cutoff', fill: '#faeed5',
       desc: 'Balances missed defaults vs false alarms by group.',
       storyLink: 'Directly informs FCA Consumer Duty fairness reviews and prevents silent harm to variable-income households.',
       ai: [
@@ -216,9 +216,9 @@
       ],
     },
     {
-      id: 'stage-4', stageIdx: 4, title: '5 · Watch Live Book', fill: '#fbe5e2',
-      desc: 'Tracks live repayments and economic stress post-launch.',
-      storyLink: 'Feeds directly into Governance’s PRA SS1/23 release gate—holding deployment even when headline AUC rises.',
+      id: 'stage-4', code: '2.5', stageIdx: 4, title: '2.5 · Monitor Live Book', fill: '#fbe5e2',
+      desc: 'Tracks inflation drift & release gates post-launch.',
+      storyLink: 'Feeds directly into 6 · Governance’s PRA SS1/23 release gate—holding deployment even when headline AUC rises.',
       ai: [
         { id: 'paradox', label: 'Headline-score trap (ROC-AUC)', tone: 'red', detail: 'Shows why overall ROC-AUC climbs to 0.870 while variable-income calibration breaks.' },
         { id: 'ood', label: 'Extreme & corrupted inputs', tone: 'plum', detail: 'Four unfamiliar edge-case borrower profiles tested before release.' },
@@ -228,9 +228,9 @@
 
   const state = {
     data: null,
-    selectedBankDept: 'lending', // active department on persistent Whole Bank map
-    selectedSubId: 'stage-0', // active sub-piece inside that department
-    selectedIdeaIdx: {}, // leafId -> active AI idea index (0..n-1) // active sub-piece inside zoomed department
+    selectedBankDept: null, // starts collapsed by default!
+    selectedSubId: null,
+    selectedIdeaIdx: {}, // leafId -> active AI idea index (null = collapsed) // active sub-piece inside zoomed department
     activeAi: new Set([
       'support-triage', 'complaints-drafting', 'vuln-early-cues',
       'credit_shap', 'credit_psi', 'mortgage-docs',
@@ -527,12 +527,15 @@
   /* ===================================================================== */
   function getSubPiecesForDept(deptId) {
     if (deptId === 'lending') return LENDING_SUB;
+    const parent = BANK_PIECES.find((p) => p.id === deptId);
+    const pNum = parent ? parent.num : 1;
     const dept = state.data.organisation.departments.find((d) => d.id === deptId);
     if (!dept) return [];
     const fills = ['#e6f2ea', '#e0eff6', '#faeed5', '#f0e6f5'];
     return dept.workflows.map((wf, idx) => ({
       id: wf.id,
-      title: `${idx + 1} · ${wf.title}`,
+      code: `${pNum}.${idx + 1}`,
+      title: `${pNum}.${idx + 1} · ${wf.title}`,
       desc: wf.without_ai.steps[0] || wf.with_ai.summary,
       fill: fills[idx % fills.length],
       wf,
@@ -602,8 +605,7 @@
           state.selectedSubId = null;
         } else {
           state.selectedBankDept = p.id;
-          const subs = getSubPiecesForDept(p.id);
-          state.selectedSubId = subs[0] ? subs[0].id : null;
+          state.selectedSubId = null; // keep Layer 3 collapsed until user picks a sub-piece!
         }
         renderAll();
       });
@@ -694,7 +696,12 @@
         svgEl('text', { x: cx, y: y + h - 22.5, 'text-anchor': 'middle', 'font-size': 10.4, 'font-weight': 700, fill: sel || lit ? '#ffffff' : '#586157' }, sel ? `▼ ${badgeTxt}` : badgeTxt)
       );
       g.addEventListener('click', () => {
-        state.selectedSubId = state.selectedSubId === sp.id ? null : sp.id;
+        if (state.selectedSubId === sp.id) {
+          state.selectedSubId = null;
+        } else {
+          state.selectedSubId = sp.id;
+          if (!(sp.id in state.selectedIdeaIdx)) state.selectedIdeaIdx[sp.id] = null; // keep Layer 4 collapsed until user clicks an AI intervention!
+        }
         renderAll();
       });
       subSvg.append(g);
@@ -712,7 +719,8 @@
     focusEl.append(buildFocusedCard(activeSub, parent));
 
     /* ---- 4. LAYER 4: FOCUSED LIVE DEMO (HIDDEN IF NO AI IDEA SELECTED) ---- */
-    if (state.selectedIdeaIdx[activeSub.id] === null) {
+    const chosenIdea = activeSub.id in state.selectedIdeaIdx ? state.selectedIdeaIdx[activeSub.id] : null;
+    if (chosenIdea === null) {
       deepLab.hidden = true;
       liveSim.hidden = true;
       return;
@@ -733,23 +741,23 @@
     }
   }
 
-  /* Crisp scientific mini-schematics (184x70) for Layer 2 (Departments) & Layer 3 (Leaves) */
+  /* Larger, taller scientific schematics (280x116) for Layer 2 (Departments) & Layer 3 (Leaves) */
   function buildSchematicSvg(key) {
     const map = {
-      support: `<svg viewBox="0 0 184 70" role="img" aria-label="Support routing schematic"><rect x="4" y="14" width="52" height="24" rx="5" fill="#e2efe6" stroke="#24573e" stroke-width="1.3"/><text x="30" y="29" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e241f">Customer</text><path d="M56 26 L80 26" stroke="#24573e" stroke-width="1.5"/><polygon points="94,10 112,26 94,42 76,26" fill="#faeed5" stroke="#8a5a12" stroke-width="1.3"/><text x="94" y="29" text-anchor="middle" font-size="7.5" font-weight="700" fill="#7d5211">Guard</text><path d="M112 26 L132 16" stroke="#1d5066" stroke-width="1.5"/><path d="M112 26 L132 42" stroke="#24573e" stroke-width="1.5"/><rect x="132" y="6" width="48" height="19" rx="4" fill="#e0eff6" stroke="#1d5066"/><text x="156" y="18" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1d5066">Human</text><rect x="132" y="33" width="48" height="19" rx="4" fill="#e2efe6" stroke="#24573e"/><text x="156" y="45" text-anchor="middle" font-size="7.5" font-weight="700" fill="#24573e">Safe draft</text><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">FCA Consumer Duty routing</text></svg>`,
-      lending: `<svg viewBox="0 0 184 70" role="img" aria-label="Calibration drift schematic"><line x1="20" y1="52" x2="164" y2="52" stroke="#c5c8be"/><line x1="20" y1="10" x2="20" y2="52" stroke="#c5c8be"/><line x1="20" y1="52" x2="158" y2="12" stroke="#9aa396" stroke-dasharray="3 3"/><polyline points="20,52 60,40 105,27 156,14" fill="none" stroke="#24573e" stroke-width="2"/><polyline points="20,52 60,31 105,16 156,12" fill="none" stroke="#9e352c" stroke-width="2.2"/><circle cx="105" cy="16" r="3" fill="#9e352c"/><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">Predicted vs actual default risk</text></svg>`,
-      commercial: `<svg viewBox="0 0 184 70" role="img" aria-label="SME covenant headroom schematic"><line x1="16" y1="38" x2="168" y2="38" stroke="#9e352c" stroke-dasharray="3 2" stroke-width="1.2"/><polyline points="22,16 68,22 114,32 160,46" fill="none" stroke="#24573e" stroke-width="2.2"/><circle cx="160" cy="46" r="3.5" fill="#9e352c"/><text x="166" y="34" text-anchor="end" font-size="7.5" fill="#8e2e26">1.5× floor</text><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">60-day SME liquidity radar</text></svg>`,
-      fincrime: `<svg viewBox="0 0 184 70" role="img" aria-label="Mule network graph schematic"><line x1="34" y1="30" x2="84" y2="30" stroke="#9e352c" stroke-width="1.8"/><line x1="84" y1="30" x2="146" y2="12" stroke="#9e352c" stroke-width="1.5"/><line x1="84" y1="30" x2="146" y2="30" stroke="#9e352c" stroke-width="1.5"/><line x1="84" y1="30" x2="146" y2="48" stroke="#9e352c" stroke-width="1.5"/><circle cx="34" cy="30" r="8" fill="#fae5e2" stroke="#9e352c"/><circle cx="84" cy="30" r="9" fill="#9e352c"/><circle cx="146" cy="12" r="5" fill="#fff" stroke="#9e352c"/><circle cx="146" cy="30" r="5" fill="#fff" stroke="#9e352c"/><circle cx="146" cy="48" r="5" fill="#fff" stroke="#9e352c"/><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">APP scam &amp; mule-ring radar</text></svg>`,
-      engineering: `<svg viewBox="0 0 184 70" role="img" aria-label="Deterministic allow-list schematic"><rect x="10" y="14" width="46" height="30" rx="5" fill="#e0eff6" stroke="#1d5066"/><text x="33" y="32" text-anchor="middle" font-size="8" font-weight="700" fill="#1d5066">Agent</text><line x1="56" y1="29" x2="76" y2="29" stroke="#1e241f" stroke-width="1.4"/><rect x="76" y="10" width="42" height="38" rx="5" fill="#1e241f"/><text x="97" y="27" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">CODE</text><text x="97" y="38" text-anchor="middle" font-size="7.2" fill="#c6ebd4">GATE</text><line x1="118" y1="20" x2="138" y2="20" stroke="#24573e" stroke-width="1.5"/><text x="158" y="23" text-anchor="middle" font-size="8" font-weight="700" fill="#24573e">✓ Read</text><line x1="118" y1="38" x2="138" y2="38" stroke="#9e352c" stroke-width="1.5"/><text x="158" y="41" text-anchor="middle" font-size="8" font-weight="700" fill="#9e352c">✗ Write</text><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">1L platform guardrail API</text></svg>`,
-      governance: `<svg viewBox="0 0 184 70" role="img" aria-label="Three lines of defence schematic"><rect x="10" y="8" width="164" height="13" rx="3" fill="#e2efe6" stroke="#24573e"/><text x="92" y="17.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#24573e">1L · Delivery &amp; CDAIO Guardrails</text><rect x="10" y="25" width="164" height="13" rx="3" fill="#faeed5" stroke="#8a5a12"/><text x="92" y="34.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#7d5211">2L · Independent MRM (SS1/23)</text><rect x="10" y="42" width="164" height="13" rx="3" fill="#e0eff6" stroke="#1d5066"/><text x="92" y="51.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1d5066">3L · Internal Audit &amp; Board</text><text x="92" y="66" text-anchor="middle" font-size="7.6" fill="#586157">UK Three Lines of Defence</text></svg>`,
-      'stage-0': `<svg viewBox="0 0 184 70" role="img" aria-label="Data drift distribution shift"><path d="M16 50 Q52 6 88 50" fill="#e2efe6" stroke="#24573e" stroke-width="1.8"/><path d="M68 50 Q114 10 162 50" fill="rgba(158,53,44,.16)" stroke="#9e352c" stroke-width="1.8" stroke-dasharray="3 2"/><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">Training vs live shift (PSI)</text></svg>`,
-      'stage-1': `<svg viewBox="0 0 184 70" role="img" aria-label="Scorecard points bars"><rect x="20" y="10" width="94" height="9" rx="2" fill="#24573e"/><rect x="20" y="23" width="66" height="9" rx="2" fill="#1d5066"/><rect x="20" y="36" width="44" height="9" rx="2" fill="#5a3a66"/><text x="122" y="18" font-size="7.8" fill="#1e241f">+14 pts</text><text x="94" y="31" font-size="7.8" fill="#1e241f">+9 pts</text><text x="72" y="44" font-size="7.8" fill="#8e2e26">−18 pts</text><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">PDO weights &amp; monotonicity</text></svg>`,
-      'stage-2': `<svg viewBox="0 0 184 70" role="img" aria-label="SHAP factor split"><line x1="92" y1="8" x2="92" y2="50" stroke="#1e241f" stroke-width="1.2"/><rect x="92" y="12" width="52" height="9" rx="2" fill="#b44337"/><rect x="48" y="25" width="44" height="9" rx="2" fill="#24573e"/><rect x="92" y="38" width="32" height="9" rx="2" fill="#b44337"/><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">SHAP / LIME &amp; GDPR Art. 22</text></svg>`,
-      'stage-3': `<svg viewBox="0 0 184 70" role="img" aria-label="Cutoff threshold fairness"><rect x="16" y="12" width="68" height="36" rx="3" fill="#e2efe6"/><rect x="84" y="12" width="84" height="36" rx="3" fill="#fae5e2"/><line x1="84" y1="8" x2="84" y2="52" stroke="#1e241f" stroke-width="2"/><text x="50" y="33" text-anchor="middle" font-size="8" font-weight="700" fill="#24573e">Approve</text><text x="126" y="33" text-anchor="middle" font-size="8" font-weight="700" fill="#8e2e26">Review</text><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">Cutoff FNR / FPR &amp; ECE</text></svg>`,
-      'stage-4': `<svg viewBox="0 0 184 70" role="img" aria-label="ROC-AUC paradox chart"><polyline points="20,40 68,36 116,26 164,14" fill="none" stroke="#24573e" stroke-width="2"/><polyline points="20,46 68,38 116,22 164,18" fill="none" stroke="#9e352c" stroke-width="2" stroke-dasharray="3 2"/><text x="164" y="11" text-anchor="end" font-size="7.5" font-weight="700" fill="#24573e">AUC ↑</text><text x="164" y="30" text-anchor="end" font-size="7.5" font-weight="700" fill="#9e352c">ECE ✗</text><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">Headline trap → HOLD gate</text></svg>`,
-      'vuln-early-cues': `<svg viewBox="0 0 184 70" role="img" aria-label="Silent distress composite gauge"><path d="M36 48 A56 56 0 0 1 148 48" fill="none" stroke="#e4e7de" stroke-width="9" stroke-linecap="round"/><path d="M36 48 A56 56 0 0 1 132 18" fill="none" stroke="#1d5066" stroke-width="9" stroke-linecap="round"/><circle cx="92" cy="48" r="4" fill="#1e241f"/><line x1="92" y1="48" x2="128" y2="22" stroke="#1e241f" stroke-width="2"/><text x="92" y="65" text-anchor="middle" font-size="7.8" fill="#586157">Care score → human outreach</text></svg>`,
+      support: `<svg viewBox="0 0 280 116" role="img" aria-label="Support routing schematic"><rect x="8" y="34" width="70" height="32" rx="6" fill="#e2efe6" stroke="#24573e" stroke-width="1.5"/><text x="43" y="53" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e241f">Customer</text><path d="M78 50 L108 50" stroke="#24573e" stroke-width="1.8"/><polygon points="134,20 162,50 134,80 106,50" fill="#faeed5" stroke="#8a5a12" stroke-width="1.6"/><text x="134" y="47" text-anchor="middle" font-size="9.2" font-weight="800" fill="#7d5211">CODE</text><text x="134" y="59" text-anchor="middle" font-size="8.6" font-weight="700" fill="#7d5211">GUARD</text><path d="M162 50 L194 28" stroke="#1d5066" stroke-width="1.8"/><path d="M162 50 L194 72" stroke="#24573e" stroke-width="1.8"/><rect x="194" y="12" width="78" height="30" rx="5" fill="#e0eff6" stroke="#1d5066" stroke-width="1.4"/><text x="233" y="30" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d5066">Human Care</text><rect x="194" y="56" width="78" height="30" rx="5" fill="#e2efe6" stroke="#24573e" stroke-width="1.4"/><text x="233" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#24573e">Safe Draft</text><text x="140" y="106" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">FCA Consumer Duty deterministic routing</text></svg>`,
+      lending: `<svg viewBox="0 0 280 116" role="img" aria-label="Calibration drift schematic"><line x1="34" y1="88" x2="256" y2="88" stroke="#c5c8be" stroke-width="1.2"/><line x1="34" y1="14" x2="34" y2="88" stroke="#c5c8be" stroke-width="1.2"/><line x1="34" y1="88" x2="246" y2="18" stroke="#9aa396" stroke-dasharray="4 3" stroke-width="1.4"/><polyline points="34,88 95,68 164,46 244,20" fill="none" stroke="#24573e" stroke-width="2.6"/><polyline points="34,88 95,50 164,24 244,18" fill="none" stroke="#9e352c" stroke-width="2.8"/><circle cx="164" cy="24" r="4.5" fill="#9e352c"/><text x="168" y="17" font-size="9" font-weight="700" fill="#9e352c">Variable-income drift</text><text x="242" y="42" text-anchor="end" font-size="8.8" font-weight="700" fill="#24573e">Salaried (steady)</text><text x="145" y="107" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">Predicted vs actual default risk (ECE)</text></svg>`,
+      commercial: `<svg viewBox="0 0 280 116" role="img" aria-label="SME covenant headroom schematic"><line x1="22" y1="62" x2="258" y2="62" stroke="#9e352c" stroke-dasharray="4 3" stroke-width="1.5"/><polyline points="30,24 102,34 174,52 246,78" fill="none" stroke="#24573e" stroke-width="3"/><circle cx="246" cy="78" r="5" fill="#9e352c"/><text x="256" y="55" text-anchor="end" font-size="9.2" font-weight="700" fill="#8e2e26">Covenant floor (1.5×)</text><text x="140" y="107" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">60-day SME cash-headroom radar</text></svg>`,
+      fincrime: `<svg viewBox="0 0 280 116" role="img" aria-label="Mule network graph schematic"><line x1="46" y1="48" x2="124" y2="48" stroke="#9e352c" stroke-width="2.2"/><line x1="124" y1="48" x2="220" y2="18" stroke="#9e352c" stroke-width="1.8"/><line x1="124" y1="48" x2="220" y2="48" stroke="#9e352c" stroke-width="1.8"/><line x1="124" y1="48" x2="220" y2="78" stroke="#9e352c" stroke-width="1.8"/><circle cx="46" cy="48" r="14" fill="#fae5e2" stroke="#9e352c" stroke-width="1.5"/><text x="46" y="51" text-anchor="middle" font-size="8.5" font-weight="700" fill="#8e2e26">£14k</text><circle cx="124" cy="48" r="16" fill="#9e352c"/><text x="124" y="51" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">Mule</text><circle cx="220" cy="18" r="9" fill="#fff" stroke="#9e352c" stroke-width="1.6"/><circle cx="220" cy="48" r="9" fill="#fff" stroke="#9e352c" stroke-width="1.6"/><circle cx="220" cy="78" r="9" fill="#fff" stroke="#9e352c" stroke-width="1.6"/><text x="140" y="107" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">APP scam &amp; 4-account fan-out graph</text></svg>`,
+      engineering: `<svg viewBox="0 0 280 116" role="img" aria-label="Deterministic allow-list schematic"><rect x="14" y="28" width="66" height="40" rx="6" fill="#e0eff6" stroke="#1d5066" stroke-width="1.5"/><text x="47" y="51" text-anchor="middle" font-size="10" font-weight="700" fill="#1d5066">AI Agent</text><line x1="80" y1="48" x2="110" y2="48" stroke="#1e241f" stroke-width="1.8"/><rect x="110" y="18" width="66" height="60" rx="6" fill="#1e241f"/><text x="143" y="45" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">CODE</text><text x="143" y="59" text-anchor="middle" font-size="9" fill="#c6ebd4">GATEWAY</text><line x1="176" y1="34" x2="206" y2="34" stroke="#24573e" stroke-width="2"/><text x="240" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#24573e">✓ Read</text><line x1="176" y1="64" x2="206" y2="64" stroke="#9e352c" stroke-width="2"/><text x="240" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#9e352c">✗ Write</text><text x="140" y="107" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">1st Line deterministic platform allow-list</text></svg>`,
+      governance: `<svg viewBox="0 0 280 116" role="img" aria-label="Three lines of defence schematic"><rect x="16" y="10" width="248" height="22" rx="4" fill="#e2efe6" stroke="#24573e" stroke-width="1.4"/><text x="140" y="24.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#24573e">1L · Delivery &amp; CDAIO Guardrails</text><rect x="16" y="38" width="248" height="22" rx="4" fill="#faeed5" stroke="#8a5a12" stroke-width="1.4"/><text x="140" y="52.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#7d5211">2L · Independent MRM (PRA SS1/23)</text><rect x="16" y="66" width="248" height="22" rx="4" fill="#e0eff6" stroke="#1d5066" stroke-width="1.4"/><text x="140" y="80.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1d5066">3L · Internal Audit &amp; Board</text><text x="140" y="108" text-anchor="middle" font-size="9.3" font-weight="600" fill="#586157">UK Banking Three Lines of Defence</text></svg>`,
+      'stage-0': `<svg viewBox="0 0 280 116" role="img" aria-label="Data drift distribution shift"><line x1="18" y1="84" x2="262" y2="84" stroke="#c5c8be" stroke-width="1.2"/><path d="M24 84 Q80 10 136 84" fill="#e2efe6" stroke="#24573e" stroke-width="2.2"/><path d="M108 84 Q178 16 250 84" fill="rgba(158,53,44,.16)" stroke="#9e352c" stroke-width="2.2" stroke-dasharray="4 3"/><text x="78" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#24573e">Training</text><text x="184" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#9e352c">Live (PSI 0.32)</text><text x="140" y="107" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">Incoming distribution shift before scoring</text></svg>`,
+      'stage-1': `<svg viewBox="0 0 280 116" role="img" aria-label="Scorecard points bars"><rect x="24" y="14" width="142" height="15" rx="3" fill="#24573e"/><rect x="24" y="36" width="100" height="15" rx="3" fill="#1d5066"/><rect x="24" y="58" width="68" height="15" rx="3" fill="#9e352c"/><text x="174" y="25" font-size="9.5" font-weight="700" fill="#1e241f">Payment history (+14)</text><text x="132" y="47" font-size="9.5" font-weight="700" fill="#1e241f">Savings buffer (+9)</text><text x="100" y="69" font-size="9.5" font-weight="700" fill="#8e2e26">High debt (−18 pts)</text><text x="140" y="106" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">PDO scorecard points &amp; monotonicity</text></svg>`,
+      'stage-2': `<svg viewBox="0 0 280 116" role="img" aria-label="SHAP factor split"><line x1="140" y1="10" x2="140" y2="84" stroke="#1e241f" stroke-width="1.5"/><rect x="140" y="16" width="84" height="15" rx="3" fill="#b44337"/><rect x="68" y="38" width="72" height="15" rx="3" fill="#24573e"/><rect x="140" y="60" width="52" height="15" rx="3" fill="#b44337"/><text x="228" y="27" font-size="9" font-weight="700" fill="#8e2e26">+DTI</text><text x="62" y="49" text-anchor="end" font-size="9" font-weight="700" fill="#24573e">−History</text><text x="196" y="71" font-size="9" font-weight="700" fill="#8e2e26">+Util</text><text x="140" y="106" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">SHAP / LIME &amp; UK GDPR Art. 22 recourse</text></svg>`,
+      'stage-3': `<svg viewBox="0 0 280 116" role="img" aria-label="Cutoff threshold fairness"><rect x="20" y="18" width="110" height="58" rx="4" fill="#e2efe6"/><rect x="130" y="18" width="130" height="58" rx="4" fill="#fae5e2"/><line x1="130" y1="10" x2="130" y2="86" stroke="#1e241f" stroke-width="2.4"/><text x="75" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="#24573e">Auto-Approve</text><text x="195" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="#8e2e26">Manual Review</text><text x="140" y="107" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">Review cutoff FNR / FPR &amp; subgroup ECE</text></svg>`,
+      'stage-4': `<svg viewBox="0 0 280 116" role="img" aria-label="ROC-AUC paradox chart"><line x1="24" y1="84" x2="256" y2="84" stroke="#c5c8be"/><polyline points="30,64 102,56 174,40 246,20" fill="none" stroke="#24573e" stroke-width="2.8"/><polyline points="30,74 102,60 174,34 246,28" fill="none" stroke="#9e352c" stroke-width="2.8" stroke-dasharray="4 3"/><text x="246" y="14" text-anchor="end" font-size="9.2" font-weight="700" fill="#24573e">AUC ↑ 0.870</text><text x="246" y="44" text-anchor="end" font-size="9.2" font-weight="700" fill="#9e352c">ECE ✗ 0.113</text><text x="140" y="107" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">Headline-score trap → HOLD release</text></svg>`,
+      'vuln-early-cues': `<svg viewBox="0 0 280 116" role="img" aria-label="Silent distress composite gauge"><path d="M62 80 A78 78 0 0 1 218 80" fill="none" stroke="#e4e7de" stroke-width="12" stroke-linecap="round"/><path d="M62 80 A78 78 0 0 1 196 28" fill="none" stroke="#1d5066" stroke-width="12" stroke-linecap="round"/><circle cx="140" cy="80" r="6" fill="#1e241f"/><line x1="140" y1="80" x2="192" y2="34" stroke="#1e241f" stroke-width="2.6"/><text x="140" y="107" text-anchor="middle" font-size="9.5" font-weight="600" fill="#586157">Composite care score → human call</text></svg>`,
     };
-    const fallback = map[key] || (key && key.startsWith('support') ? map.support : key && key.startsWith('complaints') ? map.support : key && key.startsWith('sme') || key && key.startsWith('trade') || key && key.startsWith('covenant') ? map.commercial : key && key.startsWith('scam') || key && key.startsWith('aml') || key && key.startsWith('mule') ? map.fincrime : key && key.startsWith('legacy') || key && key.startsWith('incident') || key && key.startsWith('guardrail') ? map.engineering : map.governance);
+    const fallback = map[key] || (key && (key.startsWith('support') || key.startsWith('complaints')) ? map.support : key && (key.startsWith('sme') || key.startsWith('trade') || key.startsWith('covenant')) ? map.commercial : key && (key.startsWith('scam') || key.startsWith('aml') || key.startsWith('mule')) ? map.fincrime : key && (key.startsWith('legacy') || key.startsWith('incident') || key.startsWith('guardrail')) ? map.engineering : map.governance);
     const wrap = el('div', { class: 'rai-head-art' });
     wrap.innerHTML = fallback;
     return wrap;
@@ -964,16 +972,19 @@
       ctxGrid.append(cSit, cFlow);
       box.append(ctxGrid);
 
-      box.append(el('div', { class: 'rai-idea-heading' }, 'AI interventions for this step — click any option to open its live demo below:'));
+      box.append(el('div', { class: 'rai-idea-heading' }, `AI interventions for ${piece.code || piece.title} — click any intervention to launch its live demo below:`));
       const grid = el('div', { class: 'rai-idea-grid' });
-      const activeIdx = piece.id in state.selectedIdeaIdx ? state.selectedIdeaIdx[piece.id] : 0;
+      const activeIdx = piece.id in state.selectedIdeaIdx ? state.selectedIdeaIdx[piece.id] : null;
+      const letters = ['A', 'B', 'C', 'D'];
 
       ctx.ideas.forEach((idea, idx) => {
         const isSel = idx === activeIdx;
+        const codeTag = `${piece.code || ''}.${letters[idx] || idx + 1}`;
         const card = el('button', { type: 'button', class: 'rai-idea-card', 'aria-pressed': isSel ? 'true' : 'false' });
+        card.append(el('span', { class: 'rai-idea-kicker' }, `⚡ AI Intervention ${codeTag}`));
         const cTop = el('div', { class: 'rai-idea-card-top' });
         cTop.append(el('span', null, idea.title), pill(isSel ? 'pass' : 'neutral', idea.tag));
-        card.append(cTop, el('p', null, idea.why), el('span', { class: 'rai-idea-result' }, `Result: ${idea.result}`));
+        card.append(cTop, el('p', null, idea.why), el('span', { class: 'rai-idea-result' }, `${isSel ? '▼ Live demo open · ' : 'Click to run · '}${idea.result}`));
         card.addEventListener('click', () => {
           state.selectedIdeaIdx[piece.id] = isSel ? null : idx;
           if (!isSel && idea.focusLens) state.activeAi.add(idea.focusLens);

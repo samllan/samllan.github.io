@@ -1142,20 +1142,35 @@ button.rai-term:hover, button.rai-term:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
   width: 100%;
+  min-height: 132px;
 }
 .rai-head-copy { flex: 1 1 320px; min-width: 0; }
 .rai-head-art {
   flex: none;
-  width: 196px;
+  width: 310px;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 6px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  padding: 10px 12px;
 }
 .rai-head-art svg { width: 100%; height: auto; display: block; }
-@media (max-width: 700px) {
-  .rai-head-with-art { flex-direction: column; align-items: stretch; }
-  .rai-head-art { width: 100%; max-width: 240px; }
+.rai-idea-kicker {
+  font-size: .69rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--rai-green);
+}
+.rai-idea-card {
+  border-style: dashed;
+  border-top-style: solid;
+}
+.rai-idea-card[aria-pressed="true"] {
+  border-style: solid;
+}
+@media (max-width: 760px) {
+  .rai-head-with-art { flex-direction: column; align-items: stretch; min-height: 0; }
+  .rai-head-art { width: 100%; max-width: 360px; }
 }
